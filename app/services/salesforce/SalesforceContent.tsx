@@ -1,12 +1,19 @@
 "use client";
 
-import FadeIn, { FadeInStagger, FadeInChild } from "@/components/ui/FadeIn";
 import CTABanner from "@/components/ui/CTABanner";
-import Button from "@/components/ui/Button";
 import { SalesforceLogo } from "@/components/svg/PartnerLogos";
+import {
+  ServiceHero,
+  OfferingSection,
+  BenefitsBand,
+  ProductCallout,
+  FaqSection,
+  type Offering,
+  type Faq,
+} from "../ServiceLayout";
 
 /* ------------------------------------------------------------------ */
-/*  Offering SVG Illustrations                                         */
+/*  Illustrations                                                      */
 /* ------------------------------------------------------------------ */
 
 function ImplementationSVG() {
@@ -29,7 +36,7 @@ function ImplementationSVG() {
       {/* CRM Config Screen - Main panel */}
       <rect
         x="30" y="15" width="130" height="90" rx="8"
-        fill="white" stroke="var(--c-copper-500)" strokeWidth="1.5"
+        fill="var(--c-surface)" stroke="var(--c-copper-500)" strokeWidth="1.5"
       />
       {/* Panel header bar */}
       <rect
@@ -55,7 +62,7 @@ function ImplementationSVG() {
       {/* Side panel - Sales Cloud */}
       <rect
         x="175" y="20" width="85" height="38" rx="7"
-        fill="white" stroke="var(--c-copper-500)" strokeWidth="1"
+        fill="var(--c-surface)" stroke="var(--c-copper-500)" strokeWidth="1"
       />
       {/* Cloud icon */}
       <path
@@ -68,7 +75,7 @@ function ImplementationSVG() {
       {/* Side panel - Service Cloud */}
       <rect
         x="175" y="65" width="85" height="38" rx="7"
-        fill="white" stroke="var(--c-brand-300)" strokeWidth="1"
+        fill="var(--c-surface)" stroke="var(--c-brand-300)" strokeWidth="1"
       />
       {/* Service icon (headset) */}
       <path
@@ -97,7 +104,7 @@ function CustomizationSVG() {
       {/* Code editor frame */}
       <rect
         x="25" y="10" width="140" height="100" rx="8"
-        fill="white" stroke="var(--c-brand-500)" strokeWidth="1.5"
+        fill="var(--c-surface)" stroke="var(--c-brand-500)" strokeWidth="1.5"
       />
       {/* Editor header */}
       <rect
@@ -130,7 +137,7 @@ function CustomizationSVG() {
       {/* Lightning Component Builder */}
       <rect
         x="180" y="12" width="80" height="96" rx="8"
-        fill="white" stroke="var(--c-copper-500)" strokeWidth="1.2"
+        fill="var(--c-surface)" stroke="var(--c-copper-500)" strokeWidth="1.2"
       />
       {/* Component header */}
       <rect
@@ -178,13 +185,13 @@ function IntegrationSVG() {
         fill="var(--c-copper-500)"
       />
       {/* SF text inside cloud */}
-      <text x="128" y="52" fontSize="6" fontWeight="700" fill="white" textAnchor="middle">SF</text>
+      <text x="128" y="52" fontSize="6" fontWeight="700" fill="var(--c-surface)" textAnchor="middle">SF</text>
 
       {/* Surrounding system nodes */}
       {/* ERP Node - top left */}
       <rect
         x="20" y="10" width="60" height="35" rx="7"
-        fill="white" stroke="var(--c-brand-500)" strokeWidth="1.2"
+        fill="var(--c-surface)" stroke="var(--c-brand-500)" strokeWidth="1.2"
       />
       <rect x="28" y="18" width="22" height="4" rx="2" fill="var(--c-brand-500)" opacity="0.35" />
       <rect x="28" y="26" width="35" height="3" rx="1.5" fill="var(--c-muted)" opacity="0.15" />
@@ -193,7 +200,7 @@ function IntegrationSVG() {
       {/* Marketing - top right */}
       <rect
         x="200" y="10" width="60" height="35" rx="7"
-        fill="white" stroke="var(--c-brand-300)" strokeWidth="1.2"
+        fill="var(--c-surface)" stroke="var(--c-brand-300)" strokeWidth="1.2"
       />
       <rect x="208" y="18" width="28" height="4" rx="2" fill="var(--c-brand-300)" opacity="0.35" />
       <rect x="208" y="26" width="38" height="3" rx="1.5" fill="var(--c-muted)" opacity="0.15" />
@@ -202,7 +209,7 @@ function IntegrationSVG() {
       {/* E-Commerce - bottom left */}
       <rect
         x="20" y="75" width="60" height="35" rx="7"
-        fill="white" stroke="var(--c-copper-500)" strokeWidth="1.2"
+        fill="var(--c-surface)" stroke="var(--c-copper-500)" strokeWidth="1.2"
       />
       <rect x="28" y="83" width="30" height="4" rx="2" fill="var(--c-copper-500)" opacity="0.35" />
       <rect x="28" y="91" width="40" height="3" rx="1.5" fill="var(--c-muted)" opacity="0.15" />
@@ -211,7 +218,7 @@ function IntegrationSVG() {
       {/* Analytics - bottom right */}
       <rect
         x="200" y="75" width="60" height="35" rx="7"
-        fill="white" stroke="var(--c-brand-500)" strokeWidth="1.2"
+        fill="var(--c-surface)" stroke="var(--c-brand-500)" strokeWidth="1.2"
       />
       {/* Mini bar chart */}
       <rect x="210" y="96" width="6" height="10" rx="1" fill="var(--c-brand-500)" opacity="0.3" />
@@ -234,7 +241,7 @@ function DataMigrationSVG() {
       {/* Source data (messy) */}
       <rect
         x="15" y="20" width="70" height="80" rx="7"
-        fill="white" stroke="var(--c-muted)" strokeWidth="1" strokeDasharray="3 2"
+        fill="var(--c-surface)" stroke="var(--c-muted)" strokeWidth="1" strokeDasharray="3 2"
       />
       {/* Messy scattered data rows */}
       <rect x="22" y="30" width="40" height="4" rx="2" fill="var(--c-danger)" opacity="0.2" />
@@ -292,7 +299,7 @@ function DataMigrationSVG() {
       {/* Clean target data */}
       <rect
         x="215" y="20" width="55" height="80" rx="7"
-        fill="white" stroke="var(--c-copper-500)" strokeWidth="1.5"
+        fill="var(--c-surface)" stroke="var(--c-copper-500)" strokeWidth="1.5"
       />
       {/* Clean organized rows */}
       <rect x="222" y="30" width="40" height="5" rx="2.5" fill="var(--c-copper-500)" opacity="0.3" />
@@ -316,7 +323,7 @@ function AdminSupportSVG() {
       {/* Main dashboard panel */}
       <rect
         x="20" y="10" width="240" height="100" rx="10"
-        fill="white" stroke="var(--c-copper-500)" strokeWidth="1.2"
+        fill="var(--c-surface)" stroke="var(--c-copper-500)" strokeWidth="1.2"
       />
       {/* Dashboard header */}
       <rect
@@ -386,343 +393,115 @@ function AdminSupportSVG() {
 /*  Benefits SVG Illustrations (dark theme)                            */
 /* ------------------------------------------------------------------ */
 
-function Customer360SVG() {
-  return (
-    <svg viewBox="0 0 80 60" fill="none" className="w-full h-full">
-      {/* Central user avatar */}
-      <circle cx="40" cy="24" r="10" fill="var(--c-copper-500)" opacity="0.15" />
-      <circle cx="40" cy="21" r="3.5" fill="var(--c-copper-500)" opacity="0.4" />
-      <path d="M34 30 Q40 27 46 30" fill="var(--c-copper-500)" opacity="0.3" />
-
-      {/* Orbiting touchpoints */}
-      <circle cx="40" cy="24" r="22" stroke="var(--c-copper-500)" strokeWidth="0.5" strokeDasharray="2 3" opacity="0.2" />
-      {/* Data points on orbit */}
-      <circle cx="18" cy="22" r="4" fill="var(--c-brand-300)" opacity="0.25" />
-      <circle cx="62" cy="22" r="4" fill="var(--c-brand-500)" opacity="0.25" />
-      <circle cx="26" cy="42" r="4" fill="var(--c-copper-500)" opacity="0.25" />
-      <circle cx="54" cy="42" r="4" fill="var(--c-brand-300)" opacity="0.25" />
-
-      {/* 360 text */}
-      <text x="40" y="55" fontSize="6" fontWeight="600" fill="var(--c-copper-500)" opacity="0.5" textAnchor="middle">360</text>
-    </svg>
-  );
-}
-
-function AutomationSVG() {
-  return (
-    <svg viewBox="0 0 80 60" fill="none" className="w-full h-full">
-      {/* Gear 1 (static) */}
-      <path
-        d="M28 25 L30 22 L33 23 L35 20 L38 21 L39 18 L42 18 L43 21 L46 20 L48 23 L51 22 L53 25 L50 27 L51 30 L53 32 L51 35 L48 34 L46 37 L43 36 L42 39 L39 39 L38 36 L35 37 L33 34 L30 35 L28 32 L31 30 L30 27Z"
-        stroke="var(--c-copper-500)" strokeWidth="1" fill="var(--c-copper-500)" opacity="0.1"
-      />
-      <circle cx="40" cy="28" r="5" stroke="var(--c-copper-500)" strokeWidth="1" fill="none" opacity="0.3" />
-
-      {/* Gear 2 (smaller, static) */}
-      <circle cx="55" cy="38" r="6" stroke="var(--c-brand-300)" strokeWidth="0.8" strokeDasharray="3 2" fill="var(--c-brand-300)" opacity="0.08" />
-
-      {/* Flow arrows */}
-      <path
-        d="M18 45 L28 45 L33 40"
-        stroke="var(--c-copper-500)" strokeWidth="1" fill="none" opacity="0.3" strokeLinecap="round"
-      />
-      <path
-        d="M48 40 L53 45 L65 45"
-        stroke="var(--c-brand-300)" strokeWidth="1" fill="none" opacity="0.3" strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function MobileSVG() {
-  return (
-    <svg viewBox="0 0 80 60" fill="none" className="w-full h-full">
-      {/* Phone outline */}
-      <rect
-        x="28" y="5" width="24" height="50" rx="5"
-        stroke="var(--c-copper-500)" strokeWidth="1.2" fill="white" opacity="0.1"
-      />
-      {/* Screen area */}
-      <rect
-        x="30" y="12" width="20" height="36" rx="2"
-        fill="var(--c-copper-500)" opacity="0.08"
-      />
-      {/* Notch */}
-      <rect x="36" y="7" width="8" height="3" rx="1.5" fill="var(--c-copper-500)" opacity="0.15" />
-      {/* Home indicator */}
-      <rect x="36" y="51" width="8" height="2" rx="1" fill="var(--c-copper-500)" opacity="0.15" />
-
-      {/* App content on screen */}
-      <rect x="33" y="16" width="14" height="3" rx="1.5" fill="var(--c-copper-500)" opacity="0.3" />
-      <rect x="33" y="22" width="10" height="2" rx="1" fill="var(--c-muted)" opacity="0.15" />
-      <rect x="33" y="28" width="14" height="6" rx="2" fill="var(--c-brand-300)" opacity="0.12" />
-      <rect x="33" y="37" width="14" height="6" rx="2" fill="var(--c-copper-500)" opacity="0.12" />
-
-      {/* WiFi signal */}
-      <path d="M60 16 Q64 10 68 16" stroke="var(--c-brand-300)" strokeWidth="1" fill="none" opacity="0.3" />
-      <path d="M58 20 Q64 12 70 20" stroke="var(--c-brand-300)" strokeWidth="1" fill="none" opacity="0.2" />
-      <circle cx="64" cy="20" r="1.5" fill="var(--c-brand-300)" opacity="0.4" />
-
-      {/* Location pin for field teams */}
-      <path
-        d="M16 30 C16 24 22 22 22 28 C22 32 19 36 19 36 C19 36 16 32 16 30Z"
-        fill="var(--c-copper-500)" opacity="0.2" stroke="var(--c-copper-500)" strokeWidth="0.8"
-      />
-      <circle cx="19" cy="29" r="2" fill="var(--c-copper-500)" opacity="0.3" />
-    </svg>
-  );
-}
-
-function AppExchangeSVG() {
-  return (
-    <svg viewBox="0 0 80 60" fill="none" className="w-full h-full">
-      {/* Grid of app blocks */}
-      <rect x="10" y="8" width="16" height="16" rx="4" fill="var(--c-copper-500)" opacity="0.15" stroke="var(--c-copper-500)" strokeWidth="0.5" />
-      <rect x="32" y="8" width="16" height="16" rx="4" fill="var(--c-brand-300)" opacity="0.15" stroke="var(--c-brand-300)" strokeWidth="0.5" />
-      <rect x="54" y="8" width="16" height="16" rx="4" fill="var(--c-brand-500)" opacity="0.15" stroke="var(--c-brand-500)" strokeWidth="0.5" />
-
-      <rect x="10" y="30" width="16" height="16" rx="4" fill="var(--c-brand-500)" opacity="0.12" stroke="var(--c-brand-500)" strokeWidth="0.5" />
-      <rect x="32" y="30" width="16" height="16" rx="4" fill="var(--c-copper-500)" opacity="0.2" stroke="var(--c-copper-500)" strokeWidth="0.5" />
-      <rect x="54" y="30" width="16" height="16" rx="4" fill="var(--c-brand-300)" opacity="0.12" stroke="var(--c-brand-300)" strokeWidth="0.5" />
-
-      {/* Icons inside blocks */}
-      {/* Cloud */}
-      <path d="M14 18c0-2 1.5-3 3-3 1 0 2 .5 2.5 1.3.5-.2 1-.3 1.5-.3 1.5 0 2.2 1.2 2.2 2.2 0 1.2-.9 2.2-2.2 2.2h-4.5c-1 0-1.5-.8-1.5-1.5z" fill="var(--c-copper-500)" opacity="0.3" />
-      {/* Chart */}
-      <rect x="35" y="18" width="3" height="4" rx="0.5" fill="var(--c-brand-300)" opacity="0.4" />
-      <rect x="39" y="14" width="3" height="8" rx="0.5" fill="var(--c-brand-300)" opacity="0.3" />
-      <rect x="43" y="16" width="3" height="6" rx="0.5" fill="var(--c-brand-300)" opacity="0.35" />
-      {/* Star */}
-      <path d="M62 11l1 3h3l-2.5 1.8 1 3L62 17l-2.5 1.8 1-3L58 14h3z" fill="var(--c-brand-500)" opacity="0.3" />
-
-      {/* Plus icon for expandability */}
-      <path d="M40 52 L40 56 M38 54 L42 54" stroke="var(--c-copper-500)" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
-    </svg>
-  );
-}
-
 /* ------------------------------------------------------------------ */
-/*  Data                                                               */
+/*  Content                                                            */
 /* ------------------------------------------------------------------ */
 
-const offerings = [
+const offerings: Offering[] = [
   {
     title: "Implementation",
-    badge: { color: "bg-copper-500", label: "Sales + Service Cloud", sublabel: "Full setup" },
     description:
-      "Sales Cloud and Service Cloud implementation configured to your exact sales process and service workflows, from lead capture to case resolution.",
+      "Sales Cloud and Service Cloud set up to match how your team actually sells and supports: stages with real exit criteria, lead routing, case queues, and the dashboards your managers will open every Monday.",
     Illustration: ImplementationSVG,
   },
   {
-    title: "Customization & Development",
-    badge: { color: "bg-brand-500", label: "Apex & Lightning", sublabel: "Custom build" },
+    title: "Integration with your ERP",
     description:
-      "Apex triggers, Lightning Web Components, and custom objects built to extend Salesforce beyond out-of-the-box capabilities.",
-    Illustration: CustomizationSVG,
-  },
-  {
-    title: "Integration",
-    badge: { color: "bg-brand-500", label: "Connected Systems", sublabel: "Bi-directional" },
-    description:
-      "Connect Salesforce with your ERP, marketing automation, e-commerce, and analytics platforms through robust API integrations.",
+      "Accounts, contacts, products, orders and invoices kept in step with Business Central, so sales sees credit limits and open balances, and finance sees won deals.",
     Illustration: IntegrationSVG,
   },
   {
-    title: "Data Migration & Cleanup",
-    badge: { color: "bg-copper-500", label: "Clean Pipeline", sublabel: "Zero data loss" },
+    title: "Customization",
     description:
-      "Deduplicate, cleanse, map, and migrate your data from legacy CRMs, spreadsheets, or siloed databases into a pristine Salesforce org.",
+      "Flows, custom objects, Apex and Lightning Web Components where configuration isn't enough. We use clicks before code.",
+    Illustration: CustomizationSVG,
+  },
+  {
+    title: "Data migration and cleanup",
+    description:
+      "Duplicates merged, picklists normalized, owners assigned, and records loaded from spreadsheets or an old CRM with a reconciliation report.",
     Illustration: DataMigrationSVG,
   },
   {
-    title: "Admin Support & Optimization",
-    badge: { color: "bg-brand-500", label: "Org Health 87+", sublabel: "Continuous" },
+    title: "Admin support",
     description:
-      "Ongoing administration, user management, security reviews, and continuous improvement to keep your Salesforce org running at peak performance.",
+      "User setup, permission reviews, release-note checks and small improvements, so your org doesn't drift after go-live.",
     Illustration: AdminSupportSVG,
   },
 ];
 
 const benefits = [
   {
-    title: "360-degree customer view",
-    description: "Every interaction, purchase, and support ticket — unified across all touchpoints in a single profile.",
-    Illustration: Customer360SVG,
+    title: "One record per customer",
+    body: "Calls, emails, opportunities and cases on the same account, visible to sales and service.",
   },
   {
-    title: "Automated workflows",
-    description: "Eliminate repetitive tasks with Flow, Process Builder, and Apex-driven automation that keeps your team focused on selling.",
-    Illustration: AutomationSVG,
+    title: "Less manual follow-up",
+    body: "Flows assign leads, create tasks and send reminders, so deals don't stall waiting for someone to remember.",
   },
   {
-    title: "Mobile-ready access",
-    description: "Your field and remote teams get full CRM access from any device, anywhere — with offline support built in.",
-    Illustration: MobileSVG,
+    title: "Works on the road",
+    body: "Field and remote staff use the Salesforce mobile app with the same data and permissions.",
   },
   {
-    title: "Vast AppExchange ecosystem",
-    description: "Thousands of pre-built apps and components to extend Salesforce for virtually any business need.",
-    Illustration: AppExchangeSVG,
+    title: "Room to extend",
+    body: "AppExchange packages and custom objects cover needs that come up later, without a new system.",
   },
 ];
 
-/* ------------------------------------------------------------------ */
-/*  Component                                                          */
-/* ------------------------------------------------------------------ */
+const faqs: Faq[] = [
+  {
+    q: "What Salesforce work does ERP Biz Apps do?",
+    a: "Implementation of Sales Cloud and Service Cloud, customization, data migration, ERP integration and ongoing admin support.",
+  },
+  {
+    q: "How much does a Salesforce implementation cost?",
+    a: "It depends on scope. After a short discovery we give you a fixed price per phase, in writing, before any work starts.",
+  },
+  {
+    q: "Can Salesforce connect to Business Central?",
+    a: "Yes. We build these integrations, and our Salesforce Integration app for Business Central syncs records, documents and files in both directions.",
+  },
+];
 
 export default function SalesforceContent() {
   return (
     <>
-      {/* ============================================================ */}
-      {/*  HERO                                                        */}
-      {/* ============================================================ */}
-      <section className="relative overflow-hidden pt-6 pb-10 md:pt-8 md:pb-14">
-        <div className="absolute inset-0 opacity-30" />
+      <ServiceHero
+        mark={<SalesforceLogo size={24} />}
+        label="Sales Cloud and Service Cloud"
+        title={
+          <>
+            A CRM that matches <span className="mark">how you sell</span>.
+          </>
+        }
+        intro="Out of the box, Salesforce is a blank form. We configure it around your actual sales and service process, clean up the data going in, and connect it to your ERP so the numbers agree."
+        facts={[
+          ["Clouds", "Sales, Service"],
+          ["Connects to", "Business Central and others"],
+          ["Pricing", "Fixed per phase"],
+        ]}
+      />
 
-        <div className="container-main relative z-10 text-center">
-          <div className="flex items-center justify-center gap-2 mb-6">
-            <SalesforceLogo size={40} />
-            <span className="text-caption font-semibold text-ink tracking-tight">
-              Solutions
-            </span>
-          </div>
+      <OfferingSection
+        title="What a Salesforce project includes"
+        intro="From a first implementation to fixing an org that has drifted."
+        items={offerings}
+      />
 
-          <h1 className="text-display text-ink mb-5">
-            A CRM that works{" "}
-            <span className="text-brand-600">the way you sell.</span>
-          </h1>
+      <BenefitsBand title="What a well-set-up org gives you" items={benefits} />
 
-          <p className="text-body-lg text-muted leading-relaxed max-w-3xl mx-auto mb-8">
-            Salesforce is the world&apos;s leading CRM — but out of the box,
-            it&apos;s just a starting point. ERP Biz Apps configures,
-            customizes, and integrates Salesforce so it mirrors your actual sales
-            process, automates the busywork, and gives your leadership real
-            visibility into pipeline and performance.
-          </p>
+      <ProductCallout
+        slug="salesforce-integration"
+        lead="Keep Business Central and Salesforce in sync without middleware: customers, items, orders, invoices and files, with conflict detection and a full audit log."
+      />
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button href="/contact" size="lg">
-              Let&apos;s Talk CRM
-            </Button>
-            <Button href="/services" variant="secondary" size="lg">
-              All Services
-            </Button>
-          </div>
-        </div>
-      </section>
+      <FaqSection faqs={faqs} />
 
-      {/* ============================================================ */}
-      {/*  OFFERINGS                                                   */}
-      {/* ============================================================ */}
-      <section className="section-break bg-white">
-        <div className="container-main">
-          {/* Inline section heading */}
-          <FadeIn className="text-center mb-12">
-            <p className="text-[0.8125rem] font-semibold text-copper-500 tracking-wide uppercase mb-3">
-              What we offer
-            </p>
-            <h2 className="text-display-sm text-ink mb-4 text-balance">
-              Full-lifecycle Salesforce services.
-            </h2>
-            <p className="text-body-lg text-muted max-w-2xl mx-auto">
-              Tailored to SMBs — from first implementation to ongoing
-              optimization and support.
-            </p>
-          </FadeIn>
-
-          <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {offerings.map((item, index) => (
-              <FadeInChild
-                key={item.title}
-                index={index}
-                className="group rounded-lg shadow-card hover:shadow-card-hover border border-black/[0.04] bg-white transition-all duration-500 overflow-hidden"
-              >
-                {/* Illustration area */}
-                <div className="h-[140px] bg-wash/50 flex items-center justify-center px-4 overflow-hidden">
-                  <item.Illustration />
-                </div>
-
-                {/* Content */}
-                <div className="p-6">
-                  {/* Metric badge */}
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className={`w-[6px] h-[6px] rounded-full ${item.badge.color}`} />
-                    <span className="text-[0.6875rem] font-semibold text-ink tracking-tight">
-                      {item.badge.label}
-                    </span>
-                    <span className="text-[0.6875rem] text-muted">
-                      {item.badge.sublabel}
-                    </span>
-                  </div>
-
-                  <h3 className="text-[1.0625rem] font-semibold text-ink mb-2 tracking-tight">
-                    {item.title}
-                  </h3>
-                  <p className="text-[0.8125rem] text-muted leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </FadeInChild>
-            ))}
-          </FadeInStagger>
-        </div>
-      </section>
-
-      {/* ============================================================ */}
-      {/*  BENEFITS — Dark Section                                     */}
-      {/* ============================================================ */}
-      <section className="section-break bg-ink relative overflow-hidden">
-        <div className="absolute inset-0">
-        </div>
-
-        <div className="container-main relative z-10">
-          {/* Inline section heading — dark variant */}
-          <FadeIn className="text-center mb-12">
-            <p className="text-[0.8125rem] font-semibold text-copper-500 tracking-wide uppercase mb-3">
-              Why Salesforce
-            </p>
-            <h2 className="text-display-sm text-white mb-4 text-balance">
-              The CRM that grows with you.
-            </h2>
-            <p className="text-body-lg text-muted max-w-2xl mx-auto">
-              Powerful enough for enterprise, flexible enough for growing
-              businesses.
-            </p>
-          </FadeIn>
-
-          <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 max-w-4xl mx-auto">
-            {benefits.map((benefit, index) => (
-              <FadeInChild
-                key={benefit.title}
-                index={index}
-                className="rounded-lg bg-white/[0.03] border border-white/[0.06] overflow-hidden hover:bg-white/[0.05] transition-all duration-500"
-              >
-                {/* Illustration zone */}
-                <div className="h-[90px] flex items-center justify-center bg-white/[0.02]">
-                  <benefit.Illustration />
-                </div>
-
-                <div className="p-5">
-                  <h3 className="text-[1.0625rem] font-semibold text-white mb-1.5 tracking-tight">
-                    {benefit.title}
-                  </h3>
-                  <p className="text-[0.8125rem] text-muted leading-relaxed">
-                    {benefit.description}
-                  </p>
-                </div>
-              </FadeInChild>
-            ))}
-          </FadeInStagger>
-        </div>
-      </section>
-
-      {/* ============================================================ */}
-      {/*  CTA BANNER                                                  */}
-      {/* ============================================================ */}
       <CTABanner
-        title="Ready to unlock the full potential of Salesforce?"
-        subtitle="We'll configure it to match the way your team actually works."
-        buttonText="Let's Talk CRM"
+        title="Is your Salesforce org working against you?"
+        subtitle="We'll look at it with you and say what's worth fixing first."
+        buttonText="Book a call"
         buttonHref="/contact"
       />
     </>

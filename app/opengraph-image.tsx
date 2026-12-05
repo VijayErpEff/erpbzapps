@@ -24,10 +24,14 @@ export default function Image() {
           justifyContent: "space-between",
           padding: "72px 80px",
           background: C.bg,
-          backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent 47px, ${C.rule} 47px, ${C.rule} 48px)`,
+          position: "relative",
           color: C.canvas,
         }}
       >
+        {/* Ruled ledger lines */}
+        {Array.from({ length: 13 }, (_, i) => (
+          <div key={i} style={{ position: "absolute", left: 0, right: 0, top: 47 + i * 48, height: 1, background: C.rule }} />
+        ))}
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <div style={{ width: 72, height: 72, background: C.tile, borderRadius: 12, position: "relative", display: "flex" }}>
             {bar(17, 40, 6, C.canvas)}

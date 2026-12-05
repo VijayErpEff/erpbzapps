@@ -1,11 +1,17 @@
 "use client";
 
-import FadeIn, { FadeInStagger, FadeInChild } from "@/components/ui/FadeIn";
 import CTABanner from "@/components/ui/CTABanner";
-import Button from "@/components/ui/Button";
+import {
+  ServiceHero,
+  OfferingSection,
+  BenefitsBand,
+  FaqSection,
+  type Offering,
+  type Faq,
+} from "../ServiceLayout";
 
 /* ------------------------------------------------------------------ */
-/*  SVG Illustrations                                                  */
+/*  Illustrations                                                      */
 /* ------------------------------------------------------------------ */
 
 function DiscoverySVG() {
@@ -14,7 +20,7 @@ function DiscoverySVG() {
       {/* Whiteboard */}
       <rect
         x="60" y="18" width="160" height="100" rx="6"
-        stroke="var(--c-brand-500)" strokeWidth="1.5" fill="white"
+        stroke="var(--c-brand-500)" strokeWidth="1.5" fill="var(--c-surface)"
       />
       {/* Whiteboard stand */}
       <line
@@ -82,7 +88,7 @@ function WebAppSVG() {
       {/* Browser chrome */}
       <rect
         x="40" y="12" width="200" height="120" rx="8"
-        stroke="var(--c-line-strong)" strokeWidth="1.5" fill="white"
+        stroke="var(--c-line-strong)" strokeWidth="1.5" fill="var(--c-surface)"
       />
       {/* Title bar */}
       <rect
@@ -141,7 +147,7 @@ function MobileAppSVG() {
       {/* Phone frame 1 (main) */}
       <rect
         x="100" y="8" width="80" height="128" rx="14"
-        stroke="var(--c-ink)" strokeWidth="2" fill="white"
+        stroke="var(--c-ink)" strokeWidth="2" fill="var(--c-surface)"
       />
       {/* Notch */}
       <rect x="124" y="12" width="32" height="6" rx="3" fill="var(--c-ink)" />
@@ -175,14 +181,14 @@ function MobileAppSVG() {
       {/* Phone frame 2 (behind, left) */}
       <rect
         x="50" y="22" width="56" height="100" rx="10"
-        stroke="var(--c-line-strong)" strokeWidth="1.5" fill="white" opacity="0.5"
+        stroke="var(--c-line-strong)" strokeWidth="1.5" fill="var(--c-surface)" opacity="0.5"
       />
       <rect x="56" y="36" width="44" height="20" rx="4" fill="var(--c-brand-300)" fillOpacity={0.06} opacity="0.5" />
 
       {/* Phone frame 3 (behind, right) */}
       <rect
         x="174" y="22" width="56" height="100" rx="10"
-        stroke="var(--c-line-strong)" strokeWidth="1.5" fill="white" opacity="0.5"
+        stroke="var(--c-line-strong)" strokeWidth="1.5" fill="var(--c-surface)" opacity="0.5"
       />
       <rect x="180" y="36" width="44" height="20" rx="4" fill="var(--c-brand-500)" fillOpacity={0.06} opacity="0.5" />
     </svg>
@@ -194,7 +200,7 @@ function ApiSVG() {
     <svg viewBox="0 0 280 140" fill="none" className="w-full h-full">
       {/* Left endpoint box */}
       <rect x="20" y="30" width="72" height="80" rx="8"
-        stroke="var(--c-brand-500)" strokeWidth="1.5" fill="white"
+        stroke="var(--c-brand-500)" strokeWidth="1.5" fill="var(--c-surface)"
       />
       <text x="56" y="50" textAnchor="middle" fill="var(--c-brand-500)" fontSize="8" fontWeight="600">
         CLIENT
@@ -208,7 +214,7 @@ function ApiSVG() {
 
       {/* Center API box */}
       <rect x="110" y="20" width="60" height="100" rx="10"
-        stroke="var(--c-brand-300)" strokeWidth="1.5" fill="white"
+        stroke="var(--c-brand-300)" strokeWidth="1.5" fill="var(--c-surface)"
       />
       <text x="140" y="42" textAnchor="middle" fill="var(--c-brand-300)" fontSize="8" fontWeight="600">
         API
@@ -229,7 +235,7 @@ function ApiSVG() {
 
       {/* Right endpoint box */}
       <rect x="188" y="30" width="72" height="80" rx="8"
-        stroke="var(--c-brand-500)" strokeWidth="1.5" fill="white"
+        stroke="var(--c-brand-500)" strokeWidth="1.5" fill="var(--c-surface)"
       />
       <text x="224" y="50" textAnchor="middle" fill="var(--c-brand-500)" fontSize="8" fontWeight="600">
         SERVER
@@ -352,419 +358,102 @@ function MaintenanceSVG() {
 /*  Advantage SVG Illustrations (dark theme)                           */
 /* ------------------------------------------------------------------ */
 
-function PuzzleSVG() {
-  return (
-    <svg viewBox="0 0 200 100" fill="none" className="w-full h-full">
-      {/* Puzzle piece 1 */}
-      <path
-        d="M30 30 H62 V40 Q68 38 68 44 Q68 50 62 48 V60 H30 V48 Q24 50 24 44 Q24 38 30 40 Z"
-        stroke="var(--c-brand-500)" strokeWidth="1.5" fill="var(--c-brand-500)" fillOpacity={0.08}
-      />
-      {/* Puzzle piece 2 */}
-      <path
-        d="M68 30 H100 V40 Q106 38 106 44 Q106 50 100 48 V60 H68 V48 Q62 50 62 44 Q62 38 68 40 Z"
-        stroke="var(--c-brand-300)" strokeWidth="1.5" fill="var(--c-brand-300)" fillOpacity={0.08}
-      />
-      {/* Puzzle piece 3 */}
-      <path
-        d="M108 30 H140 V40 Q146 38 146 44 Q146 50 140 48 V60 H108 V48 Q102 50 102 44 Q102 38 108 40 Z"
-        stroke="var(--c-brand-500)" strokeWidth="1.5" fill="var(--c-brand-500)" fillOpacity={0.06}
-      />
-      {/* Connecting sparkles */}
-      {[{ cx: 65, cy: 26 }, { cx: 105, cy: 26 }].map((s, i) => (
-        <circle key={i} cx={s.cx} cy={s.cy} r="2" fill="var(--c-brand-500)" fillOpacity={0.4} />
-      ))}
-      {/* "Custom fit" label */}
-      <g>
-        <rect x="55" y="70" width="60" height="14" rx="4" fill="white" fillOpacity={0.06}
-          stroke="white" strokeWidth="0.5" strokeOpacity={0.1} />
-        <text x="85" y="80" textAnchor="middle" fill="white" fillOpacity={0.5} fontSize="6" fontWeight="500">
-          perfect fit
-        </text>
-      </g>
-    </svg>
-  );
-}
-
-function TechStackSVG() {
-  return (
-    <svg viewBox="0 0 200 100" fill="none" className="w-full h-full">
-      {/* Stack layers */}
-      {[
-        { y: 14, label: "React / Next.js", color: "var(--c-brand-500)" },
-        { y: 34, label: "Node / API", color: "var(--c-brand-300)" },
-        { y: 54, label: "Database", color: "var(--c-brand-500)" },
-        { y: 74, label: "Cloud", color: "var(--c-brand-300)" },
-      ].map((layer) => (
-        <g key={layer.label}>
-          <rect x="40" y={layer.y} width="120" height="16" rx="4"
-            fill={layer.color} fillOpacity={0.08}
-            stroke={layer.color} strokeWidth="0.75" strokeOpacity={0.3} />
-          <text x="100" y={layer.y + 11} textAnchor="middle"
-            fill="white" fillOpacity={0.6} fontSize="6" fontWeight="500">
-            {layer.label}
-          </text>
-        </g>
-      ))}
-      {/* Connecting arrows between layers */}
-      {[28, 48, 68].map((y, i) => (
-        <path key={`arrow-${i}`}
-          d={`M100 ${y + 2} L100 ${y + 6}`}
-          stroke="white" strokeWidth="0.75" strokeOpacity={0.2}
-          markerEnd="url(#arrowWhite)"
-        />
-      ))}
-      <defs>
-        <marker id="arrowWhite" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto">
-          <path d="M0,0 L4,2 L0,4" fill="none" stroke="white" strokeWidth="0.75" strokeOpacity="0.3" />
-        </marker>
-      </defs>
-    </svg>
-  );
-}
-
-function IntegrationSVG() {
-  return (
-    <svg viewBox="0 0 200 100" fill="none" className="w-full h-full">
-      {/* Center hub */}
-      <circle cx="100" cy="50" r="16" stroke="var(--c-brand-500)" strokeWidth="1.5"
-        fill="var(--c-brand-500)" fillOpacity={0.06}
-      />
-      <text x="100" y="53" textAnchor="middle" fill="white" fillOpacity={0.6}
-        fontSize="6" fontWeight="600">
-        HUB
-      </text>
-      {/* Satellite nodes */}
-      {[
-        { cx: 40, cy: 30, label: "ERP" },
-        { cx: 160, cy: 30, label: "CRM" },
-        { cx: 40, cy: 75, label: "API" },
-        { cx: 160, cy: 75, label: "DB" },
-      ].map((node) => (
-        <g key={node.label}>
-          <circle cx={node.cx} cy={node.cy} r="12"
-            stroke="var(--c-brand-300)" strokeWidth="1" fill="var(--c-brand-300)" fillOpacity={0.06} />
-          <text x={node.cx} y={node.cy + 3} textAnchor="middle"
-            fill="white" fillOpacity={0.5} fontSize="5.5" fontWeight="500">
-            {node.label}
-          </text>
-        </g>
-      ))}
-      {/* Connection lines */}
-      {[
-        { x1: 52, y1: 35, x2: 84, y2: 44 },
-        { x1: 148, y1: 35, x2: 116, y2: 44 },
-        { x1: 52, y1: 70, x2: 84, y2: 56 },
-        { x1: 148, y1: 70, x2: 116, y2: 56 },
-      ].map((line, i) => (
-        <line key={`line-${i}`}
-          x1={line.x1} y1={line.y1} x2={line.x2} y2={line.y2}
-          stroke="white" strokeWidth="0.75" strokeOpacity={0.15} strokeDasharray="3 2"
-        />
-      ))}
-    </svg>
-  );
-}
-
-function AgileSVG() {
-  return (
-    <svg viewBox="0 0 200 100" fill="none" className="w-full h-full">
-      {/* Sprint cycle arc */}
-      <path
-        d="M60 50 Q60 20 100 20 Q140 20 140 50 Q140 80 100 80 Q60 80 60 50"
-        stroke="var(--c-brand-500)" strokeWidth="1.5" fill="none" strokeOpacity={0.3}
-      />
-      {/* Inner cycle */}
-      <path
-        d="M72 50 Q72 30 100 30 Q128 30 128 50 Q128 70 100 70 Q72 70 72 50"
-        stroke="var(--c-brand-300)" strokeWidth="1" fill="none" strokeOpacity={0.2}
-      />
-      {/* Phase nodes on cycle */}
-      {[
-        { cx: 100, cy: 20, label: "Plan" },
-        { cx: 140, cy: 50, label: "Build" },
-        { cx: 100, cy: 80, label: "Test" },
-        { cx: 60, cy: 50, label: "Ship" },
-      ].map((node) => (
-        <g key={node.label}>
-          <circle cx={node.cx} cy={node.cy} r="10"
-            fill={node.label === "Ship" ? "var(--c-brand-300)" : "var(--c-brand-500)"} fillOpacity={0.08}
-            stroke={node.label === "Ship" ? "var(--c-brand-300)" : "var(--c-brand-500)"} strokeWidth="1" strokeOpacity={0.3} />
-          <text x={node.cx} y={node.cy + 3} textAnchor="middle"
-            fill="white" fillOpacity={0.5} fontSize="5" fontWeight="500">
-            {node.label}
-          </text>
-        </g>
-      ))}
-      {/* Directional arrows */}
-      {[
-        { d: "M112 22 L126 32" },
-        { d: "M138 62 L126 72" },
-        { d: "M88 78 L74 68" },
-        { d: "M62 38 L74 28" },
-      ].map((arrow, i) => (
-        <path key={`arr-${i}`} d={arrow.d}
-          stroke="white" strokeWidth="0.75" strokeOpacity={0.2}
-          strokeLinecap="round" markerEnd="url(#arrowWhite2)"
-        />
-      ))}
-      {/* Sprint number */}
-      <g>
-        <text x="100" y="52" textAnchor="middle" fill="white" fillOpacity={0.3} fontSize="7" fontWeight="600">
-          Sprint N
-        </text>
-      </g>
-      {/* Iteration dots */}
-      {[155, 165, 175].map((x, i) => (
-        <g key={`iter-${i}`}>
-          <circle cx={x} cy={50} r="3" stroke="white" strokeWidth="0.5" strokeOpacity={0.15}
-            fill="white" fillOpacity={0.03} />
-          <text x={x} y={52} textAnchor="middle" fill="white" fillOpacity={0.25} fontSize="4">
-            {i + 1}
-          </text>
-        </g>
-      ))}
-      <defs>
-        <marker id="arrowWhite2" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto">
-          <path d="M0,0 L4,2 L0,4" fill="none" stroke="white" strokeWidth="0.75" strokeOpacity="0.3" />
-        </marker>
-      </defs>
-    </svg>
-  );
-}
-
 /* ------------------------------------------------------------------ */
-/*  Data                                                               */
+/*  Content                                                            */
 /* ------------------------------------------------------------------ */
 
-const processSteps = [
+const offerings: Offering[] = [
   {
-    title: "Discovery & Requirements",
+    title: "Discovery and a written spec",
     description:
-      "We immerse ourselves in your workflows, pain points, and goals through collaborative workshops to define the solution that truly fits.",
-    badge: { color: "var(--c-brand-500)", label: "Avg 2 weeks", sublabel: "to spec" },
+      "Workshops with the people who do the work, a walkthrough of the spreadsheets and workarounds in use today, and a written specification with screens and a price before any code is written.",
     Illustration: DiscoverySVG,
   },
   {
-    title: "Web Application Development",
+    title: "Web applications",
     description:
-      "Responsive, performant web applications built with modern frameworks and production-grade architecture from day one.",
-    badge: { color: "var(--c-brand-300)", label: "React / Next.js", sublabel: "stack" },
+      "Portals, internal tools and dashboards built with React and Next.js, hosted on Azure or AWS, signed in with your Microsoft 365 accounts.",
     Illustration: WebAppSVG,
   },
   {
-    title: "Mobile Applications",
-    description:
-      "Native and cross-platform mobile apps that put your business tools in your team's pocket, designed for real-world use.",
-    badge: { color: "var(--c-brand-500)", label: "iOS & Android", sublabel: "cross-platform" },
+    title: "Mobile apps",
+    description: "Cross-platform iOS and Android apps for field staff: inspections, deliveries, time entry, photos.",
     Illustration: MobileAppSVG,
   },
   {
-    title: "API Development & Integration",
+    title: "APIs and connectors",
     description:
-      "Robust, documented APIs that connect your custom application to ERP, CRM, and third-party services with reliability built in.",
-    badge: { color: "var(--c-brand-300)", label: "REST / GraphQL", sublabel: "protocols" },
+      "Documented APIs that let your custom app read and write Business Central and Salesforce data with the same permissions your users have.",
     Illustration: ApiSVG,
   },
   {
-    title: "Maintenance & Iteration",
-    description:
-      "Ongoing support, feature enhancements, and performance optimization to keep your application evolving with your business.",
-    badge: { color: "var(--c-brand-500)", label: "99.9% uptime", sublabel: "SLA target" },
+    title: "Maintenance",
+    description: "Fixes, dependency updates and new features on a monthly plan, so the app doesn't rot after launch.",
     Illustration: MaintenanceSVG,
   },
 ];
 
 const advantages = [
   {
-    title: "Built for You",
-    description:
-      "Every feature designed around your specific processes -- not generic templates you have to work around.",
-    gradient: "from-brand-500 to-brand-600",
-    Illustration: PuzzleSVG,
+    title: "Fits your process",
+    body: "Screens and steps designed around the way your team works, not a template you have to work around.",
   },
   {
-    title: "Modern Stack",
-    description:
-      "Built on proven, scalable technologies that are maintainable, secure, and performant from the ground up.",
-    gradient: "from-brand-500 to-brand-600",
-    Illustration: TechStackSVG,
+    title: "Mainstream technology",
+    body: "React, Next.js, Node.js, .NET, AL. Any competent developer can pick it up later; you're not locked in to us.",
   },
   {
-    title: "Seamless Integration",
-    description:
-      "Your custom app connects natively with your existing ERP, CRM, and every business tool in your ecosystem.",
-    gradient: "from-brand-500 to-brand-500",
-    Illustration: IntegrationSVG,
+    title: "Talks to your ERP and CRM",
+    body: "Built on Business Central and Salesforce APIs from the start, not bolted on at the end.",
   },
   {
-    title: "Iterative Delivery",
-    description:
-      "You see working software early and often -- no black boxes, no surprises at launch, just steady progress.",
-    gradient: "from-brand-500 to-brand-500",
-    Illustration: AgileSVG,
+    title: "Working software every two weeks",
+    body: "You see and use real builds throughout, so there are no surprises at launch.",
   },
 ];
 
-/* ------------------------------------------------------------------ */
-/*  Component                                                          */
-/* ------------------------------------------------------------------ */
+const faqs: Faq[] = [
+  {
+    q: "What kinds of applications do you build?",
+    a: "Customer and vendor portals, workflow tools, reporting dashboards, mobile apps for field staff, Business Central extensions in AL, and integrations between existing systems.",
+  },
+  {
+    q: "What technology do you use?",
+    a: "React, Next.js, Node.js and .NET on Azure or AWS for web and mobile, and AL for Business Central extensions. We pick per project and explain why.",
+  },
+  {
+    q: "How do you make sure it does what we need?",
+    a: "A written spec before we start, then a working build every two weeks that your team uses and comments on.",
+  },
+];
 
 export default function CustomDevContent() {
   return (
     <>
-      {/* --- Hero --- */}
-      <section className="relative overflow-hidden pt-6 pb-10 md:pt-8 md:pb-14">
-        <div className="absolute inset-0 opacity-30" />
+      <ServiceHero
+        title={
+          <>
+            When the standard software <span className="mark">stops short</span>.
+          </>
+        }
+        intro="Some processes don't fit any package: a customer portal, a field app, a pricing tool your sales team keeps in a spreadsheet. We build those, connected to Business Central and Salesforce."
+        facts={[
+          ["Starts with", "A written spec and price"],
+          ["Builds", "Web, mobile, AL extensions"],
+          ["Hosting", "Azure or AWS"],
+        ]}
+      />
 
-        <div className="container-main relative z-10 text-center">
-          <p className="text-brand-500 text-[0.8125rem] font-semibold tracking-wide uppercase mb-5">
-            Custom Software
-          </p>
+      <OfferingSection title="What we build" items={offerings} />
 
-          <h1 className="text-display text-ink mb-5">
-            When off-the-shelf{" "}
-            <span className="text-brand-600">isn&apos;t enough.</span>
-          </h1>
+      <BenefitsBand title="Why build instead of buy" intro="When custom is the right call, this is what you get." items={advantages} />
 
-          <p className="text-[0.8125rem] text-muted leading-relaxed max-w-2xl mx-auto mb-8">
-            Sometimes your business needs a solution that doesn&apos;t exist
-            yet. We build custom web and mobile applications designed around your
-            specific processes -- not the other way around.
-          </p>
+      <FaqSection faqs={faqs} />
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button href="/contact" size="lg">
-              Start a Conversation
-            </Button>
-            <Button href="/services" variant="secondary" size="lg">
-              All Services
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* --- Process --- */}
-      <section className="py-section bg-white">
-        <div className="container-main">
-          {/* Section header (inline, no SectionHeading import) */}
-          <FadeIn className="text-center mb-12">
-            <p className="text-brand-500 text-[0.6875rem] font-semibold tracking-wide uppercase mb-3">
-              Our process
-            </p>
-            <h2 className="text-display-sm text-ink mb-3">
-              From idea to production.
-            </h2>
-            <p className="text-[0.8125rem] text-muted max-w-xl mx-auto">
-              We build with transparency and precision -- you see progress every
-              step of the way.
-            </p>
-          </FadeIn>
-
-          <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {processSteps.map((step, index) => {
-              const Illust = step.Illustration;
-              return (
-                <FadeInChild
-                  key={step.title}
-                  index={index}
-                  className="group rounded-lg bg-white shadow-card hover:shadow-card-hover border border-black/[0.04] p-6 transition-all duration-500 hover:-translate-y-0.5"
-                >
-                  {/* Step number */}
-                  <span className="text-[0.6875rem] font-bold text-brand-500 mb-3 block">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
-                  {/* Illustration area */}
-                  <div className="rounded-2xl bg-wash/50 h-[140px] mb-4 overflow-hidden flex items-center justify-center">
-                    <Illust />
-                  </div>
-
-                  {/* Metric badge */}
-                  <div className="flex items-center gap-2 mb-3">
-                    <span
-                      className="w-[6px] h-[6px] rounded-full flex-shrink-0"
-                      style={{ backgroundColor: step.badge.color }}
-                    />
-                    <span className="text-[0.6875rem] font-medium text-ink">
-                      {step.badge.label}
-                    </span>
-                    <span className="text-[0.6875rem] text-muted">
-                      {step.badge.sublabel}
-                    </span>
-                  </div>
-
-                  {/* Title & description */}
-                  <h3 className="text-[1.0625rem] font-semibold text-ink mb-2 leading-snug">
-                    {step.title}
-                  </h3>
-                  <p className="text-[0.8125rem] text-muted leading-relaxed">
-                    {step.description}
-                  </p>
-                </FadeInChild>
-              );
-            })}
-          </FadeInStagger>
-        </div>
-      </section>
-
-      {/* --- Advantages (dark) --- */}
-      <section className="py-section bg-ink relative overflow-hidden">
-        <div className="absolute inset-0">
-        </div>
-
-        <div className="container-main relative z-10">
-          {/* Section header */}
-          <FadeIn className="text-center mb-12">
-            <p className="text-brand-400 text-[0.6875rem] font-semibold tracking-wide uppercase mb-3">
-              Why custom
-            </p>
-            <h2 className="text-display-sm text-white mb-3">
-              Software built around your business.
-            </h2>
-            <p className="text-[0.8125rem] text-muted max-w-xl mx-auto">
-              Not the other way around. Custom development means every feature
-              serves a purpose.
-            </p>
-          </FadeIn>
-
-          <FadeInStagger className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 max-w-4xl mx-auto">
-            {advantages.map((item, index) => {
-              const Illust = item.Illustration;
-              return (
-                <FadeInChild
-                  key={item.title}
-                  index={index}
-                  className="group rounded-lg bg-white/[0.03] border border-white/[0.06] p-6 hover:bg-white/[0.06] transition-all duration-500"
-                >
-                  {/* Illustration zone */}
-                  <div className="rounded-2xl bg-white/[0.03] border border-white/[0.04] h-[110px] mb-5 overflow-hidden flex items-center justify-center">
-                    <Illust />
-                  </div>
-
-                  {/* Gradient dot */}
-                  <div
-                    className={`w-[7px] h-[7px] rounded-full bg-gradient-to-r ${item.gradient} mb-4`}
-                  />
-
-                  <h3 className="text-[1.0625rem] font-semibold text-white mb-2 leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-[0.8125rem] text-muted leading-relaxed">
-                    {item.description}
-                  </p>
-                </FadeInChild>
-              );
-            })}
-          </FadeInStagger>
-        </div>
-      </section>
-
-      {/* --- CTA --- */}
       <CTABanner
-        title="Have a unique challenge? Let's build the right solution together."
-        subtitle="We'll scope, design, and deliver software that fits your business perfectly."
-        buttonText="Start a Conversation"
+        title="Running part of the business in a spreadsheet?"
+        subtitle="Show it to us. We'll tell you whether it needs custom software or just better setup."
+        buttonText="Book a call"
         buttonHref="/contact"
       />
     </>

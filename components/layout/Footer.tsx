@@ -94,15 +94,15 @@ export default function Footer() {
 
       <div className="container-wide">
         <div className="double-rule border-ink/80" aria-hidden="true" />
-        <div className="py-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-micro text-muted">
+        <div className="py-6 flex flex-col-reverse gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <p className="text-micro text-muted max-w-[90ch]">
             © {new Date().getFullYear()} {SITE_LEGAL_NAME}. Microsoft, Dynamics 365 and Business Central are
             trademarks of Microsoft Corporation. Salesforce is a trademark of Salesforce, Inc.
           </p>
-          <ul className="flex flex-wrap gap-x-5">
+          <ul className="flex flex-wrap gap-x-6 lg:flex-nowrap lg:shrink-0">
             {legal.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className={linkCls}>
+                <Link href={l.href} className={`${linkCls} whitespace-nowrap`}>
                   {l.label}
                 </Link>
               </li>

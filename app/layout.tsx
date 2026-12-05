@@ -24,8 +24,8 @@ const BASE_URL = "https://erpbizapps.com";
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "ERP Biz Apps — ERP & CRM Solutions for Growing Businesses",
-    template: "%s — ERP Biz Apps",
+    default: "ERP Biz Apps: Business Central and Salesforce, in balance",
+    template: "%s | ERP Biz Apps",
   },
   description: SITE_DESCRIPTION,
   keywords: [
@@ -45,13 +45,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: BASE_URL,
     siteName: "ERP Biz Apps",
-    title: "ERP Biz Apps — ERP & CRM Solutions for Growing Businesses",
+    title: "ERP Biz Apps: Business Central and Salesforce, in balance",
     description: SITE_DESCRIPTION,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ERP Biz Apps — ERP & CRM Solutions for Growing Businesses" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ERP Biz Apps: Business Central and Salesforce, in balance" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ERP Biz Apps — ERP & CRM Solutions for Growing Businesses",
+    title: "ERP Biz Apps: Business Central and Salesforce, in balance",
     description: SITE_DESCRIPTION,
     images: ["/opengraph-image"],
   },

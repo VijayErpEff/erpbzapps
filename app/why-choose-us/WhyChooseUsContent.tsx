@@ -93,7 +93,7 @@ function TransparentVisual() {
       </g>
       {/* Document pages */}
       <g>
-        <rect x="175" y="24" width="70" height="90" rx="6" fill="white" />
+        <rect x="175" y="24" width="70" height="90" rx="6" fill="var(--c-surface)" />
         <rect x="175" y="24" width="70" height="90" rx="6" stroke="var(--c-line)" strokeWidth="0.5" />
         <rect x="175" y="24" width="70" height="16" rx="6" fill="var(--c-wash)" />
         <rect x="175" y="34" width="70" height="6" fill="var(--c-wash)" />
@@ -128,7 +128,7 @@ function AgileVisual() {
     <svg viewBox="0 0 280 140" fill="none" className="w-full h-full">
       <g>
         {/* Board frame */}
-        <rect x="20" y="12" width="240" height="116" rx="8" fill="white" />
+        <rect x="20" y="12" width="240" height="116" rx="8" fill="var(--c-surface)" />
         <rect x="20" y="12" width="240" height="116" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         {/* Column dividers */}
         <line x1="100" y1="12" x2="100" y2="128" stroke="var(--c-line)" strokeWidth="0.5" />
@@ -225,118 +225,91 @@ function PartnerVisual() {
   );
 }
 
-const differentiators = [
-  { number: "01", title: "SMB DNA", description: "We build for SMBs from the ground up — right-sized scope, right-sized budget. No enterprise bloat, no unnecessary complexity.", visual: SMBVisual, accent: "bg-brand-500" },
-  { number: "02", title: "Dual-Platform Expertise", description: "One partner for both your ERP and CRM — seamless integration, single point of accountability. No finger-pointing between vendors.", visual: DualVisual, accent: "bg-brand-500" },
-  { number: "03", title: "No Black Boxes", description: "We document everything, train your team thoroughly, and build systems you own. No vendor lock-in, no proprietary traps.", visual: TransparentVisual, accent: "bg-brand-500" },
-  { number: "04", title: "Agile & Responsive", description: "Work directly with senior consultants — not handed off to junior resources after the sale. Fast decisions, fast delivery.", visual: AgileVisual, accent: "bg-brand-500" },
-  { number: "05", title: "Long-Term Partnership", description: "We measure success by your outcomes, not our billable hours. Our goal is to become the technology partner you keep coming back to.", visual: PartnerVisual, accent: "bg-brand-500" },
-];
-
-const stats = [
-  { value: "100%", label: "SMB Focus", sub: "No enterprise leftovers" },
-  { value: "2-in-1", label: "ERP + CRM", sub: "Single partner" },
-  { value: "0", label: "Hidden Fees", sub: "Transparent pricing" },
+const points = [
+  {
+    title: "Sized for small and mid-size companies",
+    description:
+      "Scope and budget that match a 20 to 300 person business. We don't bring enterprise process overhead to a company that closes the books with three people.",
+    visual: SMBVisual,
+  },
+  {
+    title: "Both platforms, one team",
+    description:
+      "Business Central and Salesforce handled by the same people, so when the integration between them breaks, there's no back-and-forth between two vendors about whose side it is.",
+    visual: DualVisual,
+  },
+  {
+    title: "Everything written down",
+    description:
+      "Setup decisions, customizations and integrations are documented and handed over, and your team is trained on them. If you ever move to another provider, they can pick it up.",
+    visual: TransparentVisual,
+  },
+  {
+    title: "You talk to the people doing the work",
+    description:
+      "The consultant who scopes your project is the one who configures it. No hand-off to someone new after the contract is signed.",
+    visual: AgileVisual,
+  },
+  {
+    title: "Still here after go-live",
+    description:
+      "Support plans, update testing and small improvements, so the system keeps up with the business instead of being frozen at launch.",
+    visual: PartnerVisual,
+  },
 ];
 
 export default function WhyChooseUsContent() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative pt-6 pb-10 md:pt-8 md:pb-14 overflow-hidden">
-        <div className="container-main relative z-10">
-          <p
-            className="text-brand-500 text-caption font-semibold tracking-wide uppercase mb-4"
-          >Why Choose Us</p>
-          <h1
-            className="text-display text-ink max-w-3xl"
-          >
-            We&apos;re not the biggest.{" "}
-            <span className="text-brand-600">We&apos;re the most focused.</span>
+      <section className="pt-8 pb-section-sm">
+        <div className="container-wide grid gap-10 lg:grid-cols-12 lg:items-end">
+          <h1 className="lg:col-span-7 text-display text-ink max-w-[16ch]">
+            Not the biggest firm. <span className="mark">A focused one.</span>
           </h1>
-          <p
-            className="text-body-lg text-muted mt-4 max-w-lg"
-          >Five reasons businesses choose to work with us — and keep working with us.</p>
+          <p className="lg:col-span-4 lg:col-start-9 text-body-lg text-muted">
+            Five things that are true about working with us, and that we&apos;d want to know if we were hiring a
+            consultant ourselves.
+          </p>
         </div>
       </section>
 
-      {/* Stats bar */}
-      <section className="pb-6 pt-2">
-        <div className="container-main">
-          <FadeIn>
-            <div className="grid grid-cols-3 gap-4 rounded-lg bg-ink p-6 md:p-8">
-              {stats.map((stat, i) => (
-                <div key={stat.label} className={`text-center ${i < 2 ? "border-r border-white/10" : ""}`}>
-                  <p className="text-[clamp(1.5rem,3vw,2.25rem)] font-bold text-brand-600 leading-none">
-                    {stat.value}
-                  </p>
-                  <p className="text-[0.75rem] font-semibold text-white mt-1.5">{stat.label}</p>
-                  <p className="text-[0.625rem] text-muted mt-0.5">{stat.sub}</p>
-                </div>
-              ))}
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* Differentiators */}
-      <section className="py-section-sm">
-        <div className="container-main">
-          <div className="space-y-4">
-            {differentiators.map((item, index) => {
-              const Visual = item.visual;
-              return (
-                <FadeIn
-                  key={item.number}
-                  delay={index * 0.1}
-                >
+      {/* Alternating rows: picture and text swap sides each time */}
+      <section className="pb-section">
+        <ol className="container-wide border-t border-ink">
+          {points.map((item, index) => {
+            const Visual = item.visual;
+            const flip = index % 2 === 1;
+            return (
+              <li key={item.title} className="border-b border-line">
+                <FadeIn className="grid gap-8 py-10 md:grid-cols-12 md:items-center">
                   <div
-                    className="group grid grid-cols-1 md:grid-cols-[1.2fr_1fr] card-hover"
+                    className={`md:col-span-6 h-[200px] md:h-[220px] rounded-lg bg-wash border border-line overflow-hidden ${
+                      flip ? "md:order-2 md:col-start-7" : ""
+                    }`}
+                    aria-hidden="true"
                   >
-                    {/* Illustration */}
-                    <div className=" relative h-[200px] sm:h-[160px] md:h-auto bg-wash/50 overflow-hidden">
-                      <Visual />
-                    </div>
-                    {/* Content */}
-                    <div className="card-content p-5 md:p-7 flex flex-col justify-center">
-                      <div className="flex items-center gap-2 mb-3">
-                        <div className={`w-1.5 h-1.5 rounded-full ${item.accent}`} />
-                        <span className="text-[0.6875rem] font-bold text-brand-600 tracking-wide">{item.number}</span>
-                        <span className="text-[0.625rem] text-muted">Differentiator</span>
-                      </div>
-                      <h3 className="text-[1.0625rem] font-semibold text-ink leading-snug mb-2 group-hover:text-brand-500 transition-colors duration-300">
-                        {item.title}
-                      </h3>
-                      <p className="text-[0.8125rem] text-muted leading-relaxed">{item.description}</p>
-                    </div>
+                    <Visual />
+                  </div>
+                  <div className={`md:col-span-5 ${flip ? "md:order-1" : "md:col-start-8"}`}>
+                    <span className="font-display text-title text-brand-600 tabular" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <h2 className="text-headline text-ink mt-2">{item.title}</h2>
+                    <p className="text-body text-muted mt-3 max-w-[52ch]">{item.description}</p>
                   </div>
                 </FadeIn>
-              );
-            })}
-          </div>
-        </div>
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-section-sm bg-wash/50">
-        <div className="container-main text-center">
-          <FadeIn>
-            <p className="text-brand-500 text-caption font-semibold tracking-wide uppercase mb-3">Testimonials</p>
-            <h2 className="text-display-sm text-ink mb-6">What our clients say.</h2>
-            <div className="max-w-md mx-auto rounded-lg bg-white shadow-card border border-black/[0.04] p-8">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" className="mx-auto mb-4">
-                <path d="M10 8H6a2 2 0 00-2 2v4a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H6l2-4zm10 0h-4a2 2 0 00-2 2v4a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2h-2l2-4z" fill="var(--c-line-strong)" />
-              </svg>
-              <p className="text-body text-muted italic leading-relaxed">
-                Client testimonials coming soon. We&apos;re currently working with
-                our first cohort of clients and will share their stories here.
-              </p>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      <CTABanner title="See the difference a focused partner can make." buttonText="Schedule a Free Consultation" buttonHref="/contact" />
+      <CTABanner
+        title="See if we're the right fit."
+        subtitle="A 30-minute call. If we're not the right team for it, we'll tell you who might be."
+        buttonText="Book a call"
+        buttonHref="/contact"
+      />
     </>
   );
 }

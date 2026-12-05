@@ -77,8 +77,8 @@ export default function ProductsBand() {
             We also build the apps we kept needing.
           </h2>
           <p className="text-body-lg text-brand-200 lg:col-span-5 max-w-[46ch]">
-            Two Business Central extensions, built from problems we solved by hand on client projects. Both are
-            going through Microsoft&apos;s AppSource review for the US and Canada.
+            Two Business Central extensions for problems the standard product leaves to spreadsheets. Both are
+            being prepared for Microsoft AppSource, for companies in the US and Canada.
           </p>
         </div>
 

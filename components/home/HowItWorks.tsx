@@ -7,7 +7,7 @@ function DiscoverVisual() {
     <svg viewBox="0 0 280 140" fill="none" className="w-full h-full">
       {/* ── Assessment score ring ── */}
       <g>
-        <rect x="16" y="14" width="80" height="80" rx="8" fill="white" />
+        <rect x="16" y="14" width="80" height="80" rx="8" fill="var(--c-surface)" />
         <rect x="16" y="14" width="80" height="80" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="56" y="28" fontSize="4" fontWeight="600" fill="var(--c-muted)" textAnchor="middle">Business Readiness</text>
         <circle cx="56" cy="58" r="22" stroke="var(--c-line)" strokeWidth="3" fill="none" opacity="0.3" />
@@ -24,7 +24,7 @@ function DiscoverVisual() {
 
       {/* ── Stakeholders interviewed ── */}
       <g>
-        <rect x="104" y="14" width="80" height="42" rx="8" fill="white" />
+        <rect x="104" y="14" width="80" height="42" rx="8" fill="var(--c-surface)" />
         <rect x="104" y="14" width="80" height="42" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="114" y="28" fontSize="4" fontWeight="600" fill="var(--c-muted)">Stakeholders</text>
         <text x="114" y="46" fontSize="16" fontWeight="800" fill="var(--c-ink)">
@@ -37,7 +37,7 @@ function DiscoverVisual() {
 
       {/* ── Scope areas card ── */}
       <g>
-        <rect x="192" y="14" width="72" height="42" rx="8" fill="white" />
+        <rect x="192" y="14" width="72" height="42" rx="8" fill="var(--c-surface)" />
         <rect x="192" y="14" width="72" height="42" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="202" y="28" fontSize="4" fontWeight="600" fill="var(--c-muted)">Scope Areas</text>
         <text x="202" y="48" fontSize="18" fontWeight="800" fill="var(--c-ink)">
@@ -48,7 +48,7 @@ function DiscoverVisual() {
 
       {/* ── Requirements progress ── */}
       <g>
-        <rect x="104" y="64" width="160" height="30" rx="8" fill="white" />
+        <rect x="104" y="64" width="160" height="30" rx="8" fill="var(--c-surface)" />
         <rect x="104" y="64" width="160" height="30" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="114" y="77" fontSize="4" fontWeight="600" fill="var(--c-muted)">Requirements Gathered</text>
         <rect x="114" y="82" width="140" height="5" rx="2.5" fill="var(--c-line)" opacity="0.3" />
@@ -58,7 +58,7 @@ function DiscoverVisual() {
 
       {/* ── Pain points card ── */}
       <g>
-        <rect x="16" y="102" width="80" height="30" rx="8" fill="white" />
+        <rect x="16" y="102" width="80" height="30" rx="8" fill="var(--c-surface)" />
         <rect x="16" y="102" width="80" height="30" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="26" y="114" fontSize="3.5" fontWeight="600" fill="var(--c-muted)">Pain Points</text>
         {["High", "Med", "Low"].map((lvl, i) => (
@@ -71,7 +71,7 @@ function DiscoverVisual() {
 
       {/* ── Timeline card ── */}
       <g>
-        <rect x="104" y="102" width="58" height="30" rx="8" fill="white" />
+        <rect x="104" y="102" width="58" height="30" rx="8" fill="var(--c-surface)" />
         <rect x="104" y="102" width="58" height="30" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="133" y="118" fontSize="12" fontWeight="800" fill="var(--c-ink)" textAnchor="middle">2 wk</text>
         <text x="133" y="128" fontSize="3.5" fill="var(--c-muted)" textAnchor="middle">Discovery</text>
@@ -79,7 +79,7 @@ function DiscoverVisual() {
 
       {/* ── Systems audit ── */}
       <g>
-        <rect x="170" y="102" width="94" height="30" rx="8" fill="white" />
+        <rect x="170" y="102" width="94" height="30" rx="8" fill="var(--c-surface)" />
         <rect x="170" y="102" width="94" height="30" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="180" y="114" fontSize="3.5" fontWeight="600" fill="var(--c-muted)">Systems Audited</text>
         {["ERP", "CRM", "Mail", "Pay"].map((sys, i) => (
@@ -105,7 +105,7 @@ function ImplementVisual() {
     <svg viewBox="0 0 280 140" fill="none" className="w-full h-full">
       {/* ── Build progress ring ── */}
       <g>
-        <rect x="16" y="14" width="80" height="80" rx="8" fill="white" />
+        <rect x="16" y="14" width="80" height="80" rx="8" fill="var(--c-surface)" />
         <rect x="16" y="14" width="80" height="80" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="56" y="28" fontSize="4" fontWeight="600" fill="var(--c-muted)" textAnchor="middle">Build Progress</text>
         <circle cx="56" cy="58" r="22" stroke="var(--c-line)" strokeWidth="3" fill="none" opacity="0.3" />
@@ -122,7 +122,7 @@ function ImplementVisual() {
 
       {/* ── Modules deployed ── */}
       <g>
-        <rect x="104" y="14" width="80" height="42" rx="8" fill="white" />
+        <rect x="104" y="14" width="80" height="42" rx="8" fill="var(--c-surface)" />
         <rect x="104" y="14" width="80" height="42" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="114" y="28" fontSize="4" fontWeight="600" fill="var(--c-muted)">Modules Live</text>
         <text x="114" y="46" fontSize="16" fontWeight="800" fill="var(--c-ink)">
@@ -136,7 +136,7 @@ function ImplementVisual() {
 
       {/* ── Sprint velocity ── */}
       <g>
-        <rect x="192" y="14" width="72" height="42" rx="8" fill="white" />
+        <rect x="192" y="14" width="72" height="42" rx="8" fill="var(--c-surface)" />
         <rect x="192" y="14" width="72" height="42" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="202" y="28" fontSize="4" fontWeight="600" fill="var(--c-muted)">Sprint Velocity</text>
         {[12, 18, 15, 22, 20, 26].map((h, i) => (
@@ -147,7 +147,7 @@ function ImplementVisual() {
 
       {/* ── Data migration ── */}
       <g>
-        <rect x="104" y="64" width="160" height="30" rx="8" fill="white" />
+        <rect x="104" y="64" width="160" height="30" rx="8" fill="var(--c-surface)" />
         <rect x="104" y="64" width="160" height="30" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="114" y="77" fontSize="4" fontWeight="600" fill="var(--c-muted)">Data Migration</text>
         <rect x="114" y="82" width="140" height="5" rx="2.5" fill="var(--c-line)" opacity="0.3" />
@@ -161,7 +161,7 @@ function ImplementVisual() {
 
       {/* ── Pipeline stages ── */}
       <g>
-        <rect x="16" y="102" width="80" height="30" rx="8" fill="white" />
+        <rect x="16" y="102" width="80" height="30" rx="8" fill="var(--c-surface)" />
         <rect x="16" y="102" width="80" height="30" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="26" y="114" fontSize="3.5" fontWeight="600" fill="var(--c-muted)">Deploy Pipeline</text>
         {["Build", "Test", "Stage", "Live"].map((stage, i) => (
@@ -174,15 +174,15 @@ function ImplementVisual() {
 
       {/* ── On-time badge ── */}
       <g>
-        <rect x="104" y="102" width="58" height="30" rx="8" fill="white" />
+        <rect x="104" y="102" width="58" height="30" rx="8" fill="var(--c-surface)" />
         <rect x="104" y="102" width="58" height="30" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
-        <text x="133" y="116" fontSize="6" fontWeight="800" fill="var(--c-brand-300)" textAnchor="middle" opacity="0.6">On Time</text>
-        <text x="133" y="128" fontSize="3.5" fill="var(--c-muted)" textAnchor="middle">On Budget</text>
+        <text x="133" y="116" fontSize="6" fontWeight="800" fill="var(--c-brand-300)" textAnchor="middle" opacity="0.6">Phase 2</text>
+        <text x="133" y="128" fontSize="3.5" fill="var(--c-muted)" textAnchor="middle">In sandbox</text>
       </g>
 
       {/* ── Config tasks ── */}
       <g>
-        <rect x="170" y="102" width="94" height="30" rx="8" fill="white" />
+        <rect x="170" y="102" width="94" height="30" rx="8" fill="var(--c-surface)" />
         <rect x="170" y="102" width="94" height="30" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="180" y="114" fontSize="3.5" fontWeight="600" fill="var(--c-muted)">Config Tasks</text>
         {[38, 30, 22, 16].map((w, i) => (
@@ -209,50 +209,45 @@ function SupportVisual() {
     <svg viewBox="0 0 280 140" fill="none" className="w-full h-full">
       {/* ── Uptime ring gauge ── */}
       <g>
-        <rect x="16" y="14" width="80" height="80" rx="8" fill="white" />
+        <rect x="16" y="14" width="80" height="80" rx="8" fill="var(--c-surface)" />
         <rect x="16" y="14" width="80" height="80" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
-        <text x="56" y="28" fontSize="4" fontWeight="600" fill="var(--c-muted)" textAnchor="middle">System Uptime</text>
+        <text x="56" y="28" fontSize="4" fontWeight="600" fill="var(--c-muted)" textAnchor="middle">Close checklist</text>
         <circle cx="56" cy="58" r="22" stroke="var(--c-line)" strokeWidth="3" fill="none" opacity="0.3" />
         <circle cx="56" cy="58" r="22" stroke="var(--c-brand-300)" strokeWidth="3.5"
           fill="none" opacity="0.5" strokeLinecap="round"
-          strokeDasharray={`${Math.round(2 * Math.PI * 22 * 0.999)} ${Math.round(2 * Math.PI * 22 * 0.001)}`}
+          strokeDasharray={`${Math.round(2 * Math.PI * 22 * 0.9)} ${Math.round(2 * Math.PI * 22 * 0.1)}`}
           transform="rotate(-90 56 58)"
           strokeDashoffset="0" />
         <text x="56" y="57" fontSize="10" fontWeight="800" fill="var(--c-ink)" textAnchor="middle">
-          99.9%
+          18/20
         </text>
-        <text x="56" y="67" fontSize="3.5" fill="var(--c-muted)" textAnchor="middle">availability</text>
+        <text x="56" y="67" fontSize="3.5" fill="var(--c-muted)" textAnchor="middle">tasks done</text>
       </g>
 
       {/* ── Response time card ── */}
       <g>
-        <rect x="104" y="14" width="80" height="42" rx="8" fill="white" />
+        <rect x="104" y="14" width="80" height="42" rx="8" fill="var(--c-surface)" />
         <rect x="104" y="14" width="80" height="42" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
-        <text x="114" y="28" fontSize="4" fontWeight="600" fill="var(--c-muted)">Response Time</text>
+        <text x="114" y="28" fontSize="4" fontWeight="600" fill="var(--c-muted)">Open tickets</text>
         <text x="114" y="44" fontSize="14" fontWeight="800" fill="var(--c-ink)">
-          &lt; 2h
+          3
         </text>
         <path d="M165 34 L170 28 L175 30 L180 24" stroke="var(--c-brand-300)" strokeWidth="1.2" fill="none" opacity="0.4" strokeLinecap="round" />
         <circle cx="180" cy="24" r="1.5" fill="var(--c-brand-300)" opacity="0.45" />
       </g>
 
-      {/* ── Satisfaction card ── */}
+      {/* ── Update check card ── */}
       <g>
-        <rect x="192" y="14" width="72" height="42" rx="8" fill="white" />
+        <rect x="192" y="14" width="72" height="42" rx="8" fill="var(--c-surface)" />
         <rect x="192" y="14" width="72" height="42" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
-        <text x="202" y="28" fontSize="4" fontWeight="600" fill="var(--c-muted)">Satisfaction</text>
-        <text x="202" y="46" fontSize="16" fontWeight="800" fill="var(--c-ink)">
-          4.9
-        </text>
-        {[0, 1, 2, 3, 4].map((i) => (
-          <path key={i} d={`M${237 + i * 5} 40 l.9-1.8 2-.3-1.4-1.4.3-2-1.8.9-1.8-.9.3 2-1.4 1.4 2 .3z`}
-            fill="var(--c-mark)" opacity={0.35 + i * 0.06} />
-        ))}
+        <text x="202" y="28" fontSize="4" fontWeight="600" fill="var(--c-muted)">Update tested</text>
+        <text x="202" y="45" fontSize="11" fontWeight="800" fill="var(--c-ink)">BC 27.2</text>
+        <path d="M249 39.5l3 3 6-6.5" fill="none" stroke="var(--c-success)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
       </g>
 
       {/* ── Ticket resolution bar ── */}
       <g>
-        <rect x="104" y="64" width="160" height="30" rx="8" fill="white" />
+        <rect x="104" y="64" width="160" height="30" rx="8" fill="var(--c-surface)" />
         <rect x="104" y="64" width="160" height="30" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="114" y="77" fontSize="4" fontWeight="600" fill="var(--c-muted)">Ticket Resolution</text>
         <rect x="114" y="82" width="100" height="5" rx="2.5" fill="var(--c-brand-300)" opacity="0.25" />
@@ -268,7 +263,7 @@ function SupportVisual() {
 
       {/* ── Health status grid ── */}
       <g>
-        <rect x="16" y="102" width="80" height="30" rx="8" fill="white" />
+        <rect x="16" y="102" width="80" height="30" rx="8" fill="var(--c-surface)" />
         <rect x="16" y="102" width="80" height="30" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="26" y="114" fontSize="3.5" fontWeight="600" fill="var(--c-muted)">Health Status</text>
         {["API", "DB", "Auth", "Jobs", "Cache", "CDN"].map((svc, i) => (
@@ -281,15 +276,15 @@ function SupportVisual() {
 
       {/* ── 24/7 badge ── */}
       <g>
-        <rect x="104" y="102" width="58" height="30" rx="8" fill="white" />
+        <rect x="104" y="102" width="58" height="30" rx="8" fill="var(--c-surface)" />
         <rect x="104" y="102" width="58" height="30" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
-        <text x="133" y="118" fontSize="14" fontWeight="800" fill="var(--c-ink)" textAnchor="middle">24/7</text>
-        <text x="133" y="128" fontSize="3.5" fill="var(--c-muted)" textAnchor="middle">Available</text>
+        <text x="133" y="118" fontSize="14" fontWeight="800" fill="var(--c-ink)" textAnchor="middle">Wave 2</text>
+        <text x="133" y="128" fontSize="3.5" fill="var(--c-muted)" textAnchor="middle">Release plan</text>
       </g>
 
       {/* ── Activity sparkline ── */}
       <g>
-        <rect x="170" y="102" width="94" height="30" rx="8" fill="white" />
+        <rect x="170" y="102" width="94" height="30" rx="8" fill="var(--c-surface)" />
         <rect x="170" y="102" width="94" height="30" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="180" y="114" fontSize="3.5" fontWeight="600" fill="var(--c-muted)">Weekly Activity</text>
         <path d="M180 126 L190 120 L200 124 L210 118 L220 122 L230 116 L240 119 L250 114"

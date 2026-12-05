@@ -1,68 +1,19 @@
 "use client";
 
-import FadeIn, { FadeInStagger, FadeInChild } from "@/components/ui/FadeIn";
 import CTABanner from "@/components/ui/CTABanner";
-import Button from "@/components/ui/Button";
 import { MicrosoftLogo } from "@/components/svg/PartnerLogos";
+import {
+  ServiceHero,
+  OfferingSection,
+  BenefitsBand,
+  ProductCallout,
+  FaqSection,
+  type Offering,
+  type Faq,
+} from "../ServiceLayout";
 
 /* ------------------------------------------------------------------ */
-/*  Offering cards data                                                */
-/* ------------------------------------------------------------------ */
-
-const offerings = [
-  {
-    title: "Implementation & Configuration",
-    description:
-      "Full setup of Business Central tailored to your financial, inventory, and operational workflows.",
-    badge: { color: "var(--c-brand-500)", label: "Go-Live", sublabel: "8-12 weeks" },
-  },
-  {
-    title: "Customization & Extensions",
-    description:
-      "Custom AL development and Power Platform extensions to fit your unique requirements.",
-    badge: { color: "var(--c-brand-300)", label: "AL + Power Platform", sublabel: "Extensible" },
-  },
-  {
-    title: "Migration & Upgrades",
-    description:
-      "Seamless migration from NAV, GP, QuickBooks, or other systems with zero data loss.",
-    badge: { color: "var(--c-copper-500)", label: "Zero Data Loss", sublabel: "Validated" },
-  },
-  {
-    title: "Training & Adoption",
-    description:
-      "Role-based training to ensure your team is confident and productive from day one.",
-    badge: { color: "var(--c-brand-400)", label: "Role-Based", sublabel: "Hands-on" },
-  },
-  {
-    title: "Reporting & Analytics",
-    description:
-      "Power BI dashboards and custom reports for real-time business intelligence.",
-    badge: { color: "var(--c-brand-600)", label: "Power BI", sublabel: "Real-time" },
-  },
-];
-
-const benefits = [
-  {
-    text: "Unified financials, inventory, sales, and operations",
-    accent: "var(--c-brand-500)",
-  },
-  {
-    text: "Cloud-based with automatic updates",
-    accent: "var(--c-brand-300)",
-  },
-  {
-    text: "Deep Microsoft 365 and Teams integration",
-    accent: "var(--c-brand-600)",
-  },
-  {
-    text: "Scales as your business grows",
-    accent: "var(--c-brand-400)",
-  },
-];
-
-/* ------------------------------------------------------------------ */
-/*  Inline SVG illustrations for each offering card                    */
+/*  Illustrations                                                      */
 /* ------------------------------------------------------------------ */
 
 function ImplementationSVG() {
@@ -75,7 +26,7 @@ function ImplementationSVG() {
       {/* Dashboard frame */}
       <rect
         x="30" y="10" width="220" height="100" rx="10"
-        stroke="var(--c-brand-500)" strokeWidth="1.5" fill="white"
+        stroke="var(--c-brand-500)" strokeWidth="1.5" fill="var(--c-surface)"
       />
       {/* Top bar */}
       <rect
@@ -148,7 +99,7 @@ function CustomizationSVG() {
       {/* Code editor frame */}
       <rect
         x="20" y="8" width="140" height="104" rx="8"
-        stroke="var(--c-brand-300)" strokeWidth="1.5" fill="white"
+        stroke="var(--c-brand-300)" strokeWidth="1.5" fill="var(--c-surface)"
       />
       {/* Editor top bar */}
       <rect
@@ -174,7 +125,7 @@ function CustomizationSVG() {
       {/* Power Platform block */}
       <rect
         x="176" y="14" width="88" height="92" rx="8"
-        stroke="var(--c-mark)" strokeWidth="1.5" fill="white"
+        stroke="var(--c-mark)" strokeWidth="1.5" fill="var(--c-surface)"
       />
       <text x="186" y="30" fontSize="6.5" fill="var(--c-mark)" fontWeight="600">
         Power Platform
@@ -225,7 +176,7 @@ function MigrationSVG() {
       {/* Old system (QuickBooks-style) */}
       <rect
         x="16" y="20" width="84" height="80" rx="8"
-        stroke="var(--c-muted)" strokeWidth="1.5" fill="white" strokeDasharray="4 3"
+        stroke="var(--c-muted)" strokeWidth="1.5" fill="var(--c-surface)" strokeDasharray="4 3"
       />
       <text x="30" y="38" fontSize="7" fill="var(--c-muted)" fontWeight="600" opacity="0.7">
         Legacy ERP
@@ -249,13 +200,13 @@ function MigrationSVG() {
       />
       {/* Migration label */}
       <text x="122" y="52" fontSize="5.5" fill="var(--c-brand-500)" fontWeight="600">
-        Zero data loss
+        Reconciled
       </text>
 
       {/* New system (Business Central) */}
       <rect
         x="180" y="20" width="84" height="80" rx="8"
-        stroke="var(--c-brand-500)" strokeWidth="1.5" fill="white"
+        stroke="var(--c-brand-500)" strokeWidth="1.5" fill="var(--c-surface)"
       />
       {/* BC header with MS colors */}
       <rect x="180" y="20" width="84" height="18" rx="8" fill="var(--c-brand-500)" fillOpacity="0.06" />
@@ -352,7 +303,7 @@ function ReportingSVG() {
       {/* Power BI frame */}
       <rect
         x="16" y="8" width="248" height="104" rx="10"
-        stroke="var(--c-brand-500)" strokeWidth="1.5" fill="white"
+        stroke="var(--c-brand-500)" strokeWidth="1.5" fill="var(--c-surface)"
       />
       {/* Dashboard top bar */}
       <rect x="16" y="8" width="248" height="18" rx="10" fill="var(--c-mark)" fillOpacity="0.08" />
@@ -433,256 +384,119 @@ function ReportingSVG() {
 /*  Small benefit-section SVGs                                         */
 /* ------------------------------------------------------------------ */
 
-function UnifiedSVG() {
-  return (
-    <svg viewBox="0 0 80 60" fill="none" className="w-full h-full">
-      {/* Four connected modules */}
-      <rect x="6" y="6" width="28" height="20" rx="4" fill="var(--c-brand-500)" fillOpacity="0.12" stroke="var(--c-brand-500)" strokeWidth="0.8" />
-      <text x="12" y="19" fontSize="5" fill="var(--c-brand-500)" fontWeight="600">FIN</text>
-      <rect x="46" y="6" width="28" height="20" rx="4" fill="var(--c-brand-300)" fillOpacity="0.12" stroke="var(--c-brand-300)" strokeWidth="0.8" />
-      <text x="52" y="19" fontSize="5" fill="var(--c-brand-300)" fontWeight="600">INV</text>
-      <rect x="6" y="34" width="28" height="20" rx="4" fill="var(--c-mark)" fillOpacity="0.12" stroke="var(--c-mark)" strokeWidth="0.8" />
-      <text x="10" y="47" fontSize="5" fill="var(--c-warning)" fontWeight="600">SALES</text>
-      <rect x="46" y="34" width="28" height="20" rx="4" fill="var(--c-copper-500)" fillOpacity="0.12" stroke="var(--c-copper-500)" strokeWidth="0.8" />
-      <text x="52" y="47" fontSize="5" fill="var(--c-copper-500)" fontWeight="600">OPS</text>
-      {/* Connection lines */}
-      <line x1="34" y1="16" x2="46" y2="16" stroke="var(--c-muted)" strokeWidth="0.8" strokeDasharray="2 2" />
-      <line x1="34" y1="44" x2="46" y2="44" stroke="var(--c-muted)" strokeWidth="0.8" strokeDasharray="2 2" />
-      <line x1="20" y1="26" x2="20" y2="34" stroke="var(--c-muted)" strokeWidth="0.8" strokeDasharray="2 2" />
-      <line x1="60" y1="26" x2="60" y2="34" stroke="var(--c-muted)" strokeWidth="0.8" strokeDasharray="2 2" />
-    </svg>
-  );
-}
-
-function CloudSVG() {
-  return (
-    <svg viewBox="0 0 80 60" fill="none" className="w-full h-full">
-      <path
-        d="M20 40 Q10 40 10 32 Q10 24 18 24 Q20 16 30 16 Q38 16 40 22 Q42 18 48 18 Q56 18 56 26 Q62 26 62 32 Q62 40 54 40 Z"
-        stroke="var(--c-brand-600)" strokeWidth="1.5" fill="var(--c-brand-600)" fillOpacity="0.06"
-      />
-      {/* Upload arrow */}
-      <path d="M36 44 L36 50" stroke="var(--c-brand-300)" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M32 48 L36 44 L40 48" stroke="var(--c-brand-300)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      {/* Sync circle */}
-      <path d="M30 32 A6 6 0 1 1 42 32" stroke="var(--c-brand-500)" strokeWidth="1.2" fill="none" strokeLinecap="round" />
-      <path d="M40 29 L42 32 L39 33" stroke="var(--c-brand-500)" strokeWidth="1.2" fill="none" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function IntegrationSVG() {
-  return (
-    <svg viewBox="0 0 80 60" fill="none" className="w-full h-full">
-      {/* Microsoft 365 icon */}
-      <rect x="8" y="14" width="24" height="24" rx="5" fill="var(--c-copper-500)" fillOpacity="0.08" stroke="var(--c-copper-500)" strokeWidth="0.8" />
-      <text x="14" y="29" fontSize="5" fill="var(--c-copper-500)" fontWeight="700">365</text>
-      {/* Teams icon */}
-      <rect x="48" y="14" width="24" height="24" rx="5" fill="var(--c-copper-400)" fillOpacity="0.10" stroke="var(--c-copper-400)" strokeWidth="0.8" />
-      <text x="55" y="29" fontSize="4.5" fill="var(--c-copper-400)" fontWeight="700">Teams</text>
-      {/* Center hub */}
-      <circle cx="40" cy="46" r="8" fill="var(--c-brand-500)" fillOpacity="0.08" stroke="var(--c-brand-500)" strokeWidth="1" />
-      <text x="35.5" y="48.5" fontSize="4" fill="var(--c-brand-500)" fontWeight="700">BC</text>
-      {/* Connection lines */}
-      <line x1="24" y1="38" x2="35" y2="42" stroke="var(--c-muted)" strokeWidth="0.8" strokeDasharray="2 2" />
-      <line x1="56" y1="38" x2="45" y2="42" stroke="var(--c-muted)" strokeWidth="0.8" strokeDasharray="2 2" />
-    </svg>
-  );
-}
-
-function ScaleSVG() {
-  return (
-    <svg viewBox="0 0 80 60" fill="none" className="w-full h-full">
-      {/* Growth bars */}
-      <rect x="12" y="42" width="8" height="12" rx="2" fill="var(--c-brand-500)" fillOpacity="0.3" />
-      <rect x="24" y="34" width="8" height="20" rx="2" fill="var(--c-brand-500)" fillOpacity="0.4" />
-      <rect x="36" y="26" width="8" height="28" rx="2" fill="var(--c-brand-300)" fillOpacity="0.5" />
-      <rect x="48" y="18" width="8" height="36" rx="2" fill="var(--c-brand-300)" fillOpacity="0.6" />
-      <rect x="60" y="10" width="8" height="44" rx="2" fill="var(--c-brand-400)" fillOpacity="0.7" />
-      {/* Trend arrow */}
-      <path d="M14 40 L64 12" stroke="var(--c-brand-500)" strokeWidth="1.2" strokeDasharray="3 3" fill="none" />
-      <path d="M60 10 L66 10 L66 16" stroke="var(--c-brand-500)" strokeWidth="1.2" fill="none" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 /* ------------------------------------------------------------------ */
-/*  Map offering index to illustration component                       */
+/*  Content                                                            */
 /* ------------------------------------------------------------------ */
 
-const offeringSVGs = [
-  ImplementationSVG,
-  CustomizationSVG,
-  MigrationSVG,
-  TrainingSVG,
-  ReportingSVG,
+const offerings: Offering[] = [
+  {
+    title: "Implementation and configuration",
+    description:
+      "Chart of accounts, dimensions, posting groups, number series, approvals and the item, customer and vendor setup your processes need. Configured with your team, tested in a sandbox with your own transactions, then moved to production.",
+    Illustration: ImplementationSVG,
+  },
+  {
+    title: "Migration and upgrades",
+    description:
+      "From QuickBooks, Sage, Dynamics NAV or GP. Opening balances, open documents and history are mapped, loaded and reconciled against the old system before cut-over.",
+    Illustration: MigrationSVG,
+  },
+  {
+    title: "Customization in AL",
+    description:
+      "Extensions for the fields, pages, reports and posting logic that standard Business Central doesn't cover, built to survive Microsoft's monthly updates.",
+    Illustration: CustomizationSVG,
+  },
+  {
+    title: "Training by role",
+    description:
+      "AP clerks, warehouse staff and controllers learn the screens they'll use, on your data, not a generic demo company.",
+    Illustration: TrainingSVG,
+  },
+  {
+    title: "Reporting and Power BI",
+    description:
+      "Account schedules, financial reports and Power BI dashboards built on the numbers your management already asks for.",
+    Illustration: ReportingSVG,
+  },
 ];
 
-const benefitSVGs = [UnifiedSVG, CloudSVG, IntegrationSVG, ScaleSVG];
+const benefits = [
+  {
+    title: "One ledger for everything",
+    body: "Sales, purchasing, inventory and jobs post straight to the general ledger. No re-keying between systems at month-end.",
+  },
+  {
+    title: "Microsoft runs the servers",
+    body: "Business Central is a Microsoft cloud service with updates applied on a schedule, so there's no server to patch.",
+  },
+  {
+    title: "Works with Microsoft 365",
+    body: "Open lists in Excel, look up customers from Outlook and share records in Teams.",
+  },
+  {
+    title: "Room to grow",
+    body: "Add users, companies, warehouses and currencies without changing systems.",
+  },
+];
 
-/* ------------------------------------------------------------------ */
-/*  Main component                                                     */
-/* ------------------------------------------------------------------ */
+const faqs: Faq[] = [
+  {
+    q: "What is Microsoft Dynamics 365 Business Central?",
+    a: "Business Central is Microsoft's ERP for small and mid-size businesses. It covers finance, purchasing, sales, inventory, warehousing and projects in one cloud system.",
+  },
+  {
+    q: "How long does a Business Central implementation take?",
+    a: "Typically 8 to 16 weeks, depending on scope, the number of companies and how much history needs to be migrated. You get a written plan with dates after discovery.",
+  },
+  {
+    q: "Is Business Central a good fit for a small business?",
+    a: "Usually, once you've outgrown entry-level accounting software: when inventory, multiple entities, approvals or month-end close start taking too long. If you haven't, we'll tell you.",
+  },
+];
 
 export default function BusinessCentralContent() {
   return (
     <>
-      {/* ============================================================ */}
-      {/*  HERO                                                         */}
-      {/* ============================================================ */}
-      <section className="relative overflow-hidden pt-6 pb-10 md:pt-8 md:pb-14">
-        <div className="absolute inset-0 opacity-30" />
+      <ServiceHero
+        mark={<MicrosoftLogo size={24} />}
+        label="Microsoft Dynamics 365 Business Central"
+        title={
+          <>
+            One system for the <span className="mark">whole ledger</span>.
+          </>
+        }
+        intro="We set up Business Central around how your company actually posts, move your data over from the old system and reconcile it, and stay on to support it."
+        facts={[
+          ["Typical project", "8 to 16 weeks"],
+          ["Migrates from", "QuickBooks, Sage, NAV, GP"],
+          ["Pricing", "Fixed per phase"],
+        ]}
+      />
 
-        <div className="container-main relative z-10 text-center">
-          {/* Microsoft badge */}
-          <div className="inline-flex items-center gap-2.5 rounded-full bg-white/80 backdrop-blur-md border border-black/[0.04] shadow-card px-4 py-2 mb-7">
-            <MicrosoftLogo size={18} />
-            <span className="text-[0.75rem] font-semibold text-ink tracking-tight">
-              Microsoft Dynamics 365 Business Central
-            </span>
-          </div>
+      <OfferingSection
+        title="What a Business Central project includes"
+        intro="Pick the phases you need. Each one is scoped and priced before work starts."
+        items={offerings}
+      />
 
-          <h1 className="text-display text-ink mb-5">
-            Run your entire business on{" "}
-            <span className="text-brand-600">one platform.</span>
-          </h1>
+      <BenefitsBand
+        title="Why companies move to Business Central"
+        intro="What usually tips the decision for our clients."
+        items={benefits}
+      />
 
-          <p className="text-body-lg text-muted leading-relaxed max-w-2xl mx-auto mb-8">
-            An all-in-one ERP that connects financials, sales, operations, and
-            supply chain in a single cloud platform. We help you get the most out
-            of Business Central — from initial setup to advanced customizations.
-          </p>
+      <ProductCallout
+        slug="prepayments"
+        lead="Deposits and advance payments are awkward in standard Business Central. Our app handles customer and vendor prepayments from the first invoice to the final application."
+      />
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button href="/contact" size="lg">
-              Schedule a Free Consultation
-            </Button>
-            <Button href="/services" variant="secondary" size="lg">
-              All Services
-            </Button>
-          </div>
-        </div>
-      </section>
+      <FaqSection faqs={faqs} />
 
-      {/* ============================================================ */}
-      {/*  OFFERINGS                                                    */}
-      {/* ============================================================ */}
-      <section className="py-section bg-white">
-        <div className="container-main">
-          {/* Section heading — inline, no SectionHeading import */}
-          <FadeIn className="text-center mb-12 md:mb-14">
-            <p className="text-caption font-semibold text-brand-500 uppercase tracking-widest mb-3">
-              What we offer
-            </p>
-            <h2 className="text-display-sm text-ink mb-4 text-balance">
-              Comprehensive Business Central services.
-            </h2>
-            <p className="text-body-lg text-muted max-w-2xl mx-auto">
-              From implementation to optimization — everything you need to run
-              your business on a modern ERP platform.
-            </p>
-          </FadeIn>
-
-          <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {offerings.map((item, index) => {
-              const Illustration = offeringSVGs[index];
-              return (
-                <FadeInChild
-                  key={item.title}
-                  index={index}
-                  className="group rounded-lg shadow-card hover:shadow-card-hover border border-black/[0.04] bg-white transition-shadow duration-500 overflow-hidden"
-                >
-                  {/* Illustration area */}
-                  <div className="h-[140px] bg-wash/50 flex items-center justify-center px-4 overflow-hidden">
-                    <Illustration />
-                  </div>
-
-                  {/* Card content */}
-                  <div className="p-5 md:p-6">
-                    {/* Metric badge */}
-                    <div className="flex items-center gap-2 mb-3">
-                      <span
-                        className="w-[6px] h-[6px] rounded-full flex-shrink-0"
-                        style={{ backgroundColor: item.badge.color }}
-                      />
-                      <span className="text-[0.6875rem] font-semibold text-ink leading-none">
-                        {item.badge.label}
-                      </span>
-                      <span className="text-[0.6875rem] text-muted leading-none">
-                        {item.badge.sublabel}
-                      </span>
-                    </div>
-
-                    <h3 className="text-[1.0625rem] font-semibold text-ink leading-snug mb-2">
-                      {item.title}
-                    </h3>
-                    <p className="text-[0.8125rem] text-muted leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </FadeInChild>
-              );
-            })}
-          </FadeInStagger>
-        </div>
-      </section>
-
-      {/* ============================================================ */}
-      {/*  BENEFITS — dark section                                      */}
-      {/* ============================================================ */}
-      <section className="py-section bg-ink relative overflow-hidden">
-        {/* Background glow */}
-        <div className="absolute inset-0">
-        </div>
-
-        <div className="container-main relative z-10">
-          {/* Section heading — inline dark */}
-          <FadeIn className="text-center mb-12 md:mb-14">
-            <p className="text-caption font-semibold text-brand-400 uppercase tracking-widest mb-3">
-              Why Business Central
-            </p>
-            <h2 className="text-display-sm text-white mb-4 text-balance">
-              A modern ERP built for today.
-            </h2>
-            <p className="text-body-lg text-muted max-w-2xl mx-auto">
-              Built for the way businesses actually work — unified, cloud-native,
-              and ready to scale.
-            </p>
-          </FadeIn>
-
-          <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 max-w-4xl mx-auto">
-            {benefits.map((benefit, index) => {
-              const BenefitIllustration = benefitSVGs[index];
-              return (
-                <FadeInChild
-                  key={benefit.text}
-                  index={index}
-                  className="rounded-lg bg-white/[0.03] border border-white/[0.06] hover:bg-white/[0.06] transition-all duration-500 overflow-hidden"
-                >
-                  {/* Small illustration area */}
-                  <div className="h-[80px] flex items-center justify-center px-6 pt-2">
-                    <BenefitIllustration />
-                  </div>
-
-                  <div className="px-5 pb-5">
-                    <p className="text-[0.9375rem] text-white font-medium leading-snug">
-                      {benefit.text}
-                    </p>
-                  </div>
-                </FadeInChild>
-              );
-            })}
-          </FadeInStagger>
-        </div>
-      </section>
-
-      {/* ============================================================ */}
-      {/*  CTA BANNER                                                   */}
-      {/* ============================================================ */}
       <CTABanner
-        title="Ready to streamline your operations with Business Central?"
-        subtitle="Let's build an ERP that works the way your business does."
-        buttonText="Schedule a Free Consultation"
+        title="Thinking about Business Central?"
+        subtitle="Tell us what you run today. We'll tell you what moving would involve, honestly."
+        buttonText="Book a call"
         buttonHref="/contact"
       />
     </>

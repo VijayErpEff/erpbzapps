@@ -75,7 +75,7 @@ export function ProfServicesIcon({ className = "" }: { className?: string }) {
           fill="var(--c-brand-300)" opacity={r === 1 && c === 2 ? 0.7 : 0.25} />
       )))}
       {/* Selected date text */}
-      <text x={30 + 2 * 15} y={60 + 1 * 12} fontSize="5" fontWeight="700" fill="white" textAnchor="middle" opacity="0.9">15</text>
+      <text x={30 + 2 * 15} y={60 + 1 * 12} fontSize="5" fontWeight="700" fill="var(--c-surface)" textAnchor="middle" opacity="0.9">15</text>
       {/* Clock */}
       <circle cx="140" cy="45" r="28" fill="var(--c-brand-50)" opacity="0.4" />
       <circle cx="140" cy="45" r="26" stroke="url(#ps-g)" strokeWidth="2.5" opacity="0.4" fill="none" />

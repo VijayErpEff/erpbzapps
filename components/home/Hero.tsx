@@ -46,7 +46,7 @@ function LedgerSheet() {
           </caption>
           <thead>
             <tr className="text-left text-micro text-muted">
-              <th scope="col" className="font-medium pl-5 py-2 w-[22%]">
+              <th scope="col" className="font-medium pl-4 sm:pl-5 pr-3 py-2 w-[22%]">
                 Ref
               </th>
               <th scope="col" className="font-medium py-2">
@@ -67,7 +67,7 @@ function LedgerSheet() {
                 className={`post-in border-t border-line ${e.status === "held" ? "bg-copper-100/60" : ""}`}
                 style={{ "--i": i } as CSSProperties}
               >
-                <td className="pl-5 py-3 font-semibold text-ink tabular whitespace-nowrap">{e.ref}</td>
+                <td className="pl-4 sm:pl-5 pr-3 py-3 font-semibold text-ink tabular whitespace-nowrap">{e.ref}</td>
                 <td className="py-3 text-ink-soft pr-3">{e.bc}</td>
                 <td className="py-3 text-ink-soft pr-3 hidden sm:table-cell">{e.sf}</td>
                 <td className="pr-5 py-3 text-right whitespace-nowrap">
@@ -160,8 +160,8 @@ export default function Hero() {
           </dl>
         </div>
 
-        {/* The sheet leans out past the grid on large screens and overlaps the next section */}
-        <div className="lg:col-span-5 lg:mr-[-4vw] xl:mr-[-6vw] lg:-mb-28 relative z-10">
+        {/* The sheet leans out past the grid on large screens */}
+        <div className="lg:col-span-5 lg:mr-[-4vw] xl:mr-[-6vw] relative z-10">
           <LedgerSheet />
         </div>
       </div>

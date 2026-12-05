@@ -1,95 +1,18 @@
 "use client";
 
-import FadeIn, { FadeInStagger, FadeInChild } from "@/components/ui/FadeIn";
 import CTABanner from "@/components/ui/CTABanner";
 import Button from "@/components/ui/Button";
+import {
+  ServiceHero,
+  OfferingSection,
+  FaqSection,
+  type Offering,
+  type Faq,
+} from "../ServiceLayout";
 
-/* ─── Service Card Data ────────────────────────────────────── */
-
-const services = [
-  {
-    title: "Helpdesk & Issue Resolution",
-    badge: { color: "bg-brand-500", label: "Avg. Resolution", sub: "< 4 hrs" },
-    description:
-      "Fast, responsive support when your team hits a snag — ticket tracking, SLA management, and real-time status updates.",
-    illustration: "helpdesk",
-  },
-  {
-    title: "System Monitoring",
-    badge: { color: "bg-brand-500", label: "Uptime", sub: "99.9 %" },
-    description:
-      "Proactive monitoring to catch and resolve issues before they impact your business. Real-time dashboards and instant alerting.",
-    illustration: "monitoring",
-  },
-  {
-    title: "Periodic Health Checks",
-    badge: { color: "bg-brand-500", label: "Health Score", sub: "96 / 100" },
-    description:
-      "Regular audits to ensure peak performance, identify optimization opportunities, and keep configurations clean.",
-    illustration: "healthcheck",
-  },
-  {
-    title: "User Training",
-    badge: { color: "bg-brand-500", label: "Completion", sub: "92 %" },
-    description:
-      "Ongoing training for new team members, new features, and best practices — delivered in bite-sized sessions.",
-    illustration: "training",
-  },
-  {
-    title: "Feature Enhancements",
-    badge: {
-      color: "bg-brand-500",
-      label: "Releases",
-      sub: "Monthly",
-    },
-    description:
-      "Continuous improvements and new features as your business evolves — planned, tested, and deployed with zero disruption.",
-    illustration: "enhancements",
-  },
-];
-
-/* ─── Plan Data ────────────────────────────────────────────── */
-
-const plans = [
-  {
-    name: "Essential",
-    description: "Reliable coverage for stable environments.",
-    features: [
-      "Email support during business hours",
-      "48-hour response time",
-      "Monthly system health check",
-      "Knowledge base access",
-      "Quarterly usage report",
-    ],
-  },
-  {
-    name: "Professional",
-    description: "Proactive support for growing businesses.",
-    features: [
-      "Email & phone support",
-      "24-hour response time",
-      "Bi-weekly health checks",
-      "Quarterly optimization review",
-      "Priority issue escalation",
-      "Dedicated Slack channel",
-    ],
-    highlighted: true,
-  },
-  {
-    name: "Premium",
-    description: "A dedicated support partner for your team.",
-    features: [
-      "Dedicated support contact",
-      "4-hour response time",
-      "Weekly monitoring reports",
-      "Monthly strategy sessions",
-      "Unlimited feature enhancements",
-      "24/7 critical issue support",
-    ],
-  },
-];
-
-/* ─── Inline SVG Illustrations ─────────────────────────────── */
+/* ------------------------------------------------------------------ */
+/*  Illustrations                                                      */
+/* ------------------------------------------------------------------ */
 
 function HelpdeskSVG() {
   return (
@@ -490,218 +413,148 @@ function EnhancementsSVG() {
   );
 }
 
-const illustrationMap: Record<string, React.FC> = {
-  helpdesk: HelpdeskSVG,
-  monitoring: MonitoringSVG,
-  healthcheck: HealthCheckSVG,
-  training: TrainingSVG,
-  enhancements: EnhancementsSVG,
-};
+/* ------------------------------------------------------------------ */
+/*  Content                                                            */
+/* ------------------------------------------------------------------ */
 
-/* ─── Check Icon ───────────────────────────────────────────── */
+const services: Offering[] = [
+  {
+    title: "Helpdesk and fixes",
+    description:
+      "Your team emails or calls with a question, a posting error or a broken report. It's logged as a ticket, answered by someone who knows your setup, and you can see where it stands.",
+    Illustration: HelpdeskSVG,
+  },
+  {
+    title: "Monitoring",
+    description: "Job queues, integrations and scheduled tasks watched, so failed syncs and stuck jobs get caught before month-end.",
+    Illustration: MonitoringSVG,
+  },
+  {
+    title: "Health checks",
+    description:
+      "Periodic reviews of permissions, setup, performance and data quality, with a short written list of what to fix.",
+    Illustration: HealthCheckSVG,
+  },
+  {
+    title: "Training for new staff",
+    description: "Short sessions for new hires and new features, on your own data.",
+    Illustration: TrainingSVG,
+  },
+  {
+    title: "Small improvements",
+    description:
+      "New fields, report changes and workflow tweaks, tested in a sandbox and released on a schedule your team agrees to.",
+    Illustration: EnhancementsSVG,
+  },
+];
 
-function CheckIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      className={className}
-    >
-      <path
-        d="M3.5 8.5L6.5 11.5L12.5 4.5"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+const planRows: { label: string; values: [string, string, string] }[] = [
+  { label: "Channels", values: ["Email", "Email and phone", "Email, phone, named contact"] },
+  { label: "Target first response", values: ["48 hours", "24 hours", "4 hours"] },
+  { label: "Coverage", values: ["Business hours", "Business hours", "Business hours, extended for critical issues"] },
+  { label: "Health checks", values: ["Monthly", "Every two weeks", "Weekly report"] },
+  { label: "Reviews", values: ["Quarterly usage report", "Quarterly optimization review", "Monthly planning session"] },
+  { label: "Improvements", values: ["Quoted per request", "Priority scheduling", "Included hours each month"] },
+];
 
-/* ─── Component ────────────────────────────────────────────── */
+const plans = [
+  { name: "Essential", note: "Stable systems that need a safety net." },
+  { name: "Professional", note: "Growing teams with regular changes." },
+  { name: "Premium", note: "Business-critical systems." },
+];
+
+const faqs: Faq[] = [
+  {
+    q: "What does a managed services plan include?",
+    a: "Helpdesk for your users, monitoring of jobs and integrations, health checks, Business Central update testing, and small improvements. The table above shows the differences between plans.",
+  },
+  {
+    q: "Do you offer 24/7 support?",
+    a: "Our plans cover business hours, Eastern time. Premium can include extended coverage for critical issues; we agree the details with you.",
+  },
+  {
+    q: "Can you support a system someone else implemented?",
+    a: "Yes. We start with a health check of the existing Business Central or Salesforce setup, then take over support.",
+  },
+];
 
 export default function SupportContent() {
   return (
     <>
-      {/* ──────────── Hero ──────────── */}
-      <section className="relative overflow-hidden pt-6 pb-10 md:pt-8 md:pb-14">
-        <div className="absolute inset-0 opacity-30" />
+      <ServiceHero
+        title={
+          <>
+            Go-live is the start, <span className="mark">not the finish</span>.
+          </>
+        }
+        intro="After launch, someone has to answer the questions, watch the integrations, test Microsoft's updates and make the small changes your team asks for. That can be us, on a monthly plan."
+        facts={[
+          ["Platforms", "Business Central, Salesforce"],
+          ["Hours", "Business hours, Eastern"],
+          ["Billing", "Monthly plan"],
+        ]}
+      />
 
-        <div className="container-main relative z-10 text-center">
-          <p className="text-brand-500 text-[0.6875rem] font-semibold tracking-widest uppercase mb-4">
-            Managed Services
-          </p>
+      <OfferingSection title="What support covers" items={services} />
 
-          <h1 className="text-display text-ink mb-4">
-            Go live with confidence.{" "}
-            <span className="text-brand-600">Stay confident after.</span>
-          </h1>
-
-          <p className="text-body-lg text-muted leading-relaxed max-w-2xl mx-auto mb-8">
-            Implementation is just the beginning. We offer ongoing support and
-            managed services to keep your systems running smoothly, your team
-            productive, and your investment protected.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Button href="/contact" size="lg">
-              Explore Support Plans
+      {/* Plans: one comparison table instead of three cards */}
+      <section className="py-section-sm border-t border-line" aria-labelledby="plans-title">
+        <div className="container-wide">
+          <div className="flex flex-wrap items-end justify-between gap-6 mb-8">
+            <div className="max-w-2xl">
+              <h2 id="plans-title" className="text-display-sm text-ink">Plans</h2>
+              <p className="text-body-lg text-muted mt-3">Pricing depends on users and systems. We quote after a short call.</p>
+            </div>
+            <Button href="/contact" variant="secondary">
+              Ask for pricing
             </Button>
-            <Button href="/services" variant="secondary" size="lg">
-              All Services
-            </Button>
+          </div>
+
+          <div className="overflow-x-auto -mx-5 px-5 sm:mx-0 sm:px-0">
+            <table className="w-full min-w-[720px] text-left border-collapse">
+              <caption className="sr-only">Comparison of support plans</caption>
+              <thead>
+                <tr className="border-b-2 border-ink">
+                  <th scope="col" className="py-4 pr-6 w-[22%]">
+                    <span className="sr-only">Feature</span>
+                  </th>
+                  {plans.map((plan) => (
+                    <th
+                      key={plan.name}
+                      scope="col"
+                      className={`py-4 px-4 align-bottom ${plan.name === "Professional" ? "bg-brand-50" : ""}`}
+                    >
+                      <span className="block font-display text-headline text-ink">{plan.name}</span>
+                      <span className="block text-caption font-normal text-muted mt-1">{plan.note}</span>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="text-body">
+                {planRows.map((row) => (
+                  <tr key={row.label} className="border-b border-line">
+                    <th scope="row" className="py-4 pr-6 font-semibold text-ink align-top">
+                      {row.label}
+                    </th>
+                    {row.values.map((v, i) => (
+                      <td key={i} className={`py-4 px-4 text-ink-soft align-top ${i === 1 ? "bg-brand-50" : ""}`}>
+                        {v}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
-      {/* ──────────── Services Included ──────────── */}
-      <section className="py-section bg-white">
-        <div className="container-main">
-          {/* Section header — inline, no SectionHeading */}
-          <FadeIn className="text-center mb-10">
-            <p className="text-brand-500 text-[0.6875rem] font-semibold tracking-widest uppercase mb-3">
-              What&apos;s included
-            </p>
-            <h2 className="text-display-sm text-ink mb-3">
-              Comprehensive support services.
-            </h2>
-            <p className="text-body text-muted max-w-xl mx-auto">
-              Everything you need to keep your systems running at peak
-              performance.
-            </p>
-          </FadeIn>
+      <FaqSection faqs={faqs} />
 
-          <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {services.map((item, index) => {
-              const Illustration = illustrationMap[item.illustration];
-              return (
-                <FadeInChild
-                  key={item.title}
-                  index={index}
-                  className="group rounded-lg bg-white shadow-card hover:shadow-card-hover border border-black/[0.04] transition-all duration-500 overflow-hidden"
-                >
-                  {/* Illustration area */}
-                  <div className="relative h-[140px] bg-wash/50 overflow-hidden">
-                    <Illustration />
-                  </div>
-
-                  {/* Content */}
-                  <div className="p-5 md:p-6">
-                    {/* Metric badge */}
-                    <div className="inline-flex items-center gap-1.5 mb-3">
-                      <span
-                        className={`w-[6px] h-[6px] rounded-full ${item.badge.color}`}
-                      />
-                      <span className="text-[0.6875rem] font-medium text-muted">
-                        {item.badge.label}
-                      </span>
-                      <span className="text-[0.6875rem] font-semibold text-ink">
-                        {item.badge.sub}
-                      </span>
-                    </div>
-
-                    <h3 className="text-[1.0625rem] font-semibold text-ink leading-snug mb-1.5">
-                      {item.title}
-                    </h3>
-                    <p className="text-[0.8125rem] text-muted leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </FadeInChild>
-              );
-            })}
-          </FadeInStagger>
-        </div>
-      </section>
-
-      {/* ──────────── Support Plans — dark ──────────── */}
-      <section className="py-section bg-ink relative overflow-hidden">
-        {/* Background mesh */}
-        <div className="absolute inset-0">
-        </div>
-
-        <div className="container-main relative z-10">
-          {/* Section header */}
-          <FadeIn className="text-center mb-10">
-            <p className="text-brand-500 text-[0.6875rem] font-semibold tracking-widest uppercase mb-3">
-              Support plans
-            </p>
-            <h2 className="text-display-sm text-white mb-3">
-              Choose the right level of support.
-            </h2>
-            <p className="text-body text-muted max-w-xl mx-auto">
-              Flexible plans designed to fit your business needs and budget.
-            </p>
-          </FadeIn>
-
-          <FadeInStagger className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 max-w-5xl mx-auto">
-            {plans.map((plan, index) => (
-              <FadeInChild
-                key={plan.name}
-                index={index}
-                className={`rounded-lg p-6 md:p-7 transition-all duration-500 ${
-                  plan.highlighted
-                    ? "bg-brand-600 ring-1 ring-white/20 text-white scale-[1.02]"
-                    : "bg-white/[0.04] border border-white/[0.06] hover:bg-white/[0.06]"
-                }`}
-              >
-                <h3 className="text-[1.0625rem] font-bold text-white mb-1">
-                  {plan.name}
-                </h3>
-                <p
-                  className={`text-[0.8125rem] mb-6 ${
-                    plan.highlighted ? "text-white/80" : "text-muted"
-                  }`}
-                >
-                  {plan.description}
-                </p>
-
-                <ul className="space-y-3">
-                  {plan.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-start gap-2.5"
-                    >
-                      <CheckIcon
-                        className={`mt-0.5 flex-shrink-0 ${
-                          plan.highlighted
-                            ? "text-white"
-                            : "text-brand-500"
-                        }`}
-                      />
-                      <span
-                        className={`text-[0.8125rem] leading-snug ${
-                          plan.highlighted
-                            ? "text-white/90"
-                            : "text-white/70"
-                        }`}
-                      >
-                        {feature}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <p
-                  className={`text-[0.6875rem] mt-6 ${
-                    plan.highlighted ? "text-white/60" : "text-white/30"
-                  }`}
-                >
-                  Contact us for pricing
-                </p>
-              </FadeInChild>
-            ))}
-          </FadeInStagger>
-        </div>
-      </section>
-
-      {/* ──────────── CTA ──────────── */}
       <CTABanner
-        title="Need reliable support for your ERP or CRM?"
-        subtitle="We've got you covered — from basic helpdesk to full managed services."
-        buttonText="Explore Support Plans"
+        title="Need someone to call when Business Central misbehaves?"
+        subtitle="Tell us what you run and how many users. We'll suggest a plan."
+        buttonText="Book a call"
         buttonHref="/contact"
       />
     </>

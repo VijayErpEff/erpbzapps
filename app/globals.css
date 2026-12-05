@@ -116,6 +116,12 @@
     text-wrap: pretty;
   }
 
+  /* Grid items may shrink below their content, so a long URL or table can't
+     widen the page on phones. */
+  .grid > * {
+    min-width: 0;
+  }
+
   /* Figures line up like a ledger column */
   .tabular,
   table,
@@ -234,6 +240,7 @@
   /* Long-form legal and help text */
   .prose-erp {
     @apply text-body text-ink-soft max-w-prose;
+    overflow-wrap: break-word;
   }
   .prose-erp h2 {
     @apply text-headline text-ink mt-14 mb-4;
@@ -269,9 +276,16 @@
   }
   .prose-erp code {
     @apply text-[0.9em] bg-wash px-1.5 py-0.5 rounded-sm text-ink;
+    overflow-wrap: anywhere;
   }
   .prose-erp table {
     @apply w-full text-caption my-6 border-collapse;
+  }
+  @media (max-width: 639px) {
+    .prose-erp table {
+      display: block;
+      overflow-x: auto;
+    }
   }
   .prose-erp th {
     @apply text-left font-semibold text-ink border-b-2 border-ink py-2 pr-4 align-bottom;

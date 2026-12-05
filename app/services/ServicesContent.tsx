@@ -11,7 +11,7 @@ function ERPVisual() {
     <svg viewBox="0 0 280 130" fill="none" className="w-full h-full">
       {/* Dashboard cards */}
       <g>
-        <rect x="20" y="12" width="110" height="50" rx="6" fill="white" />
+        <rect x="20" y="12" width="110" height="50" rx="6" fill="var(--c-surface)" />
         <rect x="20" y="12" width="110" height="50" rx="6" stroke="var(--c-line)" strokeWidth="0.5" />
         <rect x="28" y="20" width="5" height="5" fill="var(--c-copper-500)" rx="0.5" />
         <rect x="34" y="20" width="5" height="5" fill="var(--c-brand-400)" rx="0.5" />
@@ -23,7 +23,7 @@ function ERPVisual() {
         <path d="M28 54 Q45 48 65 50 T100 44 T122 40" stroke="url(#erp-s)" strokeWidth="1.5" fill="none" strokeLinecap="round" />
       </g>
       <g>
-        <rect x="145" y="12" width="110" height="50" rx="6" fill="white" />
+        <rect x="145" y="12" width="110" height="50" rx="6" fill="var(--c-surface)" />
         <rect x="145" y="12" width="110" height="50" rx="6" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="155" y="28" fontSize="5" fontWeight="600" fill="var(--c-ink)" opacity="0.5">Supply Chain</text>
         {[0, 1, 2].map(i => (
@@ -38,7 +38,7 @@ function ERPVisual() {
         { x: 230, label: "Cash", val: "+$89K", c: "var(--c-brand-600)" },
       ].map((k) => (
         <g key={k.label}>
-          <rect x={k.x} y="72" width="55" height="38" rx="5" fill="white" />
+          <rect x={k.x} y="72" width="55" height="38" rx="5" fill="var(--c-surface)" />
           <rect x={k.x} y="72" width="55" height="38" rx="5" stroke="var(--c-line)" strokeWidth="0.5" />
           <circle cx={k.x + 10} cy={82} r="2" fill={k.c} opacity="0.3" />
           <text x={k.x + 16} y="84" fontSize="4" fill="var(--c-muted)">{k.label}</text>
@@ -74,7 +74,7 @@ function CRMVisual() {
         { x: 222, y: 68, name: "Vertex", amt: "$78K", c: "var(--c-brand-500)" },
       ].map((d) => (
         <g key={d.name}>
-          <rect x={d.x} y={d.y} width="46" height="24" rx="4" fill="white" />
+          <rect x={d.x} y={d.y} width="46" height="24" rx="4" fill="var(--c-surface)" />
           <rect x={d.x} y={d.y} width="46" height="24" rx="4" stroke="var(--c-line)" strokeWidth="0.4" />
           <circle cx={d.x + 8} cy={d.y + 9} r="3" fill={d.c} opacity="0.15" />
           <text x={d.x + 14} y={d.y + 11} fontSize="4" fontWeight="600" fill="var(--c-ink)">{d.name}</text>
@@ -90,7 +90,7 @@ function CodeVisual() {
   return (
     <svg viewBox="0 0 280 130" fill="none" className="w-full h-full">
       <g>
-        <rect x="20" y="10" width="180" height="110" rx="8" fill="white" />
+        <rect x="20" y="10" width="180" height="110" rx="8" fill="var(--c-surface)" />
         <rect x="20" y="10" width="180" height="110" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <rect x="20" y="10" width="180" height="18" rx="8" fill="var(--c-canvas)" />
         <rect x="20" y="22" width="180" height="6" fill="var(--c-canvas)" />
@@ -113,7 +113,7 @@ function CodeVisual() {
       {/* Terminal */}
       <g>
         <rect x="210" y="10" width="55" height="110" rx="8" fill="var(--c-ink)" />
-        <text x="218" y="26" fontSize="4" fontWeight="600" fill="white" fontFamily="monospace" opacity="0.3">Terminal</text>
+        <text x="218" y="26" fontSize="4" fontWeight="600" fill="var(--c-surface)" fontFamily="monospace" opacity="0.3">Terminal</text>
         <text x="216" y="42" fontSize="3.5" fill="var(--c-brand-300)" fontFamily="monospace" opacity="0.5">$ npm run dev</text>
         <text x="216" y="54" fontSize="3" fill="var(--c-brand-300)" fontFamily="monospace" opacity="0.4">
           ✓ Ready
@@ -133,7 +133,7 @@ function IntegrationVisual() {
       {/* Center hub */}
       <circle cx="140" cy="65" r="16" fill="url(#int-s)" opacity="0.12" />
       <circle cx="140" cy="65" r="8" fill="url(#int-s)" opacity="0.25" />
-      <circle cx="140" cy="65" r="4" fill="white" />
+      <circle cx="140" cy="65" r="4" fill="var(--c-surface)" />
       {/* Outer nodes */}
       {[
         { cx: 45, cy: 35, label: "ERP", c: "var(--c-brand-500)" },
@@ -163,13 +163,13 @@ function SupportVisual() {
     <svg viewBox="0 0 280 130" fill="none" className="w-full h-full">
       {/* Health cards */}
       {[
-        { x: 20, y: 15, label: "System", val: "99.9%", c: "var(--c-brand-300)" },
-        { x: 115, y: 15, label: "Response", val: "< 2hrs", c: "var(--c-brand-500)" },
-        { x: 20, y: 72, label: "Uptime", val: "24/7", c: "var(--c-brand-600)" },
-        { x: 115, y: 72, label: "Rating", val: "4.9★", c: "var(--c-mark)" },
+        { x: 20, y: 15, label: "Open tickets", val: "3", c: "var(--c-brand-300)" },
+        { x: 115, y: 15, label: "Health check", val: "Mon", c: "var(--c-brand-500)" },
+        { x: 20, y: 72, label: "BC update", val: "Tested", c: "var(--c-brand-600)" },
+        { x: 115, y: 72, label: "Job queue", val: "OK", c: "var(--c-copper-500)" },
       ].map((c) => (
         <g key={c.label}>
-          <rect x={c.x} y={c.y} width="80" height="46" rx="6" fill="white" />
+          <rect x={c.x} y={c.y} width="80" height="46" rx="6" fill="var(--c-surface)" />
           <rect x={c.x} y={c.y} width="80" height="46" rx="6" stroke="var(--c-line)" strokeWidth="0.5" />
           <circle cx={c.x + 12} cy={c.y + 14} r="3" fill={c.c} opacity="0.2" />
           <text x={c.x + 20} y={c.y + 16} fontSize="4.5" fill="var(--c-muted)">{c.label}</text>
@@ -180,7 +180,7 @@ function SupportVisual() {
       ))}
       {/* Activity panel */}
       <g>
-        <rect x="210" y="15" width="50" height="103" rx="6" fill="white" />
+        <rect x="210" y="15" width="50" height="103" rx="6" fill="var(--c-surface)" />
         <rect x="210" y="15" width="50" height="103" rx="6" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="235" y="30" fontSize="4.5" fontWeight="600" fill="var(--c-ink)" textAnchor="middle" opacity="0.4">Activity</text>
         {[0, 1, 2, 3, 4, 5, 6].map(i => (
@@ -195,136 +195,126 @@ function SupportVisual() {
   );
 }
 
-const services = [
+const platforms = [
   {
-    title: "Microsoft Dynamics 365 Business Central",
-    partner: "microsoft" as const,
-    metric: "ERP Platform",
-    metricLabel: "All-in-one",
-    description: "All-in-one ERP for financials, supply chain, sales, and operations — cloud-based and fully integrated with the Microsoft ecosystem.",
+    title: "Business Central",
+    full: "Microsoft Dynamics 365 Business Central",
+    mark: MicrosoftLogo,
+    description:
+      "Implementation, migration from QuickBooks, Sage or older Dynamics versions, and customization in AL. Finance, inventory, purchasing, sales and jobs set up around how you post today.",
     visual: ERPVisual,
     href: "/services/business-central",
-    accent: "bg-brand-500",
   },
   {
-    title: "Salesforce Solutions",
-    partner: "salesforce" as const,
-    metric: "CRM Platform",
-    metricLabel: "Scalable",
-    description: "CRM implementation, customization, and integration — configured to match your actual sales process and drive real pipeline visibility.",
+    title: "Salesforce",
+    full: "Sales Cloud and Service Cloud",
+    mark: SalesforceLogo,
+    description:
+      "Pipeline stages that match how your team sells, clean account and contact data, reports people trust, and a connection back to the ERP so orders and invoices line up.",
     visual: CRMVisual,
     href: "/services/salesforce",
-    accent: "bg-copper-500",
   },
+];
+
+const supporting = [
   {
-    title: "Custom Application Development",
-    partner: null,
-    metric: "Bespoke Software",
-    metricLabel: "Tailored",
-    description: "Bespoke web and mobile applications built around your unique processes when off-the-shelf tools don't fit.",
-    visual: CodeVisual,
-    href: "/services/custom-development",
-    accent: "bg-brand-500",
-  },
-  {
-    title: "Integration Services",
-    partner: null,
-    metric: "System Connectivity",
-    metricLabel: "Seamless",
-    description: "Connect your ERP, CRM, e-commerce, and other business systems to eliminate data silos and streamline workflows.",
-    visual: IntegrationVisual,
+    title: "Integration",
+    description: "Connect Business Central and Salesforce to each other and to e-commerce, payroll and other systems, with logging you can audit.",
     href: "/services/integration",
-    accent: "bg-brand-500",
+    visual: IntegrationVisual,
   },
   {
-    title: "Support & Managed Services",
-    partner: null,
-    metric: "Ongoing Care",
-    metricLabel: "24/7",
-    description: "Ongoing helpdesk support, system monitoring, health checks, and feature enhancements to keep your systems running smoothly.",
-    visual: SupportVisual,
+    title: "Custom development",
+    description: "AL extensions, web apps and reports for the processes standard software doesn't cover.",
+    href: "/services/custom-development",
+    visual: CodeVisual,
+  },
+  {
+    title: "Support & managed services",
+    description: "A named team for questions, fixes, Business Central update testing and small improvements, on a monthly plan.",
     href: "/services/support",
-    accent: "bg-brand-500",
+    visual: SupportVisual,
   },
 ];
 
 export default function ServicesContent() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative pt-6 pb-10 md:pt-8 md:pb-14 overflow-hidden">
-        <div className="container-main relative z-10">
-          <p
-            className="text-brand-500 text-caption font-semibold tracking-wide uppercase mb-4"
-          >
-            Services
-          </p>
-          <h1
-            className="text-display text-ink max-w-3xl"
-          >
-            End-to-end solutions.{" "}
-            <span className="text-brand-600">Zero compromise.</span>
+      <section className="pt-8 pb-section-sm">
+        <div className="container-wide">
+          <h1 className="text-display text-ink max-w-[18ch]">
+            Two platforms, one team that knows both.
           </h1>
-          <p
-            className="text-body-lg text-muted mt-4 max-w-xl"
-          >
-            From implementation to ongoing support, we cover the full lifecycle of your business technology.
+          <p className="text-body-lg text-muted mt-5 max-w-[58ch]">
+            Most of our work is Business Central and Salesforce: setting them up, connecting them, and keeping them
+            running. Every phase is scoped and priced before it starts.
           </p>
         </div>
       </section>
 
-      {/* Services grid */}
-      <section className="pb-section pt-4">
-        <div className="container-main">
-          <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {services.map((service, i) => {
-              const Visual = service.visual;
+      {/* The two platforms, full width */}
+      <section className="pb-section-sm">
+        <FadeInStagger className="container-wide grid gap-5 lg:grid-cols-2">
+          {platforms.map((p, i) => {
+            const Visual = p.visual;
+            const Mark = p.mark;
+            return (
+              <FadeInChild key={p.href} index={i}>
+                <Link href={p.href} className="card-hover group grid h-full grid-rows-[auto_1fr]">
+                  <div className="relative h-[200px] bg-wash border-b border-line overflow-hidden" aria-hidden="true">
+                    <Visual />
+                  </div>
+                  <div className="p-6 md:p-8 flex flex-col">
+                    <div className="flex items-center gap-3">
+                      <Mark size={28} />
+                      <p className="text-caption text-muted">{p.full}</p>
+                    </div>
+                    <h2 className="text-display-sm text-ink mt-4 group-hover:text-brand-700 transition-colors duration-fast">
+                      {p.title}
+                    </h2>
+                    <p className="text-body text-muted mt-3 max-w-[52ch]">{p.description}</p>
+                    <span className="mt-auto pt-6 text-body font-semibold text-brand-700 inline-flex items-center gap-1.5">
+                      {p.title} services
+                      <span aria-hidden="true" className="transition-transform duration-fast ease-out group-hover:translate-x-1">→</span>
+                    </span>
+                  </div>
+                </Link>
+              </FadeInChild>
+            );
+          })}
+        </FadeInStagger>
+      </section>
+
+      {/* Supporting services: ruled rows */}
+      <section className="pb-section">
+        <div className="container-wide">
+          <h2 className="text-headline text-ink mb-6">Around the platforms</h2>
+          <ul className="border-t border-ink">
+            {supporting.map((s) => {
+              const Visual = s.visual;
               return (
-                <FadeInChild
-                  key={service.title}
-                  index={i}
-                >
-                  <Link href={service.href} className="block group">
-                    <div className="card-hover h-full">
-                      {/* Illustration */}
-                      <div className=" relative h-[180px] sm:h-[150px] bg-wash/60 overflow-hidden">
-                        <Visual />
-                        {service.partner && (
-                          <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-white/80 backdrop-blur-sm rounded-full px-2.5 py-1">
-                            {service.partner === "microsoft" && <><MicrosoftLogo size={12} /><span className="text-[0.5625rem] font-medium text-ink-soft">Microsoft</span></>}
-                            {service.partner === "salesforce" && <SalesforceLogo size={20} />}
-                          </div>
-                        )}
-                      </div>
-                      {/* Content */}
-                      <div className="card-content p-5 md:p-6">
-                        <div className="flex items-center gap-2 mb-3">
-                          <div className={`w-1.5 h-1.5 rounded-full ${service.accent}`} />
-                          <span className="text-[0.6875rem] font-semibold text-ink-soft tracking-tight">{service.metric}</span>
-                          <span className="text-[0.625rem] text-muted">{service.metricLabel}</span>
-                        </div>
-                        <h3 className="text-[1.0625rem] font-semibold text-ink leading-snug mb-2 group-hover:text-brand-500 transition-colors duration-300">
-                          {service.title}
-                        </h3>
-                        <p className="text-[0.8125rem] text-muted leading-relaxed">{service.description}</p>
-                        <div className="mt-4 text-brand-500 text-sm font-medium flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 md:translate-y-1 md:group-hover:translate-y-0">
-                          Learn more
-                          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                        </div>
-                      </div>
+                <li key={s.href} className="border-b border-line">
+                  <Link
+                    href={s.href}
+                    className="group grid gap-4 py-6 md:grid-cols-[1fr_2fr_9rem] md:items-center hover:bg-surface transition-colors duration-fast"
+                  >
+                    <h3 className="text-title text-ink group-hover:text-brand-700">{s.title}</h3>
+                    <p className="text-body text-muted max-w-[60ch]">{s.description}</p>
+                    <div className="hidden md:block h-16 rounded-md bg-wash border border-line overflow-hidden" aria-hidden="true">
+                      <Visual />
                     </div>
                   </Link>
-                </FadeInChild>
+                </li>
               );
             })}
-          </FadeInStagger>
+          </ul>
         </div>
       </section>
 
       <CTABanner
-        title="Not sure which service is right for you?"
-        subtitle="Let's figure it out together."
-        buttonText="Schedule a Free Consultation"
+        title="Not sure where to start?"
+        subtitle="Tell us what's breaking. We'll say which of these it needs, and which it doesn't."
+        buttonText="Book a call"
         buttonHref="/contact"
       />
     </>

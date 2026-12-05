@@ -84,8 +84,10 @@ function DesktopDropdown({ item, pathname }: { item: Extract<NavItem, { children
 
       <div
         id={panelId}
-        className={`absolute top-full left-0 pt-2 z-dropdown transition-[opacity,transform,visibility] duration-fast ease-out ${
-          open ? "opacity-100 translate-y-0 visible" : "opacity-0 -translate-y-1 invisible"
+        className={`absolute top-full left-0 pt-2 z-dropdown duration-fast ease-out ${
+          open
+            ? "opacity-100 translate-y-0 visible transition-[opacity,transform]"
+            : "opacity-0 -translate-y-1 invisible transition-[opacity,transform,visibility]"
         }`}
       >
         <ul className="w-72 bg-surface border border-line rounded-lg shadow-elevated p-1.5">

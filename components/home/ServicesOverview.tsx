@@ -19,7 +19,7 @@ function BCIllustration() {
 
       {/* Mini dashboard card - Revenue */}
       <g>
-        <rect x="24" y="22" width="128" height="64" rx="8" fill="white" />
+        <rect x="24" y="22" width="128" height="64" rx="8" fill="var(--c-surface)" />
         <rect x="24" y="22" width="128" height="64" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         {/* Microsoft logo tiny */}
         <rect x="32" y="30" width="5" height="5" fill="var(--c-copper-500)" rx="0.5" />
@@ -39,7 +39,7 @@ function BCIllustration() {
 
       {/* Mini dashboard card - Financials */}
       <g>
-        <rect x="168" y="22" width="128" height="64" rx="8" fill="white" />
+        <rect x="168" y="22" width="128" height="64" rx="8" fill="var(--c-surface)" />
         <rect x="168" y="22" width="128" height="64" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         <text x="178" y="37" fontSize="5.5" fontWeight="600" fill="var(--c-ink)" opacity="0.6">Supply Chain</text>
         {/* Horizontal bar chart */}
@@ -61,7 +61,7 @@ function BCIllustration() {
           { x: 246, label: "Cash Flow", value: "+$89K", color: "var(--c-brand-600)" },
         ].map((kpi) => (
           <g key={kpi.label}>
-            <rect x={kpi.x} y="96" width="64" height="44" rx="6" fill="white" />
+            <rect x={kpi.x} y="96" width="64" height="44" rx="6" fill="var(--c-surface)" />
             <rect x={kpi.x} y="96" width="64" height="44" rx="6" stroke="var(--c-line)" strokeWidth="0.5" />
             <rect x={kpi.x + 8} y="103" width="3" height="3" rx="1.5" fill={kpi.color} />
             <text x={kpi.x + 15} y="106" fontSize="4.5" fill="var(--c-muted)">{kpi.label}</text>
@@ -110,7 +110,7 @@ function SFIllustration() {
         { x: 254, y: 88, w: 56, h: 28, name: "Vertex AI", amount: "$78K", avatar: "var(--c-brand-500)" },
       ].map((deal) => (
         <g key={deal.name}>
-          <rect x={deal.x} y={deal.y} width={deal.w} height={deal.h} rx="5" fill="white" />
+          <rect x={deal.x} y={deal.y} width={deal.w} height={deal.h} rx="5" fill="var(--c-surface)" />
           <rect x={deal.x} y={deal.y} width={deal.w} height={deal.h} rx="5" stroke="var(--c-line)" strokeWidth="0.4" />
           {/* Avatar circle */}
           <circle cx={deal.x + 10} cy={deal.y + 10} r="4" fill={deal.avatar} opacity="0.2" />
@@ -139,7 +139,7 @@ function DevIllustration() {
     <svg viewBox="0 0 320 160" fill="none" className="w-full h-full">
       {/* Editor window */}
       <g>
-        <rect x="20" y="14" width="200" height="132" rx="8" fill="white" />
+        <rect x="20" y="14" width="200" height="132" rx="8" fill="var(--c-surface)" />
         <rect x="20" y="14" width="200" height="132" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
         {/* Title bar */}
         <rect x="20" y="14" width="200" height="20" rx="8" fill="var(--c-canvas)" />
@@ -149,7 +149,7 @@ function DevIllustration() {
         <circle cx="43" cy="24" r="3" fill="var(--c-line-strong)" />
         <circle cx="53" cy="24" r="3" fill="var(--c-line-strong)" />
         {/* Tab */}
-        <rect x="68" y="18" width="50" height="14" rx="3" fill="white" />
+        <rect x="68" y="18" width="50" height="14" rx="3" fill="var(--c-surface)" />
         <text x="77" y="28" fontSize="4.5" fill="var(--c-ink)" fontFamily="monospace" opacity="0.6">app.tsx</text>
         <rect x="120" y="18" width="46" height="14" rx="3" fill="transparent" />
         <text x="128" y="28" fontSize="4.5" fill="var(--c-muted)" fontFamily="monospace" opacity="0.4">utils.ts</text>
@@ -202,10 +202,10 @@ function DevIllustration() {
       <g>
         <rect x="232" y="14" width="68" height="132" rx="8" fill="var(--c-ink)" />
         {/* Terminal header */}
-        <text x="242" y="30" fontSize="4.5" fontWeight="600" fill="white" fontFamily="monospace" opacity="0.4">Terminal</text>
+        <text x="242" y="30" fontSize="4.5" fontWeight="600" fill="var(--c-surface)" fontFamily="monospace" opacity="0.4">Terminal</text>
         {/* Terminal output */}
         <text x="240" y="48" fontSize="4" fill="var(--c-brand-300)" fontFamily="monospace" opacity="0.6">$</text>
-        <text x="248" y="48" fontSize="4" fill="white" fontFamily="monospace" opacity="0.4">npm run dev</text>
+        <text x="248" y="48" fontSize="4" fill="var(--c-surface)" fontFamily="monospace" opacity="0.4">npm run dev</text>
         <text x="240" y="60" fontSize="3.5" fill="var(--c-brand-300)" fontFamily="monospace" opacity="0.5">
           ✓ Ready in 1.2s
         </text>
@@ -273,7 +273,7 @@ const alsoLinks = [
 
 export default function ServicesOverview() {
   return (
-    <section className="pt-40 lg:pt-48 pb-section bg-wash border-y border-line" aria-labelledby="services-title">
+    <section className="mt-section py-section bg-wash border-y border-line" aria-labelledby="services-title">
       <div className="container-wide">
         <SectionHeading
           title={<span id="services-title">Most of our work is one of three things.</span>}

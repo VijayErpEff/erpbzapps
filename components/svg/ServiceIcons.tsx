@@ -88,7 +88,7 @@ export function IntegrationIcon({ className = "", size = 56 }: { className?: str
       </defs>
       {/* Center hub */}
       <circle cx="28" cy="28" r="8" fill="url(#int-g2)" />
-      <circle cx="28" cy="28" r="4" fill="white" />
+      <circle cx="28" cy="28" r="4" fill="var(--c-surface)" />
       {/* Outer nodes */}
       <circle cx="10" cy="12" r="5" fill="var(--c-brand-500)" opacity="0.8" />
       <circle cx="46" cy="12" r="5" fill="var(--c-brand-600)" opacity="0.8" />

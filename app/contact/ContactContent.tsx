@@ -1,157 +1,109 @@
-"use client";
-
-import FadeIn from "@/components/ui/FadeIn";
+import Link from "next/link";
 import ContactForm from "@/components/contact/ContactForm";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
-  CONTACT_LOCATION,
+  CONTACT_PHONE_E164,
+  CONTACT_ADDRESS,
   BUSINESS_HOURS,
+  SUPPORT_EMAIL,
 } from "@/lib/constants";
 
-/** Contact info SVG icons */
-function EmailIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-brand-500">
-      <rect x="2" y="4" width="20" height="16" rx="3" stroke="currentColor" />
-      <path d="M2 7L12 13L22 7" stroke="currentColor" />
-    </svg>
-  );
-}
-
-function PhoneIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-brand-500">
-      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="currentColor" />
-    </svg>
-  );
-}
-
-function LocationIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-brand-500">
-      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="currentColor" />
-      <circle cx="12" cy="10" r="3" stroke="currentColor" />
-    </svg>
-  );
-}
-
-function ClockIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-brand-500">
-      <circle cx="12" cy="12" r="10" stroke="currentColor" />
-      <path d="M12 6V12L16 14" stroke="currentColor" />
-    </svg>
-  );
-}
-
-const contactInfo = [
-  { label: "Email", value: CONTACT_EMAIL, icon: EmailIcon },
-  { label: "Phone", value: CONTACT_PHONE, icon: PhoneIcon },
-  { label: "Location", value: CONTACT_LOCATION, icon: LocationIcon },
-  { label: "Hours", value: BUSINESS_HOURS, icon: ClockIcon },
+const nextSteps = [
+  { title: "We reply", body: "Within one business day, from a person, usually with a couple of questions." },
+  { title: "A 30-minute call", body: "With the people who would do the work. No charge, no slide deck." },
+  { title: "A written scope", body: "If it's a fit: phases, dates and a fixed price per phase, before anything starts." },
 ];
+
+const linkCls =
+  "inline-flex items-center min-h-[44px] font-semibold text-ink underline decoration-line-strong underline-offset-4 hover:decoration-brand-600 hover:text-brand-800";
 
 export default function ContactContent() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative pt-6 pb-10 md:pt-8 md:pb-14 overflow-hidden">
-        <div className="container-main relative z-10">
-          <p
-            className="text-brand-500 text-caption font-semibold tracking-wide uppercase mb-4"
-          >Contact</p>
-          <h1
-            className="text-display text-ink max-w-2xl"
-          >
-            Let&apos;s build something{" "}
-            <span className="text-brand-600">great together.</span>
+      <section className="pt-8 pb-section-sm">
+        <div className="container-wide">
+          <h1 className="text-display text-ink max-w-[16ch]">
+            Tell us what&apos;s <span className="mark">not working</span>.
           </h1>
-          <p
-            className="text-body-lg text-muted mt-4 max-w-xl"
-          >
-            Whether you&apos;re exploring ERP options, need help with Salesforce,
-            or have a custom project in mind — we&apos;d love to hear from you.
+          <p className="text-body-lg text-muted mt-5 max-w-[58ch]">
+            A slow month-end, a CRM nobody trusts, two systems that disagree. A few sentences is plenty to start.
           </p>
         </div>
       </section>
 
-      {/* Form + Info */}
-      <section className="pb-section pt-4">
-        <div className="container-main">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-6">
-            {/* Form */}
-            <FadeIn className="lg:col-span-3">
-              <ContactForm />
-            </FadeIn>
-
-            {/* Contact Info */}
-            <FadeIn delay={0.15} className="lg:col-span-2 space-y-4">
-              {/* Contact details card */}
-              <div className="rounded-lg bg-white border border-black/[0.04] shadow-card p-6">
-                <h3 className="text-[1.0625rem] font-semibold text-ink mb-5">
-                  Get in touch.
-                </h3>
-                <div className="space-y-5">
-                  {contactInfo.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <div key={item.label} className="flex items-start gap-3">
-                        <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-brand-50 flex items-center justify-center mt-0.5">
-                          <Icon />
-                        </div>
-                        <div>
-                          <p className="text-[0.6875rem] font-semibold text-ink-soft tracking-tight uppercase">
-                            {item.label}
-                          </p>
-                          <p className="text-[0.8125rem] text-ink font-medium mt-0.5">
-                            {item.value}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Free consultation card */}
-              <div className="rounded-lg bg-ink p-6 relative overflow-hidden">
-                {/* Glow */}
-
-                <div className="relative z-10">
-                  <div className="flex items-center gap-2 mb-3">
-                    <div className="w-1.5 h-1.5 rounded-full bg-brand-400" />
-                    <span className="text-[0.6875rem] font-semibold text-white/50 tracking-tight">
-                      Free Offer
-                    </span>
-                  </div>
-                  <h4 className="text-[1.0625rem] font-semibold text-white mb-2">
-                    Free Consultation
-                  </h4>
-                  <p className="text-[0.8125rem] text-muted leading-relaxed">
-                    Not sure where to start? Schedule a free 30-minute consultation
-                    and we&apos;ll help you map out the best path forward for your
-                    business.
-                  </p>
-
-                  {/* Visual element */}
-                  <div className="mt-4 flex items-center gap-3">
-                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                      <circle cx="20" cy="20" r="18" stroke="url(#consult-gr)" strokeWidth="1.5" fill="none" opacity="0.2" />
-                      <path d="M14 20 L18 24 L26 16" stroke="var(--c-brand-300)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                      <defs>
-                        <linearGradient id="consult-gr" x1="2" y1="2" x2="38" y2="38"><stop offset="0%" stopColor="var(--c-brand-500)" /><stop offset="100%" stopColor="var(--c-brand-300)" /></linearGradient>
-                      </defs>
-                    </svg>
-                    <div>
-                      <p className="text-[0.75rem] font-semibold text-white/70">30 minutes</p>
-                      <p className="text-[0.625rem] text-white/40">No obligation</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
+      <section className="pb-section">
+        <div className="container-wide grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <ContactForm />
           </div>
+
+          <aside className="lg:col-span-4 lg:col-start-9 space-y-12" aria-label="Other ways to reach us">
+            <div>
+              <h2 className="text-title text-ink">Direct lines</h2>
+              <dl className="mt-4 border-t-2 border-ink text-body">
+                <div className="grid grid-cols-[5.5rem_1fr] gap-3 py-2 border-b border-line items-center">
+                  <dt className="text-muted">Email</dt>
+                  <dd>
+                    <a href={`mailto:${CONTACT_EMAIL}`} className={linkCls}>
+                      {CONTACT_EMAIL}
+                    </a>
+                  </dd>
+                </div>
+                <div className="grid grid-cols-[5.5rem_1fr] gap-3 py-2 border-b border-line items-center">
+                  <dt className="text-muted">Phone</dt>
+                  <dd>
+                    <a href={`tel:${CONTACT_PHONE_E164}`} className={`${linkCls} tabular`}>
+                      {CONTACT_PHONE}
+                    </a>
+                  </dd>
+                </div>
+                <div className="grid grid-cols-[5.5rem_1fr] gap-3 py-3 border-b border-line">
+                  <dt className="text-muted">Hours</dt>
+                  <dd className="text-ink">{BUSINESS_HOURS}</dd>
+                </div>
+                <div className="grid grid-cols-[5.5rem_1fr] gap-3 py-3 border-b border-line">
+                  <dt className="text-muted">Office</dt>
+                  <dd className="text-ink">{CONTACT_ADDRESS}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div>
+              <h2 className="text-title text-ink">What happens next</h2>
+              <ol className="mt-4 border-t-2 border-ink">
+                {nextSteps.map((s, i) => (
+                  <li key={s.title} className="grid grid-cols-[2.25rem_1fr] gap-2 py-4 border-b border-line">
+                    <span className="font-display font-extrabold text-brand-600 tabular" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-sans text-body font-semibold text-ink">{s.title}</h3>
+                      <p className="text-caption text-muted mt-1">{s.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="rounded-lg bg-wash border border-line p-5">
+              <h2 className="text-body font-semibold text-ink">Using one of our apps?</h2>
+              <p className="text-caption text-muted mt-1">
+                For help with ERP Prepayments or Salesforce Integration, email{" "}
+                <a
+                  href={`mailto:${SUPPORT_EMAIL}`}
+                  className="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-700"
+                >
+                  {SUPPORT_EMAIL}
+                </a>{" "}
+                or see the{" "}
+                <Link href="/help" className="font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-700">
+                  help center
+                </Link>
+                .
+              </p>
+            </div>
+          </aside>
         </div>
       </section>
     </>

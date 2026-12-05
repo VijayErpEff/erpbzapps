@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import CTABanner from "@/components/ui/CTABanner";
-import FadeIn, { FadeInStagger, FadeInChild } from "@/components/ui/FadeIn";
+import FadeIn from "@/components/ui/FadeIn";
 
 /** Article illustration SVGs for each topic */
 function ERPvsQBVisual() {
@@ -49,7 +49,7 @@ function SpreadsheetVisual() {
     <svg viewBox="0 0 280 120" fill="none" className="w-full h-full">
       {/* Spreadsheet grid */}
       <g>
-        <rect x="35" y="20" width="100" height="80" rx="5" fill="white" />
+        <rect x="35" y="20" width="100" height="80" rx="5" fill="var(--c-surface)" />
         <rect x="35" y="20" width="100" height="80" rx="5" stroke="var(--c-line)" strokeWidth="0.5" />
         <rect x="35" y="20" width="100" height="14" rx="5" fill="var(--c-wash)" />
         <rect x="35" y="28" width="100" height="6" fill="var(--c-wash)" />
@@ -114,98 +114,110 @@ function ROIVisual() {
 }
 
 const articles = [
-  { title: "Business Central vs. QuickBooks: When It's Time to Upgrade", category: "ERP", tag: "Comparison", visual: ERPvsQBVisual, href: "/blog/business-central-vs-quickbooks", date: "Mar 10, 2026" },
-  { title: "5 Signs Your Business Has Outgrown Spreadsheets", category: "Operations", tag: "Growth", visual: SpreadsheetVisual, href: "/blog/signs-outgrown-spreadsheets", date: "Mar 5, 2026" },
-  { title: "The ROI of Business Central for Small Businesses", category: "ERP", tag: "ROI Analysis", visual: ROIVisual, href: "/blog/roi-business-central", date: "Feb 28, 2026" },
+  {
+    title: "Business Central vs. QuickBooks: When It's Time to Upgrade",
+    summary: "QuickBooks is good software. Here are the specific points where growing companies outgrow it, and what Business Central does differently.",
+    category: "ERP",
+    visual: ERPvsQBVisual,
+    href: "/blog/business-central-vs-quickbooks",
+    date: "2026-03-10",
+    readTime: "10 min",
+  },
+  {
+    title: "5 Signs Your Business Has Outgrown Spreadsheets",
+    summary: "Version conflicts, month-end that takes two weeks, inventory nobody trusts. How to tell it's time for a real system.",
+    category: "Operations",
+    visual: SpreadsheetVisual,
+    href: "/blog/signs-outgrown-spreadsheets",
+    date: "2026-03-05",
+    readTime: "8 min",
+  },
+  {
+    title: "The ROI of Business Central for Small Businesses",
+    summary: "Where the savings come from, where they don't, and how to estimate them for your own company before you commit.",
+    category: "ERP",
+    visual: ROIVisual,
+    href: "/blog/roi-business-central",
+    date: "2026-02-28",
+    readTime: "9 min",
+  },
 ];
 
+const fmt = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
 export default function BlogContent() {
+  const [lead, ...rest] = articles;
+  const LeadVisual = lead.visual;
   return (
     <>
-      {/* Hero */}
-      <section className="relative pt-6 pb-10 md:pt-8 md:pb-14 overflow-hidden">
-        <div className="container-main relative z-10">
-          <p
-            className="text-brand-500 text-caption font-semibold tracking-wide uppercase mb-4">
-            Blog
-          </p>
-          <h1
-            className="text-display text-ink max-w-2xl">
-            Insights for{" "}
-            <span className="text-brand-600">growing businesses.</span>
-          </h1>
-          <p
-            className="text-body-lg text-muted mt-4 max-w-xl">
-            Practical guides, industry insights, and best practices to help you get the most from your business technology.
+      <section className="pt-8 pb-section-sm">
+        <div className="container-wide grid gap-8 lg:grid-cols-12 lg:items-end">
+          <h1 className="lg:col-span-7 text-display text-ink max-w-[16ch]">Notes from the ledger</h1>
+          <p className="lg:col-span-4 lg:col-start-9 text-body-lg text-muted">
+            Practical writing on Business Central, Salesforce and the work of running a growing company&apos;s back office.
           </p>
         </div>
       </section>
 
-      {/* Articles grid */}
-      <section className="pb-section pt-4">
-        <div className="container-main">
-          <FadeIn className="mb-6">
-            <h2 className="text-display-sm text-ink">Latest Articles</h2>
+      <section className="pb-section">
+        <div className="container-wide">
+          {/* Lead article */}
+          <FadeIn>
+            <Link href={lead.href} className="card-hover group grid md:grid-cols-12 bg-surface">
+              <div className="md:col-span-7 h-[220px] md:h-[300px] bg-wash border-b md:border-b-0 md:border-r border-line" aria-hidden="true">
+                <LeadVisual />
+              </div>
+              <div className="md:col-span-5 p-6 md:p-10 flex flex-col justify-center">
+                <p className="text-caption text-muted">
+                  <span className="font-semibold text-brand-700">{lead.category}</span> ·{" "}
+                  <time dateTime={lead.date}>{fmt(lead.date)}</time> · {lead.readTime}
+                </p>
+                <h2 className="text-headline text-ink mt-3 group-hover:text-brand-700 transition-colors duration-fast">
+                  {lead.title}
+                </h2>
+                <p className="text-body text-muted mt-3">{lead.summary}</p>
+              </div>
+            </Link>
           </FadeIn>
 
-          <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {articles.map((article, i) => {
-              const Visual = article.visual;
-
-              return (
-                <Link key={article.title} href={article.href} className="block">
-                  <FadeInChild
-                    index={i}
-                    className="group card-hover cursor-pointer"
-                  >
-                    {/* Illustration */}
-                    <div className=" relative h-[180px] sm:h-[140px] bg-wash/50 overflow-hidden">
-                      <Visual />
-                      {/* Category pill */}
-                      <div className="absolute top-3 left-3 bg-white/80 backdrop-blur-sm rounded-full px-2.5 py-1">
-                        <span className="text-[0.5625rem] font-semibold text-brand-500">{article.category}</span>
-                      </div>
-                    </div>
-                    {/* Content */}
-                    <div className="card-content p-5 md:p-6">
-                      <div className="flex items-center gap-2 mb-3">
-                        <div className="w-1.5 h-1.5 rounded-full bg-brand-500" />
-                        <span className="text-[0.6875rem] font-semibold text-ink-soft tracking-tight">{article.tag}</span>
-                        <span className="text-[0.625rem] text-muted">{article.date}</span>
-                      </div>
-                      <h3 className="text-[1.0625rem] font-semibold text-ink leading-snug group-hover:text-brand-500 transition-colors duration-300">
-                        {article.title}
-                      </h3>
-                    </div>
-                  </FadeInChild>
+          {/* The rest, as a ruled list */}
+          <ul className="mt-12 border-t border-ink">
+            {rest.map((a) => (
+              <li key={a.href} className="border-b border-line">
+                <Link href={a.href} className="group grid gap-3 py-7 md:grid-cols-12 md:items-baseline hover:bg-surface transition-colors duration-fast">
+                  <p className="md:col-span-3 text-caption text-muted">
+                    <span className="font-semibold text-brand-700">{a.category}</span> ·{" "}
+                    <time dateTime={a.date}>{fmt(a.date)}</time>
+                  </p>
+                  <div className="md:col-span-8">
+                    <h2 className="text-title text-ink group-hover:text-brand-700">{a.title}</h2>
+                    <p className="text-body text-muted mt-2 max-w-[64ch]">{a.summary}</p>
+                  </div>
+                  <span aria-hidden="true" className="hidden md:block md:col-span-1 justify-self-end text-muted transition-transform duration-fast ease-out group-hover:translate-x-1 group-hover:text-brand-700">
+                    →
+                  </span>
                 </Link>
-              );
-            })}
-          </FadeInStagger>
+              </li>
+            ))}
+          </ul>
 
-          <FadeIn className="mt-12 max-w-md mx-auto text-center">
-            <h3 className="text-headline text-ink mb-2">Stay in the loop</h3>
-            <p className="text-caption text-muted mb-5">Get notified when we publish new articles and insights.</p>
-            <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); }}>
-              <input
-                type="email"
-                placeholder="your@email.com"
-                required
-                className="flex-1 px-4 py-3 text-sm bg-white border border-line/50 rounded-full focus:outline-none focus:border-brand-500 transition-colors"
-                aria-label="Email address for newsletter"
-              />
-              <button
-                type="submit"
-                className="px-6 py-3 text-sm font-medium text-white bg-brand-500 hover:bg-brand-600 rounded-full transition-colors"
-              >
-                Subscribe
-              </button>
-            </form>
-          </FadeIn>
+          <p className="mt-10 text-body text-muted">
+            Follow new posts with the{" "}
+            <a href="/feed.xml" className="text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-700">
+              RSS feed
+            </a>
+            .
+          </p>
         </div>
       </section>
 
-      <CTABanner title="Have a question about ERP or CRM?" subtitle="We're always happy to help." buttonText="Ask Us Anything" buttonHref="/contact" />
+      <CTABanner
+        title="Have a question about Business Central or Salesforce?"
+        subtitle="Ask it. If the answer is short, we'll just email it back."
+        buttonText="Ask a question"
+        buttonHref="/contact"
+      />
     </>
   );
 }

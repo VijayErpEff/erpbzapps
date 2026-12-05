@@ -17,7 +17,7 @@ export default function CTABanner({ title, subtitle, buttonText, buttonHref }: C
     <section className="relative bg-brand-800 text-canvas overflow-hidden" aria-labelledby="cta-title">
       {/* Ruled-paper texture, faint */}
       <div
-        className="absolute inset-0 opacity-[0.07] pointer-events-none"
+        className="absolute inset-0 opacity-[0.05] pointer-events-none"
         style={{
           backgroundImage:
             "repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--c-canvas) 31px, var(--c-canvas) 32px)",
