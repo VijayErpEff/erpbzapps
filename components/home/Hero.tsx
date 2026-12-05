@@ -26,7 +26,7 @@ function EngagementSheet() {
       <div className="relative">
         {/* The previous week's sheet underneath, slightly askew */}
         <div
-          className="hidden md:block absolute inset-0 translate-x-3 translate-y-3 rotate-[1.6deg] rounded-lg bg-brand-100 border border-brand-200"
+          className="absolute inset-0 translate-x-2 translate-y-2 md:translate-x-3 md:translate-y-3 rotate-[1.6deg] rounded-lg bg-brand-100 border border-brand-200"
           aria-hidden="true"
         />
         <div className="relative bg-surface border border-line rounded-lg shadow-sheet overflow-hidden">
@@ -122,19 +122,20 @@ const WAVE_COLORS = [
 ];
 
 function wavePath(y: number, phase: number, amp: number) {
-  const len = 240; // wavelength in viewBox units
+  const len = 360; // wavelength in px
   let d = `M${-len + phase} ${y} Q${-len * 0.75 + phase} ${y - amp} ${-len / 2 + phase} ${y}`;
-  for (let x = -len / 2 + phase; x < 1600; x += len / 2) d += ` T${x + len / 2} ${y}`;
+  for (let x = -len / 2 + phase; x < 2600; x += len / 2) d += ` T${x + len / 2} ${y}`;
   return d;
 }
 
+/* Drawn in plain px (no viewBox) so spacing and wave shape stay the same at every
+   screen size; the SVG just clips to the hero. Lines run the full height. */
 function HeroWaves() {
-  const lines = Array.from({ length: 16 }, (_, i) => i);
+  const GAP = 64;
+  const lines = Array.from({ length: 30 }, (_, i) => i);
   return (
     <svg
-      className="absolute left-0 top-16 h-[520px] w-full min-w-[1200px] pointer-events-none [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_45%,transparent)]"
-      viewBox="0 0 1440 520"
-      preserveAspectRatio="none"
+      className="absolute inset-0 h-full w-full pointer-events-none [mask-image:linear-gradient(to_bottom,transparent,black_6rem,black_calc(100%-4rem),transparent)]"
       fill="none"
       aria-hidden="true"
       focusable="false"
@@ -142,11 +143,10 @@ function HeroWaves() {
       {lines.map((i) => (
         <path
           key={i}
-          d={wavePath(16 + i * 32, (i * 37) % 240, 3 + (i % 3))}
+          d={wavePath(40 + i * GAP, (i * 83) % 360, 4 + (i % 3))}
           stroke={WAVE_COLORS[i % WAVE_COLORS.length]}
-          strokeOpacity={i % WAVE_COLORS.length === 4 ? 0.85 : 0.42}
+          strokeOpacity={i % WAVE_COLORS.length === 4 ? 0.85 : 0.45}
           strokeWidth="1"
-          vectorEffect="non-scaling-stroke"
         />
       ))}
     </svg>
@@ -155,24 +155,25 @@ function HeroWaves() {
 
 export default function Hero() {
   return (
-    <section className="relative pt-28 md:pt-36 overflow-x-clip">
-      {/* Ledger lines, loosened into slow waves and tinted from the palette; fade out behind the copy */}
+    <section className="relative pt-24 md:pt-36 pb-section-sm lg:pb-0 overflow-x-clip">
+      {/* Ledger lines, loosened into slow waves and tinted from the palette */}
       <HeroWaves />
 
-      <div className="container-wide relative grid gap-14 lg:grid-cols-12 lg:gap-10 items-start">
+      <div className="container-wide relative grid gap-10 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-14 items-start">
         <div className="lg:col-span-7 lg:pt-6">
           <h1 className="text-display-xl text-ink max-w-[15ch]">
             Business Central, Salesforce, and <span className="mark mark-animate">the AI inside them.</span>
           </h1>
 
-          <p className="text-body-lg text-ink-soft mt-7 max-w-[54ch]">
+          <p className="text-body-lg text-ink-soft mt-6 md:mt-7 max-w-[54ch]">
             We&apos;re consultants for small and mid-size companies running Microsoft Dynamics 365 Business Central
             and Salesforce. We set both up properly, fix the ones that drifted, and put their AI to work on real
-            processes: Copilot and agents in Business Central, Agentforce in Salesforce, and custom agents built on
-            your own data.
+            processes<span className="hidden sm:inline">
+              : Copilot and agents in Business Central, Agentforce in Salesforce, and custom agents built on your own
+              data</span>.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-8 md:mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
             <Button href="/contact" size="lg">
               Book a working session
             </Button>
@@ -180,25 +181,32 @@ export default function Hero() {
               What we do
             </Button>
           </div>
-
-          <dl className="mt-14 max-w-xl border-t border-ink text-caption">
-            {[
-              ["Business Central", "Implementations, rescues, upgrades and month-end reporting"],
-              ["Salesforce", "Sales and Service Cloud set up around how your team sells"],
-              ["AI and agents", "Copilot, Business Central agents, Agentforce and custom agents, with people in the loop"],
-            ].map(([term, desc]) => (
-              <div key={term} className="grid grid-cols-[8.5rem_1fr] gap-4 py-3 border-b border-line">
-                <dt className="font-semibold text-ink">{term}</dt>
-                <dd className="text-ink-soft">{desc}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
 
-        {/* The sheet leans out past the grid on large screens */}
-        <div className="lg:col-span-5 lg:mr-[-4vw] xl:mr-[-6vw] relative z-10">
-          <EngagementSheet />
+        {/* The sheet: on phones it follows the buttons on a tinted diagonal panel and runs off the
+            right edge; on large screens it spans both rows and leans out past the grid. */}
+        <div className="relative z-10 -mr-5 sm:mr-0 pt-8 pb-2 lg:p-0 lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:mr-[-4vw] xl:mr-[-6vw]">
+          <div
+            className="lg:hidden absolute -left-5 right-0 top-0 bottom-10 -skew-y-3 origin-top-left bg-brand-700"
+            aria-hidden="true"
+          />
+          <div className="relative pl-3 sm:pl-0">
+            <EngagementSheet />
+          </div>
         </div>
+
+        <dl className="lg:col-span-7 lg:row-start-2 max-w-xl border-t border-ink text-caption lg:-mt-2">
+          {[
+            ["Business Central", "Implementations, rescues, upgrades and month-end reporting"],
+            ["Salesforce", "Sales and Service Cloud set up around how your team sells"],
+            ["AI and agents", "Copilot, Business Central agents, Agentforce and custom agents, with people in the loop"],
+          ].map(([term, desc]) => (
+            <div key={term} className="grid grid-cols-[8.5rem_1fr] gap-4 py-3 border-b border-line">
+              <dt className="font-semibold text-ink">{term}</dt>
+              <dd className="text-ink-soft">{desc}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
