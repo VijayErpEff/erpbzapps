@@ -1,181 +1,113 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import Logo from "@/components/svg/Logo";
 import {
+  SITE_LEGAL_NAME,
   SITE_TAGLINE,
   CONTACT_EMAIL,
   CONTACT_PHONE,
-  CONTACT_LOCATION,
+  CONTACT_PHONE_E164,
+  CONTACT_ADDRESS,
+  SUPPORT_EMAIL,
+  SERVICE_LINKS,
+  PRODUCTS,
 } from "@/lib/constants";
 
-const serviceLinks = [
-  { label: "Business Central", href: "/services/business-central" },
-  { label: "Salesforce Solutions", href: "/services/salesforce" },
-  { label: "Custom Development", href: "/services/custom-development" },
-  { label: "Integration Services", href: "/services/integration" },
-  { label: "Support & Managed Services", href: "/services/support" },
+const columns: { title: string; links: { label: string; href: string }[] }[] = [
+  { title: "Services", links: [...SERVICE_LINKS] },
+  {
+    title: "Products",
+    links: [
+      ...PRODUCTS.map((p) => ({ label: p.name, href: p.href })),
+      { label: "Help center", href: "/help" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Industries", href: "/industries" },
+      { label: "How we work", href: "/why-choose-us" },
+      { label: "Blog", href: "/blog" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
 ];
 
-const companyLinks = [
-  { label: "About Us", href: "/about" },
-  { label: "Industries", href: "/industries" },
-  { label: "Why Choose Us", href: "/why-choose-us" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+const legal = [
+  { label: "Privacy", href: "/privacy-policy" },
+  { label: "Terms of service", href: "/terms-of-service" },
+  { label: "App license (EULA)", href: "/eula" },
 ];
 
-function CollapsibleSection({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  const [open, setOpen] = useState(false);
-  const panelId = `footer-${title.toLowerCase().replace(/\s+/g, "-")}`;
-  return (
-    <div>
-      <button
-        className="w-full flex items-center justify-between md:pointer-events-none md:cursor-default"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        aria-controls={panelId}
-      >
-        <h4 className="text-xs font-semibold text-apple-black tracking-wide uppercase">
-          {title}
-        </h4>
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-          className={`md:hidden text-apple-gray transition-transform duration-200 ${
-            open ? "rotate-180" : ""
-          }`}
-          aria-hidden="true"
-        >
-          <path
-            d="M4 6l4 4 4-4"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button>
-      <div
-        id={panelId}
-        role="region"
-        aria-labelledby={panelId + "-label"}
-        className={`mt-5 overflow-hidden transition-[max-height] duration-300 md:!max-h-none ${
-          open ? "max-h-96" : "max-h-0 md:max-h-none"
-        }`}
-      >
-        {children}
-      </div>
-    </div>
-  );
-}
+const linkCls =
+  "inline-flex items-center min-h-[44px] text-caption text-ink-soft hover:text-ink hover:underline underline-offset-4 decoration-line-strong";
 
 export default function Footer() {
   return (
-    <footer className="bg-apple-gray-light" role="contentinfo">
-      {/* Main footer */}
-      <div className="container-apple py-12 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-8">
-          {/* Brand */}
-          <div className="lg:col-span-1">
-            <div className="flex items-center gap-2.5 mb-4">
-              <Logo size={28} />
-              <span className="font-semibold text-sm text-apple-black">
-                ERP Biz Apps
-              </span>
-            </div>
-            <p className="text-caption text-apple-gray leading-relaxed max-w-xs">
-              {SITE_TAGLINE}
+    <footer className="bg-wash border-t border-line" role="contentinfo">
+      <div className="container-wide pt-16 pb-10 grid gap-12 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <Link href="/" className="inline-flex items-center gap-2.5 min-h-[44px]" aria-label="ERP Biz Apps, home">
+            <Logo size={28} />
+            <span className="font-display font-extrabold text-[1.0625rem] text-ink">ERP Biz Apps</span>
+          </Link>
+          <p className="mt-3 text-caption text-muted max-w-[34ch]">{SITE_TAGLINE}</p>
+
+          <address className="not-italic mt-8 text-caption text-ink-soft space-y-1">
+            <p>{CONTACT_ADDRESS}</p>
+            <p>
+              <a className={linkCls} href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
+              </a>
             </p>
-          </div>
+            <p>
+              <a className={`${linkCls} tabular`} href={`tel:${CONTACT_PHONE_E164}`}>
+                {CONTACT_PHONE}
+              </a>
+            </p>
+            <p>
+              App support:{" "}
+              <a className={linkCls} href={`mailto:${SUPPORT_EMAIL}`}>
+                {SUPPORT_EMAIL}
+              </a>
+            </p>
+          </address>
+        </div>
 
-          {/* Services */}
-          <CollapsibleSection title="Services">
-            <ul className="space-y-3">
-              {serviceLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-caption text-apple-gray hover:text-apple-black transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </CollapsibleSection>
-
-          {/* Company */}
-          <CollapsibleSection title="Company">
-            <ul className="space-y-3">
-              {companyLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-caption text-apple-gray hover:text-apple-black transition-colors"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </CollapsibleSection>
-
-          {/* Contact */}
-          <CollapsibleSection title="Get in Touch">
-            <ul className="space-y-3 text-caption text-apple-gray">
-              <li>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="hover:text-apple-black transition-colors"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`tel:${CONTACT_PHONE.replace(/[^\d+]/g, "")}`}
-                  className="hover:text-apple-black transition-colors"
-                >
-                  {CONTACT_PHONE}
-                </a>
-              </li>
-              <li>{CONTACT_LOCATION}</li>
-            </ul>
-          </CollapsibleSection>
+        <div className="lg:col-span-8 grid gap-10 grid-cols-2 sm:grid-cols-3">
+          {columns.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <h2 className="font-sans text-caption font-semibold text-ink mb-3">{col.title}</h2>
+              <ul>
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={linkCls}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-apple-gray-mid/30">
-        <div className="container-apple py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-apple-gray">
-            &copy; {new Date().getFullYear()} ERP Business Apps, LLC. All rights
-            reserved.
+      <div className="container-wide">
+        <div className="double-rule border-ink/80" aria-hidden="true" />
+        <div className="py-6 flex flex-col-reverse gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+          <p className="text-micro text-muted max-w-[90ch]">
+            © {new Date().getFullYear()} {SITE_LEGAL_NAME}. Microsoft, Dynamics 365 and Business Central are
+            trademarks of Microsoft Corporation. Salesforce is a trademark of Salesforce, Inc.
           </p>
-          <div className="flex gap-6 text-xs text-apple-gray">
-            <Link
-              href="/privacy-policy"
-              className="hover:text-apple-black transition-colors"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms-of-service"
-              className="hover:text-apple-black transition-colors"
-            >
-              Terms of Service
-            </Link>
-          </div>
+          <ul className="flex flex-wrap gap-x-6 lg:flex-nowrap lg:shrink-0">
+            {legal.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className={`${linkCls} whitespace-nowrap`}>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

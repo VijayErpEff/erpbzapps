@@ -1,105 +1,58 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
-export const alt = "ERP Biz Apps — ERP & CRM Solutions for Growing Businesses";
+export const alt = "ERP Biz Apps: Business Central and Salesforce, in balance.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function Image() {
+/* ImageResponse cannot read CSS variables; these hex values mirror the tokens in
+   app/globals.css (--brand-800, --brand-200, --canvas, --mark, --brand-600). */
+const C = { bg: "#0a3b25", rule: "#104f32", sub: "#b6e7c9", canvas: "#f6faf8", mark: "#f0ee67", tile: "#15633f" };
+
+export default function Image() {
+  const bar = (top: number, width: number, height: number, color: string, opacity = 1) => (
+    <div style={{ position: "absolute", left: 16, top, width, height, background: color, opacity, borderRadius: 2 }} />
+  );
+
   return new ImageResponse(
     (
       <div
         style={{
-          background: "linear-gradient(135deg, #0a1a3d 0%, #1d1d1f 100%)",
           width: "100%",
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          fontFamily: "Inter, sans-serif",
+          justifyContent: "space-between",
+          padding: "72px 80px",
+          background: C.bg,
           position: "relative",
+          color: C.canvas,
         }}
       >
-        {/* Gradient accent */}
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: "6px",
-            background: "linear-gradient(90deg, #2563eb, #14b8a6)",
-          }}
-        />
-        {/* Logo mark */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "16px",
-            marginBottom: "32px",
-          }}
-        >
-          <div
-            style={{
-              width: "56px",
-              height: "56px",
-              borderRadius: "12px",
-              background: "linear-gradient(135deg, #2563eb, #14b8a6)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "28px",
-              fontWeight: 800,
-              color: "white",
-            }}
-          >
-            E
+        {/* Ruled ledger lines */}
+        {Array.from({ length: 13 }, (_, i) => (
+          <div key={i} style={{ position: "absolute", left: 0, right: 0, top: 47 + i * 48, height: 1, background: C.rule }} />
+        ))}
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          <div style={{ width: 72, height: 72, background: C.tile, borderRadius: 12, position: "relative", display: "flex" }}>
+            {bar(17, 40, 6, C.canvas)}
+            {bar(29, 24, 6, C.canvas, 0.72)}
+            {bar(44, 40, 4.5, C.mark)}
+            {bar(53, 40, 4.5, C.mark)}
           </div>
+          <div style={{ fontSize: 36, fontWeight: 800, letterSpacing: -0.5 }}>ERP Biz Apps</div>
         </div>
-        <div
-          style={{
-            fontSize: "52px",
-            fontWeight: 700,
-            color: "white",
-            letterSpacing: "-0.03em",
-            lineHeight: 1.1,
-            textAlign: "center",
-            marginBottom: "16px",
-          }}
-        >
-          ERP Biz Apps
-        </div>
-        <div
-          style={{
-            fontSize: "24px",
-            color: "#86868b",
-            textAlign: "center",
-            maxWidth: "600px",
-          }}
-        >
-          ERP &amp; CRM Solutions for Growing Businesses
-        </div>
-        {/* Bottom bar */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: "40px",
-            display: "flex",
-            gap: "24px",
-            fontSize: "16px",
-            color: "#86868b",
-          }}
-        >
-          <span>Business Central</span>
-          <span style={{ color: "#424245" }}>·</span>
-          <span>Salesforce</span>
-          <span style={{ color: "#424245" }}>·</span>
-          <span>Custom Development</span>
+
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2, maxWidth: 920, display: "flex", flexWrap: "wrap" }}>
+            <span>Business Central and Salesforce,&nbsp;</span>
+            <span style={{ background: C.mark, color: C.bg, padding: "0 10px" }}>in balance.</span>
+          </div>
+          <div style={{ fontSize: 28, color: C.sub, marginTop: 28 }}>
+            Implementation, integration and Business Central apps · erpbizapps.com
+          </div>
         </div>
       </div>
     ),
-    { ...size }
+    size
   );
 }

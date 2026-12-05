@@ -5,7 +5,7 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Explore our ERP, CRM, and custom application services — Microsoft Business Central, Salesforce, integrations, and managed support for SMBs.",
+    "Business Central and Salesforce implementation, integration, custom development and managed support for small and mid-size companies.",
   keywords: ["ERP services", "CRM services", "Business Central implementation", "Salesforce consulting", "custom ERP development", "integration services"],
   alternates: { canonical: "https://erpbizapps.com/services" },
 };

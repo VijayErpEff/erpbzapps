@@ -1,72 +1,35 @@
-"use client";
-
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-
 type SectionHeadingProps = {
+  /** @deprecated Section eyebrows were removed site-wide; kept so old call sites compile. */
   eyebrow?: string;
-  title: string;
-  subtitle?: string;
+  title: React.ReactNode;
+  subtitle?: React.ReactNode;
+  /** Left-aligned by default. Center only short, standalone statements. */
   centered?: boolean;
   dark?: boolean;
   className?: string;
+  as?: "h2" | "h3";
 };
 
+/**
+ * Section title block. Static on purpose: headings are the scan path and
+ * should never wait on a scroll observer to become visible.
+ */
 export default function SectionHeading({
-  eyebrow,
   title,
   subtitle,
-  centered = true,
+  centered = false,
   dark = false,
   className = "",
+  as: Tag = "h2",
 }: SectionHeadingProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.05 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const style: CSSProperties = {
-    opacity: isVisible ? 1 : 0,
-    transform: isVisible ? "translateY(0)" : "translateY(30px)",
-    transition: "opacity 0.7s cubic-bezier(0.21,0.45,0.27,0.9), transform 0.7s cubic-bezier(0.21,0.45,0.27,0.9)",
-  };
-
   return (
-    <div
-      ref={ref}
-      style={style}
-      className={`mb-16 md:mb-20 ${centered ? "text-center" : ""} ${className}`}
-    >
-      {eyebrow && (
-        <p className="text-brand-500 text-caption font-semibold tracking-wide uppercase mb-4">
-          {eyebrow}
-        </p>
-      )}
-      <h2
-        className={`text-display-sm text-balance ${
-          dark ? "text-white" : "text-apple-black"
-        }`}
-      >
-        {title}
-      </h2>
+    <div className={`mb-12 md:mb-16 ${centered ? "text-center mx-auto" : ""} max-w-3xl ${className}`}>
+      <Tag className={`text-display-sm ${dark ? "text-canvas" : "text-ink"}`}>{title}</Tag>
       {subtitle && (
         <p
-          className={`text-body-lg mt-5 max-w-2xl leading-relaxed ${
-            centered ? "mx-auto" : ""
-          } ${dark ? "text-apple-gray" : "text-apple-gray"}`}
+          className={`text-body-lg mt-4 max-w-[60ch] ${centered ? "mx-auto" : ""} ${
+            dark ? "text-brand-200" : "text-muted"
+          }`}
         >
           {subtitle}
         </p>

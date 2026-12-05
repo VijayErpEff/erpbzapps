@@ -9,150 +9,95 @@ import {
   NonprofitIcon,
 } from "@/components/svg/IndustryIcons";
 import CTABanner from "@/components/ui/CTABanner";
-import { FadeInStagger, FadeInChild } from "@/components/ui/FadeIn";
+import FadeIn from "@/components/ui/FadeIn";
 
 const industries = [
   {
-    title: "Manufacturing & Distribution",
-    metric: "Order-to-Cash",
-    metricLabel: "Full visibility",
-    description:
-      "Manage production, inventory, warehousing, and fulfillment with Business Central. Integrate with your CRM for full order-to-cash visibility.",
+    title: "Manufacturing and distribution",
+    problem: "Inventory counts that don't match the ledger, and sales promising dates the warehouse can't hit.",
+    setup:
+      "Business Central items, locations, bins, assembly or production BOMs and purchasing, with Salesforce opportunities turning into sales orders that show real availability.",
     icon: ManufacturingIcon,
-    accent: "from-brand-500 to-brand-600",
-    accentBg: "bg-brand-500",
   },
   {
-    title: "Professional Services",
-    metric: "Time & Billing",
-    metricLabel: "Automated",
-    description:
-      "Track projects, time, billing, and client relationships in one system. Automate invoicing and resource allocation.",
-    icon: ProfServicesIcon,
-    accent: "from-teal-500 to-teal-600",
-    accentBg: "bg-teal-500",
-  },
-  {
-    title: "Retail & E-Commerce",
-    metric: "Omnichannel",
-    metricLabel: "Unified ops",
-    description:
-      "Unify your online and in-store operations. Real-time inventory, multi-channel sales, and integrated financials.",
-    icon: RetailIcon,
-    accent: "from-brand-500 to-teal-500",
-    accentBg: "bg-brand-500",
-  },
-  {
-    title: "Wholesale & Trade",
-    metric: "Supply Chain",
-    metricLabel: "Optimized",
-    description:
-      "Streamline purchasing, pricing, and customer management. Optimize your supply chain from vendor to customer.",
+    title: "Wholesale and trade",
+    problem: "Customer-specific prices kept in spreadsheets, and purchase orders raised from memory.",
+    setup: "Price lists and discounts by customer group, reorder points, drop shipments, and vendor prepayments where suppliers want deposits.",
     icon: WholesaleIcon,
-    accent: "from-teal-500 to-brand-500",
-    accentBg: "bg-teal-500",
   },
   {
-    title: "Healthcare & Life Sciences",
-    metric: "Compliance",
-    metricLabel: "Built in",
-    description:
-      "Compliant, secure systems for patient management, billing, and operational efficiency.",
+    title: "Professional services",
+    problem: "Time in one tool, invoices in another, and nobody sure which projects make money.",
+    setup: "Business Central jobs with budgets, time and expense posting, billing schedules and customer deposits, tied to the Salesforce opportunity that won the work.",
+    icon: ProfServicesIcon,
+  },
+  {
+    title: "Retail and e-commerce",
+    problem: "Web orders re-keyed into the ERP, and stock oversold on the website.",
+    setup: "Shopify, WooCommerce or Magento connected to Business Central for orders, inventory and prices, with payments matched in the bank reconciliation.",
+    icon: RetailIcon,
+  },
+  {
+    title: "Healthcare businesses",
+    problem: "Back-office finance and purchasing for clinics, labs and suppliers running on entry-level tools.",
+    setup: "Finance, purchasing, inventory and multi-location reporting in Business Central. We work on the business side, not on patient records systems.",
     icon: HealthcareIcon,
-    accent: "from-brand-600 to-brand-500",
-    accentBg: "bg-brand-600",
   },
   {
-    title: "Nonprofits & Education",
-    metric: "Fund Tracking",
-    metricLabel: "End-to-end",
-    description:
-      "Donor management, grant tracking, and fund accounting — with Salesforce and Business Central tailored for your mission.",
+    title: "Nonprofits and education",
+    problem: "Restricted grants tracked in spreadsheets next to the books.",
+    setup: "Dimensions in Business Central for funds, grants and programs, and Salesforce for donors and constituents, so reports come from one set of numbers.",
     icon: NonprofitIcon,
-    accent: "from-teal-400 to-teal-600",
-    accentBg: "bg-teal-500",
   },
 ];
 
 export default function IndustriesContent() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative pt-6 pb-12 md:pt-8 md:pb-16 overflow-hidden">
-        <div className="absolute inset-0 mesh-gradient" />
-        <div className="container-apple relative z-10">
-          <p
-            className="text-brand-500 text-caption font-semibold tracking-wide uppercase mb-4"
-          >
-            Industries
-          </p>
-          <h1
-            className="text-display text-apple-black max-w-3xl"
-          >
-            Solutions for the industries that{" "}
-            <span className="text-gradient">drive growth.</span>
+      <section className="pt-8 pb-section-sm">
+        <div className="container-wide">
+          <h1 className="text-display text-ink max-w-[18ch]">
+            Different industries, <span className="mark">the same month-end</span>.
           </h1>
-          <p
-            className="text-body-lg text-apple-gray mt-4 max-w-xl"
-          >
-            We understand the unique challenges of your industry and build
-            solutions that address them head-on.
+          <p className="text-body-lg text-muted mt-5 max-w-[60ch]">
+            The software is the same everywhere. What changes is how inventory, projects and customers need to be set
+            up. These are the businesses we see most, and what usually goes wrong for them.
           </p>
         </div>
       </section>
 
-      {/* Industries grid — Kivyo-inspired cards */}
-      <section className="pb-section pt-4">
-        <div className="container-apple">
-          <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {industries.map((industry, index) => {
-              const Icon = industry.icon;
-              return (
-                <FadeInChild
-                  key={industry.title}
-                  index={index}
-                  className="group card-hover cursor-default"
-                >
-                  {/* Illustration area */}
-                  <div className="card-shimmer relative h-[180px] bg-gradient-to-br from-slate-50 via-white to-slate-100 overflow-hidden">
-                    {/* Accent gradient overlay */}
-                    <div className={`absolute inset-0 bg-gradient-to-br ${industry.accent} opacity-[0.08]`} />
-                    {/* Dot pattern for texture */}
-                    <div className="absolute inset-0 dot-pattern opacity-40" />
-                    <Icon className="relative z-10" />
+      <section className="pb-section">
+        <ul className="container-wide border-t border-ink">
+          {industries.map((industry, index) => {
+            const Icon = industry.icon;
+            return (
+              <li key={industry.title} className="border-b border-line">
+                <FadeIn delay={index * 0.04} className="grid gap-6 py-8 md:grid-cols-12 md:items-start">
+                  <div className="md:col-span-3 h-[120px] rounded-lg bg-wash border border-line overflow-hidden" aria-hidden="true">
+                    <Icon />
                   </div>
-
-                  {/* Content */}
-                  <div className="card-content p-5 md:p-6">
-                    {/* Metric badge — Kivyo-inspired */}
-                    <div className="flex items-center gap-2 mb-3">
-                      <div className={`w-1.5 h-1.5 rounded-full ${industry.accentBg}`} />
-                      <span className="text-[0.6875rem] font-semibold text-apple-gray-dark tracking-tight">
-                        {industry.metric}
-                      </span>
-                      <span className="text-[0.625rem] text-apple-gray">
-                        {industry.metricLabel}
-                      </span>
+                  <h2 className="md:col-span-3 text-headline text-ink">{industry.title}</h2>
+                  <dl className="md:col-span-6 grid gap-4 sm:grid-cols-2 text-body">
+                    <div>
+                      <dt className="text-caption font-semibold text-copper-600">Usually goes wrong</dt>
+                      <dd className="text-ink-soft mt-1">{industry.problem}</dd>
                     </div>
-
-                    <h3 className="text-[1.0625rem] font-semibold text-apple-black leading-snug mb-2 group-hover:text-brand-500 transition-colors duration-300">
-                      {industry.title}
-                    </h3>
-                    <p className="text-[0.8125rem] text-apple-gray leading-relaxed">
-                      {industry.description}
-                    </p>
-                  </div>
-                </FadeInChild>
-              );
-            })}
-          </FadeInStagger>
-        </div>
+                    <div>
+                      <dt className="text-caption font-semibold text-brand-700">What we set up</dt>
+                      <dd className="text-ink-soft mt-1">{industry.setup}</dd>
+                    </div>
+                  </dl>
+                </FadeIn>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <CTABanner
-        title="Don't see your industry?"
-        subtitle="We likely have experience with it. Let's chat."
-        buttonText="Contact Us"
+        title="Not on the list?"
+        subtitle="Tell us how your business runs. If Business Central or Salesforce is a poor fit, we'll say so."
+        buttonText="Book a call"
         buttonHref="/contact"
       />
     </>

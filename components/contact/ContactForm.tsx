@@ -1,276 +1,250 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { motion } from "framer-motion";
 import Button from "@/components/ui/Button";
-import { SERVICE_INTERESTS } from "@/lib/constants";
+import { CONTACT_EMAIL, SERVICE_INTERESTS } from "@/lib/constants";
 
 type FormData = {
   name: string;
   email: string;
   phone: string;
   company: string;
-  website: string;
+  website: string; // honeypot
   service: string;
   message: string;
 };
+
+type FieldName = "name" | "email" | "message";
+
+const fieldCls =
+  "block w-full mt-2 min-h-[48px] px-3.5 py-3 rounded-md bg-surface border border-line-strong text-body text-ink " +
+  "placeholder:text-muted transition-[border-color,box-shadow] duration-fast ease-out " +
+  "hover:border-ink-soft focus:outline-none focus:border-brand-600 focus:shadow-[0_0_0_3px_oklch(var(--brand-200))] " +
+  "aria-[invalid=true]:border-danger aria-[invalid=true]:shadow-[0_0_0_3px_oklch(var(--danger)/0.15)] " +
+  "disabled:bg-wash disabled:text-muted";
+
+const labelCls = "text-caption font-semibold text-ink";
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [loading, setLoading] = useState(false);
+  const startedAt = useRef<number>(0);
+  const successRef = useRef<HTMLDivElement>(null);
 
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors },
-  } = useForm<FormData>();
+  } = useForm<FormData>({ shouldFocusError: true });
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
+
+  useEffect(() => {
+    if (submitted) successRef.current?.focus();
+  }, [submitted]);
 
   const onSubmit = async (data: FormData) => {
     setLoading(true);
     setSubmitError("");
-
-    // Honeypot check — bots fill hidden fields
-    if (data.website) {
-      setSubmitted(true);
-      return;
-    }
-
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, startedAt: startedAt.current }),
       });
-
+      const body = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const body = await res.json();
-        throw new Error(body.error || "Something went wrong.");
+        if (body.fields) {
+          for (const [k, v] of Object.entries(body.fields as Record<string, string>)) {
+            setError(k as FieldName, { type: "server", message: v });
+          }
+        }
+        throw new Error(body.error || `Something went wrong. Please email ${CONTACT_EMAIL}.`);
       }
-
       setSubmitted(true);
     } catch (err) {
       setSubmitError(
-        err instanceof Error ? err.message : "Something went wrong. Please try again."
+        err instanceof TypeError
+          ? `We couldn't reach the server. Check your connection, or email ${CONTACT_EMAIL}.`
+          : err instanceof Error
+            ? err.message
+            : `Something went wrong. Please email ${CONTACT_EMAIL}.`
       );
     } finally {
       setLoading(false);
     }
   };
 
-  const inputClass =
-    "w-full px-0 py-3.5 bg-transparent border-0 border-b border-apple-gray-mid/50 text-apple-black text-[0.9375rem] placeholder:text-apple-gray/50 focus:outline-none focus:border-brand-500 transition-colors duration-300";
-
   if (submitted) {
     return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="card-apple p-12 md:p-16 text-center"
+      <div
+        ref={successRef}
+        tabIndex={-1}
         role="status"
-        aria-live="polite"
+        className="card-surface p-8 md:p-12 focus:outline-none"
       >
-        <div className="w-16 h-16 rounded-full bg-teal-500/10 flex items-center justify-center mx-auto mb-6">
-          <svg
-            width="32"
-            height="32"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#14b8a6"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M20 6L9 17l-5-5" />
-          </svg>
-        </div>
-        <h3 className="text-headline text-apple-black mb-3">Thank you.</h3>
-        <p className="text-body text-apple-gray">
-          We&apos;ve received your message and will get back to you within one
-          business day.
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" className="text-brand-600">
+          <rect width="40" height="40" rx="6" fill="currentColor" />
+          <path d="M12 20.5 17.5 26 28 14.5" fill="none" stroke="var(--c-canvas)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <h2 className="text-headline text-ink mt-6">Message sent.</h2>
+        <p className="text-body text-ink-soft mt-3 max-w-[46ch]">
+          We&apos;ll reply within one business day. A confirmation is on its way to your inbox; if it doesn&apos;t
+          arrive, check your junk folder.
         </p>
-      </motion.div>
+      </div>
     );
   }
 
+  const describe = (name: FieldName, hint?: string) =>
+    [errors[name] ? `${name}-error` : null, hint].filter(Boolean).join(" ") || undefined;
+
+  const ErrorText = ({ name }: { name: FieldName }) =>
+    errors[name] ? (
+      <p id={`${name}-error`} className="mt-2 text-caption font-medium text-danger flex items-center gap-1.5">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+          <circle cx="7" cy="7" r="6.5" fill="currentColor" />
+          <path d="M7 3.8v3.8M7 9.8v.2" stroke="var(--c-canvas)" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+        {errors[name]?.message}
+      </p>
+    ) : null;
+
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="card-apple p-8 md:p-12"
-      noValidate
-    >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2">
-        {/* Name */}
-        <div className="py-2">
-          <label
-            htmlFor="name"
-            className="text-xs font-medium text-apple-gray tracking-wide uppercase"
-          >
-            Name <span className="text-red-500" aria-hidden="true">*</span>
+    <form onSubmit={handleSubmit(onSubmit)} className="card-surface p-6 sm:p-8 md:p-10 relative" noValidate>
+      <p className="text-caption text-muted mb-6">
+        Fields marked <span className="text-danger font-semibold" aria-hidden="true">*</span>
+        <span className="sr-only">with an asterisk</span> are required.
+      </p>
+
+      <div className="grid gap-x-6 gap-y-6 md:grid-cols-2">
+        <div>
+          <label htmlFor="name" className={labelCls}>
+            Name <span className="text-danger" aria-hidden="true">*</span>
           </label>
           <input
             id="name"
             type="text"
             autoComplete="name"
-            {...register("name", { required: "Name is required" })}
-            className={inputClass}
-            placeholder="Your name"
+            {...register("name", { required: "Please enter your name.", maxLength: 120 })}
+            className={fieldCls}
             aria-required="true"
-            aria-invalid={errors.name ? "true" : undefined}
-            aria-describedby={errors.name ? "name-error" : undefined}
+            aria-invalid={errors.name ? "true" : "false"}
+            aria-describedby={describe("name")}
           />
-          {errors.name && (
-            <p id="name-error" className="text-red-500 text-xs mt-2" role="alert">
-              {errors.name.message}
-            </p>
-          )}
+          <ErrorText name="name" />
         </div>
 
-        {/* Email */}
-        <div className="py-2">
-          <label
-            htmlFor="email"
-            className="text-xs font-medium text-apple-gray tracking-wide uppercase"
-          >
-            Email <span className="text-red-500" aria-hidden="true">*</span>
+        <div>
+          <label htmlFor="email" className={labelCls}>
+            Work email <span className="text-danger" aria-hidden="true">*</span>
           </label>
           <input
             id="email"
             type="email"
+            inputMode="email"
             autoComplete="email"
+            spellCheck={false}
             {...register("email", {
-              required: "Email is required",
-              pattern: {
-                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                message: "Please enter a valid email",
-              },
+              required: "Please enter your email address.",
+              pattern: { value: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, message: "That email address doesn't look complete." },
             })}
-            className={inputClass}
-            placeholder="your@email.com"
+            className={fieldCls}
             aria-required="true"
-            aria-invalid={errors.email ? "true" : undefined}
-            aria-describedby={errors.email ? "email-error" : undefined}
+            aria-invalid={errors.email ? "true" : "false"}
+            aria-describedby={describe("email")}
           />
-          {errors.email && (
-            <p id="email-error" className="text-red-500 text-xs mt-2" role="alert">
-              {errors.email.message}
-            </p>
-          )}
+          <ErrorText name="email" />
         </div>
 
-        {/* Phone */}
-        <div className="py-2">
-          <label
-            htmlFor="phone"
-            className="text-xs font-medium text-apple-gray tracking-wide uppercase"
-          >
-            Phone <span className="text-apple-gray/40">(optional)</span>
+        <div>
+          <label htmlFor="phone" className={labelCls}>
+            Phone <span className="font-normal text-muted">(optional)</span>
           </label>
-          <input
-            id="phone"
-            type="tel"
-            autoComplete="tel"
-            {...register("phone")}
-            className={inputClass}
-            placeholder="(555) 123-4567"
-          />
+          <input id="phone" type="tel" autoComplete="tel" {...register("phone")} className={fieldCls} />
         </div>
 
-        {/* Company */}
-        <div className="py-2">
-          <label
-            htmlFor="company"
-            className="text-xs font-medium text-apple-gray tracking-wide uppercase"
-          >
-            Company
+        <div>
+          <label htmlFor="company" className={labelCls}>
+            Company <span className="font-normal text-muted">(optional)</span>
           </label>
-          <input
-            id="company"
-            type="text"
-            autoComplete="organization"
-            {...register("company")}
-            className={inputClass}
-            placeholder="Your company"
-          />
+          <input id="company" type="text" autoComplete="organization" {...register("company")} className={fieldCls} />
         </div>
-      </div>
 
-      {/* Honeypot — invisible to humans, catches bots */}
-      <div className="absolute -left-[9999px]" aria-hidden="true">
-        <label htmlFor="website">Website</label>
-        <input
-          id="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          {...register("website")}
-        />
-      </div>
+        <div className="md:col-span-2">
+          <label htmlFor="service" className={labelCls}>
+            What&apos;s this about?
+          </label>
+          <div className="relative">
+            <select
+              id="service"
+              {...register("service")}
+              className={`${fieldCls} appearance-none pr-10 cursor-pointer`}
+              defaultValue=""
+            >
+              <option value="">Choose one, or leave blank</option>
+              {SERVICE_INTERESTS.map((s) => (
+                <option key={s} value={s}>
+                  {s}
+                </option>
+              ))}
+            </select>
+            <svg
+              className="pointer-events-none absolute right-3.5 top-1/2 mt-1 -translate-y-1/2 text-muted"
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              aria-hidden="true"
+            >
+              <path d="M3.5 5.5 7 9l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+        </div>
 
-      {/* Service Interest */}
-      <div className="py-2 mt-2">
-        <label
-          htmlFor="service"
-          className="text-xs font-medium text-apple-gray tracking-wide uppercase"
-        >
-          Service Interest
-        </label>
-        <select
-          id="service"
-          {...register("service")}
-          className={`${inputClass} bg-white cursor-pointer`}
-        >
-          <option value="">Select a service...</option>
-          {SERVICE_INTERESTS.map((service) => (
-            <option key={service} value={service}>
-              {service}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {/* Message */}
-      <div className="py-2 mt-2">
-        <label
-          htmlFor="message"
-          className="text-xs font-medium text-apple-gray tracking-wide uppercase"
-        >
-          Message <span className="text-red-500" aria-hidden="true">*</span>
-        </label>
-        <textarea
-          id="message"
-          rows={4}
-          {...register("message", { required: "Message is required" })}
-          className={`${inputClass} resize-y`}
-          placeholder="Tell us about your project or needs..."
-          aria-required="true"
-          aria-invalid={errors.message ? "true" : undefined}
-          aria-describedby={errors.message ? "message-error" : undefined}
-        />
-        {errors.message && (
-          <p id="message-error" className="text-red-500 text-xs mt-2" role="alert">
-            {errors.message.message}
+        <div className="md:col-span-2">
+          <label htmlFor="message" className={labelCls}>
+            Message <span className="text-danger" aria-hidden="true">*</span>
+          </label>
+          <p id="message-hint" className="text-caption text-muted mt-1">
+            Which systems you use today, roughly how many users, and what isn&apos;t working.
           </p>
+          <textarea
+            id="message"
+            rows={6}
+            {...register("message", { required: "Please tell us a little about what you need.", maxLength: 5000 })}
+            className={`${fieldCls} resize-y min-h-[150px]`}
+            aria-required="true"
+            aria-invalid={errors.message ? "true" : "false"}
+            aria-describedby={describe("message", "message-hint")}
+          />
+          <ErrorText name="message" />
+        </div>
+      </div>
+
+      {/* Honeypot: hidden from people and assistive tech, tempting to bots */}
+      <div className="absolute -left-[10000px] top-auto w-px h-px overflow-hidden" aria-hidden="true">
+        <label htmlFor="website">Leave this field empty</label>
+        <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+      </div>
+
+      <div aria-live="assertive">
+        {submitError && (
+          <div className="mt-6 rounded-md border border-danger/40 bg-danger/5 px-4 py-3 text-caption text-ink" role="alert">
+            {submitError}
+          </div>
         )}
       </div>
 
-      {submitError && (
-        <p className="text-red-500 text-sm mt-4" role="alert" aria-live="assertive">
-          {submitError}
-        </p>
-      )}
-
-      <div className="mt-8">
-        <Button
-          type="submit"
-          size="lg"
-          className="w-full sm:w-auto"
-          loading={loading}
-        >
-          Send Message
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Button type="submit" size="lg" loading={loading} loadingLabel="Sending…">
+          Send message
         </Button>
+        <p className="text-caption text-muted">We reply within one business day.</p>
       </div>
     </form>
   );

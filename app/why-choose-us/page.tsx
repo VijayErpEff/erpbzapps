@@ -3,15 +3,14 @@ import WhyChooseUsContent from "./WhyChooseUsContent";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "Why Choose ERP Biz Apps — Certified Microsoft & Salesforce Partner",
+  title: "How We Work",
   description:
-    "50+ successful implementations, 4.9/5 client satisfaction, and certified Microsoft and Salesforce expertise. See why growing businesses choose ERP Biz Apps as their technology partner.",
+    "How ERP Biz Apps works with small and mid-size companies on Business Central and Salesforce: one team for both platforms, written scope, documentation and support after go-live.",
   keywords: [
-    "certified Business Central partner",
-    "Microsoft Dynamics partner",
-    "Salesforce consulting partner",
-    "ERP implementation partner",
-    "best ERP consultant for small business",
+    "Business Central consultant",
+    "Salesforce consultant for small business",
+    "ERP implementation services",
+    "ERP consultant for small business",
   ],
   alternates: { canonical: "https://erpbizapps.com/why-choose-us" },
 };
@@ -21,7 +20,7 @@ export default function WhyChooseUsPage() {
     <>
       <Breadcrumbs items={[
         { label: "Home", href: "/" },
-        { label: "Why Choose Us" },
+        { label: "How we work" },
       ]} />
       <WhyChooseUsContent />
     </>

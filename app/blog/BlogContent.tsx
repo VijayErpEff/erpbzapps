@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import CTABanner from "@/components/ui/CTABanner";
-import FadeIn, { FadeInStagger, FadeInChild } from "@/components/ui/FadeIn";
+import FadeIn from "@/components/ui/FadeIn";
 
 /** Article illustration SVGs for each topic */
 function ERPvsQBVisual() {
@@ -10,11 +10,11 @@ function ERPvsQBVisual() {
     <svg viewBox="0 0 280 120" fill="none" className="w-full h-full">
       {/* QB side */}
       <g>
-        <rect x="30" y="25" width="80" height="70" rx="6" fill="#2CA01C" opacity="0.06" />
-        <rect x="30" y="25" width="80" height="70" rx="6" stroke="#2CA01C" strokeWidth="0.8" opacity="0.1" />
-        <text x="70" y="45" fontSize="6" fontWeight="600" fill="#2CA01C" textAnchor="middle" fontFamily="Inter, sans-serif" opacity="0.3">QuickBooks</text>
+        <rect x="30" y="25" width="80" height="70" rx="6" fill="var(--c-copper-500)" opacity="0.06" />
+        <rect x="30" y="25" width="80" height="70" rx="6" stroke="var(--c-copper-500)" strokeWidth="0.8" opacity="0.1" />
+        <text x="70" y="45" fontSize="6" fontWeight="600" fill="var(--c-copper-500)" textAnchor="middle" opacity="0.3">QuickBooks</text>
         {[0, 1, 2].map(i => (
-          <rect key={i} x="42" y={54 + i * 10} width={44 - i * 10} height="4" rx="2" fill="#2CA01C" opacity={0.08 - i * 0.02} />
+          <rect key={i} x="42" y={54 + i * 10} width={44 - i * 10} height="4" rx="2" fill="var(--c-copper-500)" opacity={0.08 - i * 0.02} />
         ))}
       </g>
       {/* Arrow */}
@@ -22,23 +22,23 @@ function ERPvsQBVisual() {
       <path d="M150 55 L157 60 L150 65" stroke="url(#blog1)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" opacity="0.2" />
       {/* BC side */}
       <g>
-        <rect x="165" y="20" width="90" height="80" rx="6" fill="#2563eb" opacity="0.04" />
-        <rect x="165" y="20" width="90" height="80" rx="6" stroke="#2563eb" strokeWidth="0.8" opacity="0.08" />
-        <rect x="173" y="28" width="5" height="5" fill="#F25022" rx="0.5" />
-        <rect x="179" y="28" width="5" height="5" fill="#7FBA00" rx="0.5" />
-        <rect x="173" y="34" width="5" height="5" fill="#00A4EF" rx="0.5" />
-        <rect x="179" y="34" width="5" height="5" fill="#FFB900" rx="0.5" />
-        <text x="195" y="34" fontSize="4.5" fontWeight="600" fill="#1d1d1f" fontFamily="Inter, sans-serif" opacity="0.3">Business Central</text>
+        <rect x="165" y="20" width="90" height="80" rx="6" fill="var(--c-brand-500)" opacity="0.04" />
+        <rect x="165" y="20" width="90" height="80" rx="6" stroke="var(--c-brand-500)" strokeWidth="0.8" opacity="0.08" />
+        <rect x="173" y="28" width="5" height="5" fill="var(--c-copper-500)" rx="0.5" />
+        <rect x="179" y="28" width="5" height="5" fill="var(--c-brand-400)" rx="0.5" />
+        <rect x="173" y="34" width="5" height="5" fill="var(--c-brand-600)" rx="0.5" />
+        <rect x="179" y="34" width="5" height="5" fill="var(--c-mark)" rx="0.5" />
+        <text x="195" y="34" fontSize="4.5" fontWeight="600" fill="var(--c-ink)" opacity="0.3">Business Central</text>
         {/* Dashboard elements */}
-        <rect x="173" y="48" width="35" height="20" rx="3" fill="#2563eb" opacity="0.06" />
-        <rect x="212" y="48" width="35" height="20" rx="3" fill="#14b8a6" opacity="0.06" />
-        <path d="M177 62 L185 56 L193 58 L201 52" stroke="#2563eb" strokeWidth="1" fill="none" opacity="0.15" strokeLinecap="round" />
+        <rect x="173" y="48" width="35" height="20" rx="3" fill="var(--c-brand-500)" opacity="0.06" />
+        <rect x="212" y="48" width="35" height="20" rx="3" fill="var(--c-brand-300)" opacity="0.06" />
+        <path d="M177 62 L185 56 L193 58 L201 52" stroke="var(--c-brand-500)" strokeWidth="1" fill="none" opacity="0.15" strokeLinecap="round" />
         {[0, 1].map(i => (
-          <rect key={i} x="173" y={76 + i * 10} width={60 - i * 15} height="4" rx="2" fill="#2563eb" opacity={0.08 - i * 0.02} />
+          <rect key={i} x="173" y={76 + i * 10} width={60 - i * 15} height="4" rx="2" fill="var(--c-brand-500)" opacity={0.08 - i * 0.02} />
         ))}
       </g>
       <defs>
-        <linearGradient id="blog1" x1="120" y1="60" x2="155" y2="60"><stop offset="0%" stopColor="#2CA01C" /><stop offset="100%" stopColor="#2563eb" /></linearGradient>
+        <linearGradient id="blog1" x1="120" y1="60" x2="155" y2="60"><stop offset="0%" stopColor="var(--c-copper-500)" /><stop offset="100%" stopColor="var(--c-brand-500)" /></linearGradient>
       </defs>
     </svg>
   );
@@ -49,17 +49,17 @@ function SpreadsheetVisual() {
     <svg viewBox="0 0 280 120" fill="none" className="w-full h-full">
       {/* Spreadsheet grid */}
       <g>
-        <rect x="35" y="20" width="100" height="80" rx="5" fill="white" />
-        <rect x="35" y="20" width="100" height="80" rx="5" stroke="#e5e7eb" strokeWidth="0.5" />
-        <rect x="35" y="20" width="100" height="14" rx="5" fill="#f5f5f7" />
-        <rect x="35" y="28" width="100" height="6" fill="#f5f5f7" />
+        <rect x="35" y="20" width="100" height="80" rx="5" fill="var(--c-surface)" />
+        <rect x="35" y="20" width="100" height="80" rx="5" stroke="var(--c-line)" strokeWidth="0.5" />
+        <rect x="35" y="20" width="100" height="14" rx="5" fill="var(--c-wash)" />
+        <rect x="35" y="28" width="100" height="6" fill="var(--c-wash)" />
         {[0, 1, 2, 3].map(r => [0, 1, 2].map(c => (
-          <rect key={`${r}-${c}`} x={40 + c * 30} y={38 + r * 14} width="24" height="8" rx="1.5" fill="#1d1d1f" opacity={0.04 + (r === 2 && c === 1 ? 0.05 : 0)} />
+          <rect key={`${r}-${c}`} x={40 + c * 30} y={38 + r * 14} width="24" height="8" rx="1.5" fill="var(--c-ink)" opacity={0.04 + (r === 2 && c === 1 ? 0.05 : 0)} />
         )))}
         {/* Warning on a cell */}
         <g>
-          <circle cx="82" cy="68" r="4" fill="#dc2626" opacity="0.15" />
-          <text x="82" y="70" fontSize="5" fontWeight="700" fill="#dc2626" textAnchor="middle" opacity="0.4">!</text>
+          <circle cx="82" cy="68" r="4" fill="var(--c-danger)" opacity="0.15" />
+          <text x="82" y="70" fontSize="5" fontWeight="700" fill="var(--c-danger)" textAnchor="middle" opacity="0.4">!</text>
         </g>
       </g>
       {/* Warning signs */}
@@ -70,10 +70,10 @@ function SpreadsheetVisual() {
         { x: 155, y: 96, label: "No visibility" },
       ].map((sign) => (
         <g key={sign.label}>
-          <rect x={sign.x} y={sign.y - 8} width="90" height="16" rx="4" fill="#dc2626" opacity="0.04" />
-          <circle cx={sign.x + 10} cy={sign.y} r="3" fill="#dc2626" opacity="0.15" />
-          <text x={sign.x + 10} y={sign.y + 1.5} fontSize="4" fontWeight="700" fill="#dc2626" textAnchor="middle" opacity="0.4">!</text>
-          <text x={sign.x + 20} y={sign.y + 2} fontSize="4.5" fill="#dc2626" fontFamily="Inter, sans-serif" opacity="0.3">{sign.label}</text>
+          <rect x={sign.x} y={sign.y - 8} width="90" height="16" rx="4" fill="var(--c-danger)" opacity="0.04" />
+          <circle cx={sign.x + 10} cy={sign.y} r="3" fill="var(--c-danger)" opacity="0.15" />
+          <text x={sign.x + 10} y={sign.y + 1.5} fontSize="4" fontWeight="700" fill="var(--c-danger)" textAnchor="middle" opacity="0.4">!</text>
+          <text x={sign.x + 20} y={sign.y + 2} fontSize="4.5" fill="var(--c-danger)" opacity="0.3">{sign.label}</text>
         </g>
       ))}
     </svg>
@@ -86,127 +86,138 @@ function ROIVisual() {
       {/* ROI chart */}
       <g>
         {/* Axes */}
-        <line x1="50" y1="100" x2="250" y2="100" stroke="#1d1d1f" strokeWidth="0.5" opacity="0.1" />
-        <line x1="50" y1="20" x2="50" y2="100" stroke="#1d1d1f" strokeWidth="0.5" opacity="0.1" />
+        <line x1="50" y1="100" x2="250" y2="100" stroke="var(--c-ink)" strokeWidth="0.5" opacity="0.1" />
+        <line x1="50" y1="20" x2="50" y2="100" stroke="var(--c-ink)" strokeWidth="0.5" opacity="0.1" />
         {/* Y labels */}
-        <text x="44" y="98" fontSize="4" fill="#86868b" textAnchor="end" fontFamily="Inter, sans-serif">$0</text>
-        <text x="44" y="58" fontSize="4" fill="#86868b" textAnchor="end" fontFamily="Inter, sans-serif">$50K</text>
-        <text x="44" y="25" fontSize="4" fill="#86868b" textAnchor="end" fontFamily="Inter, sans-serif">$100K</text>
+        <text x="44" y="98" fontSize="4" fill="var(--c-muted)" textAnchor="end">$0</text>
+        <text x="44" y="58" fontSize="4" fill="var(--c-muted)" textAnchor="end">$50K</text>
+        <text x="44" y="25" fontSize="4" fill="var(--c-muted)" textAnchor="end">$100K</text>
         {/* Investment line (flat) */}
-        <path d="M60 75 L240 65" stroke="#dc2626" strokeWidth="1.5" strokeDasharray="4 3" fill="none" opacity="0.15" />
-        <text x="244" y="62" fontSize="4" fill="#dc2626" fontFamily="Inter, sans-serif" opacity="0.2">Cost</text>
+        <path d="M60 75 L240 65" stroke="var(--c-danger)" strokeWidth="1.5" strokeDasharray="4 3" fill="none" opacity="0.15" />
+        <text x="244" y="62" fontSize="4" fill="var(--c-danger)" opacity="0.2">Cost</text>
         {/* ROI line (growing) */}
         <path d="M60 90 Q100 82 130 65 Q160 48 200 35 Q230 25 240 22" stroke="url(#blog6)" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-        <text x="244" y="20" fontSize="4" fill="#14b8a6" fontFamily="Inter, sans-serif" opacity="0.3">ROI</text>
+        <text x="244" y="20" fontSize="4" fill="var(--c-brand-300)" opacity="0.3">ROI</text>
         {/* Fill under ROI curve */}
         <path d="M60 90 Q100 82 130 65 Q160 48 200 35 Q230 25 240 22 V100 H60 Z" fill="url(#blog6)" opacity="0.03" />
         {/* Breakeven point */}
         <g>
-          <line x1="115" y1="70" x2="115" y2="100" stroke="#14b8a6" strokeWidth="1" strokeDasharray="2 2" opacity="0.15" />
-          <text x="115" y="108" fontSize="3.5" fill="#14b8a6" textAnchor="middle" fontFamily="Inter, sans-serif" opacity="0.25">Break-even</text>
+          <line x1="115" y1="70" x2="115" y2="100" stroke="var(--c-brand-300)" strokeWidth="1" strokeDasharray="2 2" opacity="0.15" />
+          <text x="115" y="108" fontSize="3.5" fill="var(--c-brand-300)" textAnchor="middle" opacity="0.25">Break-even</text>
         </g>
       </g>
       <defs>
-        <linearGradient id="blog6" x1="60" y1="90" x2="240" y2="22"><stop offset="0%" stopColor="#2563eb" /><stop offset="100%" stopColor="#14b8a6" /></linearGradient>
+        <linearGradient id="blog6" x1="60" y1="90" x2="240" y2="22"><stop offset="0%" stopColor="var(--c-brand-500)" /><stop offset="100%" stopColor="var(--c-brand-300)" /></linearGradient>
       </defs>
     </svg>
   );
 }
 
 const articles = [
-  { title: "Business Central vs. QuickBooks: When It's Time to Upgrade", category: "ERP", tag: "Comparison", visual: ERPvsQBVisual, href: "/blog/business-central-vs-quickbooks", date: "Mar 10, 2026" },
-  { title: "5 Signs Your Business Has Outgrown Spreadsheets", category: "Operations", tag: "Growth", visual: SpreadsheetVisual, href: "/blog/signs-outgrown-spreadsheets", date: "Mar 5, 2026" },
-  { title: "The ROI of Business Central for Small Businesses", category: "ERP", tag: "ROI Analysis", visual: ROIVisual, href: "/blog/roi-business-central", date: "Feb 28, 2026" },
+  {
+    title: "Business Central vs. QuickBooks: When It's Time to Upgrade",
+    summary: "QuickBooks is good software. Here are the specific points where growing companies outgrow it, and what Business Central does differently.",
+    category: "ERP",
+    visual: ERPvsQBVisual,
+    href: "/blog/business-central-vs-quickbooks",
+    date: "2026-03-10",
+    readTime: "10 min",
+  },
+  {
+    title: "5 Signs Your Business Has Outgrown Spreadsheets",
+    summary: "Version conflicts, month-end that takes two weeks, inventory nobody trusts. How to tell it's time for a real system.",
+    category: "Operations",
+    visual: SpreadsheetVisual,
+    href: "/blog/signs-outgrown-spreadsheets",
+    date: "2026-03-05",
+    readTime: "8 min",
+  },
+  {
+    title: "The ROI of Business Central for Small Businesses",
+    summary: "Where the savings come from, where they don't, and how to estimate them for your own company before you commit.",
+    category: "ERP",
+    visual: ROIVisual,
+    href: "/blog/roi-business-central",
+    date: "2026-02-28",
+    readTime: "9 min",
+  },
 ];
 
+const fmt = (d: string) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
 export default function BlogContent() {
+  const [lead, ...rest] = articles;
+  const LeadVisual = lead.visual;
   return (
     <>
-      {/* Hero */}
-      <section className="relative pt-6 pb-10 md:pt-8 md:pb-14 overflow-hidden">
-        <div className="absolute inset-0 mesh-gradient" />
-        <div className="container-apple relative z-10">
-          <p
-            className="text-brand-500 text-caption font-semibold tracking-wide uppercase mb-4">
-            Blog
-          </p>
-          <h1
-            className="text-display text-apple-black max-w-2xl">
-            Insights for{" "}
-            <span className="text-gradient">growing businesses.</span>
-          </h1>
-          <p
-            className="text-body-lg text-apple-gray mt-4 max-w-xl">
-            Practical guides, industry insights, and best practices to help you get the most from your business technology.
+      <section className="pt-8 pb-section-sm">
+        <div className="container-wide grid gap-8 lg:grid-cols-12 lg:items-end">
+          <h1 className="lg:col-span-7 text-display text-ink max-w-[16ch]">Notes from the ledger</h1>
+          <p className="lg:col-span-4 lg:col-start-9 text-body-lg text-muted">
+            Practical writing on Business Central, Salesforce and the work of running a growing company&apos;s back office.
           </p>
         </div>
       </section>
 
-      {/* Articles grid */}
-      <section className="pb-section pt-4">
-        <div className="container-apple">
-          <FadeIn className="mb-6">
-            <h2 className="text-display-sm text-apple-black">Latest Articles</h2>
+      <section className="pb-section">
+        <div className="container-wide">
+          {/* Lead article */}
+          <FadeIn>
+            <Link href={lead.href} className="card-hover group grid md:grid-cols-12 bg-surface">
+              <div className="md:col-span-7 h-[220px] md:h-[300px] bg-wash border-b md:border-b-0 md:border-r border-line" aria-hidden="true">
+                <LeadVisual />
+              </div>
+              <div className="md:col-span-5 p-6 md:p-10 flex flex-col justify-center">
+                <p className="text-caption text-muted">
+                  <span className="font-semibold text-brand-700">{lead.category}</span> ·{" "}
+                  <time dateTime={lead.date}>{fmt(lead.date)}</time> · {lead.readTime}
+                </p>
+                <h2 className="text-headline text-ink mt-3 group-hover:text-brand-700 transition-colors duration-fast">
+                  {lead.title}
+                </h2>
+                <p className="text-body text-muted mt-3">{lead.summary}</p>
+              </div>
+            </Link>
           </FadeIn>
 
-          <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-            {articles.map((article, i) => {
-              const Visual = article.visual;
-
-              return (
-                <Link key={article.title} href={article.href} className="block">
-                  <FadeInChild
-                    index={i}
-                    className="group card-hover cursor-pointer"
-                  >
-                    {/* Illustration */}
-                    <div className="card-shimmer relative h-[180px] sm:h-[140px] bg-apple-gray-light/50 overflow-hidden">
-                      <Visual />
-                      {/* Category pill */}
-                      <div className="absolute top-3 left-3 bg-white/80 backdrop-blur-sm rounded-full px-2.5 py-1">
-                        <span className="text-[0.5625rem] font-semibold text-brand-500">{article.category}</span>
-                      </div>
-                    </div>
-                    {/* Content */}
-                    <div className="card-content p-5 md:p-6">
-                      <div className="flex items-center gap-2 mb-3">
-                        <div className="w-1.5 h-1.5 rounded-full bg-brand-500" />
-                        <span className="text-[0.6875rem] font-semibold text-apple-gray-dark tracking-tight">{article.tag}</span>
-                        <span className="text-[0.625rem] text-apple-gray">{article.date}</span>
-                      </div>
-                      <h3 className="text-[1.0625rem] font-semibold text-apple-black leading-snug group-hover:text-brand-500 transition-colors duration-300">
-                        {article.title}
-                      </h3>
-                    </div>
-                  </FadeInChild>
+          {/* The rest, as a ruled list */}
+          <ul className="mt-12 border-t border-ink">
+            {rest.map((a) => (
+              <li key={a.href} className="border-b border-line">
+                <Link href={a.href} className="group grid gap-3 py-7 md:grid-cols-12 md:items-baseline hover:bg-surface transition-colors duration-fast">
+                  <p className="md:col-span-3 text-caption text-muted">
+                    <span className="font-semibold text-brand-700">{a.category}</span> ·{" "}
+                    <time dateTime={a.date}>{fmt(a.date)}</time>
+                  </p>
+                  <div className="md:col-span-8">
+                    <h2 className="text-title text-ink group-hover:text-brand-700">{a.title}</h2>
+                    <p className="text-body text-muted mt-2 max-w-[64ch]">{a.summary}</p>
+                  </div>
+                  <span aria-hidden="true" className="hidden md:block md:col-span-1 justify-self-end text-muted transition-transform duration-fast ease-out group-hover:translate-x-1 group-hover:text-brand-700">
+                    →
+                  </span>
                 </Link>
-              );
-            })}
-          </FadeInStagger>
+              </li>
+            ))}
+          </ul>
 
-          <FadeIn className="mt-12 max-w-md mx-auto text-center">
-            <h3 className="text-headline text-apple-black mb-2">Stay in the loop</h3>
-            <p className="text-caption text-apple-gray mb-5">Get notified when we publish new articles and insights.</p>
-            <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); }}>
-              <input
-                type="email"
-                placeholder="your@email.com"
-                required
-                className="flex-1 px-4 py-3 text-sm bg-white border border-apple-gray-mid/50 rounded-full focus:outline-none focus:border-brand-500 transition-colors"
-                aria-label="Email address for newsletter"
-              />
-              <button
-                type="submit"
-                className="px-6 py-3 text-sm font-medium text-white bg-brand-500 hover:bg-brand-600 rounded-full transition-colors"
-              >
-                Subscribe
-              </button>
-            </form>
-          </FadeIn>
+          <p className="mt-10 text-body text-muted">
+            Follow new posts with the{" "}
+            <a href="/feed.xml" className="text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-700">
+              RSS feed
+            </a>
+            .
+          </p>
         </div>
       </section>
 
-      <CTABanner title="Have a question about ERP or CRM?" subtitle="We're always happy to help." buttonText="Ask Us Anything" buttonHref="/contact" />
+      <CTABanner
+        title="Have a question about Business Central or Salesforce?"
+        subtitle="Ask it. If the answer is short, we'll just email it back."
+        buttonText="Ask a question"
+        buttonHref="/contact"
+      />
     </>
   );
 }
