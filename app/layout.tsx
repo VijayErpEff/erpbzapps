@@ -3,7 +3,6 @@ import { Archivo, Public_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import MotionProvider from "@/components/MotionProvider";
 import { SITE_DESCRIPTION } from "@/lib/constants";
 
 const display = Archivo({
@@ -135,14 +134,12 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <MotionProvider>
           <a href="#main-content" className="skip-to-content">
             Skip to main content
           </a>
           <Navbar />
           <main id="main-content">{children}</main>
           <Footer />
-        </MotionProvider>
       </body>
     </html>
   );
