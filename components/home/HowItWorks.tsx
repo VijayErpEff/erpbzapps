@@ -1,6 +1,5 @@
-"use client";
-
 import FadeIn from "@/components/ui/FadeIn";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 /** Discovery — light dashboard with deep text: assessment ring, stakeholder coverage, scope metrics */
 function DiscoverVisual() {
@@ -309,81 +308,75 @@ function SupportVisual() {
 
 const steps = [
   {
-    number: "01",
+    number: "1",
     title: "Discover",
+    duration: "Ends with a written scope and quote",
     description:
-      "We learn your business, pain points, and goals through a thorough discovery process. No assumptions — just listening.",
+      "We sit with the people who invoice, ship and sell, and map how money and orders actually move today. You get a written scope with fixed phases before anything is configured.",
     visual: DiscoverVisual,
-    accent: "from-brand-500 to-brand-600",
   },
   {
-    number: "02",
-    title: "Implement",
+    number: "2",
+    title: "Build and migrate",
+    duration: "Ends with go-live on reconciled balances",
     description:
-      "We configure, customize, and integrate your ERP or CRM — on time and on budget. You see progress every step of the way.",
+      "Configuration, data migration and any custom work in a sandbox you can click through every week. Opening balances are reconciled with your accountant before go-live.",
     visual: ImplementVisual,
-    accent: "from-brand-500 to-brand-500",
   },
   {
-    number: "03",
-    title: "Support",
+    number: "3",
+    title: "Run",
+    duration: "Ongoing, with the same team",
     description:
-      "We stay with you post-launch with training, optimization, and managed services. Your success is our ongoing commitment.",
+      "Training for each role, a first month-end close together, then support from the same people who built it, including testing Microsoft's twice-yearly updates.",
     visual: SupportVisual,
-    accent: "from-brand-500 to-brand-600",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section className="py-section bg-white">
-      <div className="container-main">
-        <FadeIn className="mb-10">
-          <p className="text-brand-500 text-caption font-semibold tracking-wide uppercase mb-3">
-            Process
-          </p>
-          <h2 className="text-display-sm text-ink max-w-2xl">
-            Simple, transparent,{" "}
-            <span className="text-brand-600">effective.</span>
-          </h2>
-          <p className="text-body-lg text-muted mt-3 max-w-xl">
-            A straightforward process designed to get you up and running with confidence.
-          </p>
-        </FadeIn>
+    <section className="py-section" aria-labelledby="process-title">
+      <div className="container-wide">
+        <SectionHeading
+          title={<span id="process-title">How a project runs</span>}
+          subtitle="Three phases, each ending with something you can check and sign off on."
+        />
 
-        <div className="space-y-5">
+        <ol className="space-y-6 md:space-y-0">
           {steps.map((step, index) => {
             const Visual = step.visual;
+            const flip = index % 2 === 1;
             return (
               <FadeIn
+                as="li"
                 key={step.number}
-                delay={index * 0.1}
-                className="group grid grid-cols-1 md:grid-cols-[1.2fr_1fr] card-hover"
+                className={`grid gap-6 md:grid-cols-12 md:items-center md:py-10 ${index > 0 ? "md:border-t md:border-line" : ""}`}
               >
-                {/* Illustration — hidden on mobile for cleaner layout */}
-                <div className=" relative h-[120px] md:h-auto bg-wash/50 overflow-hidden" aria-hidden="true">
+                <div
+                  className={`relative h-[150px] md:h-[240px] rounded-lg border border-line bg-wash overflow-hidden md:col-span-6 ${
+                    flip ? "md:order-2 md:col-start-7" : ""
+                  }`}
+                  aria-hidden="true"
+                >
                   <Visual />
                 </div>
-
-                {/* Content */}
-                <div className="card-content p-6 md:p-8 flex flex-col justify-center">
-                  <div className="flex items-baseline gap-3 mb-3">
-                    <span className="text-[clamp(1.5rem,3vw,2rem)] font-bold text-brand-600 leading-none">
+                <div className={`md:col-span-5 ${flip ? "md:order-1 md:col-start-1" : "md:col-start-8"}`}>
+                  <div className="flex items-baseline gap-4 mb-3">
+                    <span className="font-display font-extrabold text-display-sm text-brand-600 tabular leading-none" aria-hidden="true">
                       {step.number}
                     </span>
-                    <div className={`w-8 h-0.5 rounded-full bg-gradient-to-r ${step.accent} opacity-30`} />
+                    <h3 className="text-headline text-ink">
+                      <span className="sr-only">Step {step.number}: </span>
+                      {step.title}
+                    </h3>
                   </div>
-                  <h3 className="text-headline text-ink mb-2 group-hover:text-brand-500 transition-colors duration-300">
-                    {step.title}
-                  </h3>
-                  <p className="text-body text-muted leading-relaxed max-w-md">
-                    {step.description}
-                  </p>
+                  <p className="text-micro text-muted mb-3">{step.duration}</p>
+                  <p className="text-body text-ink-soft max-w-[48ch]">{step.description}</p>
                 </div>
               </FadeIn>
             );
           })}
-        </div>
+        </ol>
       </div>
     </section>
   );

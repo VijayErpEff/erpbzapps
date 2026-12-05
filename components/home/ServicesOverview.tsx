@@ -1,8 +1,7 @@
-"use client";
-
 import Link from "next/link";
 import { MicrosoftLogo, SalesforceLogo } from "@/components/svg/PartnerLogos";
-import FadeIn, { FadeInStagger, FadeInChild } from "@/components/ui/FadeIn";
+import SectionHeading from "@/components/ui/SectionHeading";
+import { FadeInStagger, FadeInChild } from "@/components/ui/FadeIn";
 
 /** Business Central — dashboard with financial charts, ledger grid, Microsoft logo */
 function BCIllustration() {
@@ -228,118 +227,116 @@ function DevIllustration() {
 
 const services = [
   {
-    title: "Microsoft Dynamics 365 Business Central",
-    partner: "microsoft" as const,
-    metric: "ERP Platform",
-    metricLabel: "All-in-one",
+    title: "Business Central",
+    mark: "bc" as const,
     description:
-      "End-to-end ERP for finance, supply chain, and operations — built on the Microsoft platform you already know.",
+      "New implementations and rescues of stalled ones. Chart of accounts, posting groups, approvals, inventory and the reports your controller actually opens at month-end.",
     illustration: BCIllustration,
     href: "/services/business-central",
+    span: "lg:col-span-7",
+    wide: false,
   },
   {
-    title: "Salesforce Solutions",
-    partner: "salesforce" as const,
-    metric: "CRM Platform",
-    metricLabel: "Scalable",
+    title: "Salesforce",
+    mark: "sf" as const,
     description:
-      "CRM that scales with you — from lead management to customer success, fully customized for your workflow.",
+      "Pipelines with stages your team agrees on, clean account data, and automation that follows up so reps don't have to remember.",
     illustration: SFIllustration,
     href: "/services/salesforce",
+    span: "lg:col-span-5",
+    wide: false,
   },
   {
-    title: "Custom Application Development",
-    partner: null,
-    metric: "Bespoke Software",
-    metricLabel: "Tailored",
+    title: "Custom development",
+    mark: null,
     description:
-      "Off-the-shelf doesn't cut it? We build tailored solutions that fit your business like a glove.",
+      "AL extensions for Business Central and Apex for Salesforce when configuration runs out. Written to pass AppSource rules, even for private apps.",
     illustration: DevIllustration,
     href: "/services/custom-development",
+    span: "lg:col-span-12",
+    wide: true,
+  },
+];
+
+const alsoLinks = [
+  {
+    title: "Integration",
+    description: "Business Central to Salesforce, e-commerce, payroll, or the system nobody else will touch.",
+    href: "/services/integration",
+  },
+  {
+    title: "Support & managed services",
+    description: "A named team that already knows your setup, for questions, fixes and Microsoft's twice-yearly updates.",
+    href: "/services/support",
   },
 ];
 
 export default function ServicesOverview() {
   return (
-    <section className="pb-section pt-4 bg-white">
-      <div className="container-main">
-        <FadeIn className="mb-8">
-          <p className="text-brand-500 text-caption font-semibold tracking-wide uppercase mb-3">
-            Services
-          </p>
-          <h2 className="text-display-sm text-ink max-w-2xl">
-            Technology that works{" "}
-            <span className="text-brand-600">for you.</span>
-          </h2>
-          <p className="text-body-lg text-muted mt-3 max-w-xl">
-            Comprehensive ERP, CRM, and custom software solutions designed for growing businesses.
-          </p>
-        </FadeIn>
+    <section className="pt-40 lg:pt-48 pb-section bg-wash border-y border-line" aria-labelledby="services-title">
+      <div className="container-wide">
+        <SectionHeading
+          title={<span id="services-title">Most of our work is one of three things.</span>}
+          subtitle="Getting Business Central right, making Salesforce useful to the people selling, and writing the code that fills the gaps between them."
+        />
 
-        <FadeInStagger className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-5">
+        <FadeInStagger className="grid gap-5 lg:grid-cols-12">
           {services.map((service, i) => {
             const Illustration = service.illustration;
             return (
-              <FadeInChild
-                key={service.title}
-                index={i}
-              >
-                <Link href={service.href} className="block group">
-                  <div className="card-hover">
-                    {/* Illustration area */}
-                    <div className=" relative h-[120px] sm:h-[180px] bg-wash/60 overflow-hidden" aria-hidden="true">
-                      <Illustration />
-                      {/* Partner badge overlay */}
-                      {service.partner && (
-                        <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-white/80 backdrop-blur-sm rounded-full px-2.5 py-1">
-                          {service.partner === "microsoft" && (
-                            <>
-                              <MicrosoftLogo size={12} />
-                              <span className="text-[0.5625rem] font-medium text-ink-soft">Microsoft</span>
-                            </>
-                          )}
-                          {service.partner === "salesforce" && (
-                            <>
-                              <SalesforceLogo size={20} />
-                            </>
-                          )}
-                        </div>
-                      )}
+              <FadeInChild key={service.title} index={i} className={service.span}>
+                <Link
+                  href={service.href}
+                  className={`card-hover group flex h-full flex-col ${service.wide ? "lg:grid lg:grid-cols-12" : ""}`}
+                >
+                  <div
+                    className={`relative overflow-hidden bg-canvas ${
+                      service.wide
+                        ? "h-[170px] sm:h-[210px] lg:h-auto lg:col-span-5 border-b lg:border-b-0 lg:border-r border-line"
+                        : "h-[170px] sm:h-[220px] border-b border-line"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <Illustration />
+                  </div>
+                  <div className={`p-6 md:p-7 flex flex-col ${service.wide ? "lg:col-span-7 lg:justify-center lg:p-10" : "flex-1"}`}>
+                    <div className="flex items-center gap-3 mb-3">
+                      {service.mark === "bc" && <MicrosoftLogo size={22} />}
+                      {service.mark === "sf" && <SalesforceLogo size={22} />}
+                      <h3 className="text-headline text-ink">{service.title}</h3>
                     </div>
-
-                    {/* Content */}
-                    <div className="card-content p-5 md:p-6">
-                      {/* Metric badge */}
-                      <div className="flex items-center gap-2 mb-3">
-                        <div className="w-1.5 h-1.5 rounded-full bg-brand-500" />
-                        <span className="text-[0.6875rem] font-semibold text-ink-soft tracking-tight">
-                          {service.metric}
-                        </span>
-                        <span className="text-[0.625rem] text-muted">
-                          {service.metricLabel}
-                        </span>
-                      </div>
-
-                      <h3 className="text-[1.0625rem] font-semibold text-ink leading-snug mb-2 group-hover:text-brand-500 transition-colors duration-300">
-                        {service.title}
-                      </h3>
-                      <p className="text-[0.8125rem] text-muted leading-relaxed">
-                        {service.description}
-                      </p>
-
-                      <div className="mt-4 text-brand-500 text-sm font-medium flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300 sm:translate-y-1 sm:group-hover:translate-y-0">
-                        Learn more
-                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                          <path d="M6 3L11 8L6 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </div>
-                    </div>
+                    <p className="text-body text-ink-soft max-w-[52ch]">{service.description}</p>
+                    <span className="mt-auto pt-5 inline-flex items-center gap-1.5 text-caption font-semibold text-brand-700 underline decoration-brand-300 decoration-2 underline-offset-4 group-hover:decoration-brand-700">
+                      {service.title}: how we work
+                      <span aria-hidden="true" className="transition-transform duration-fast ease-out group-hover:translate-x-0.5">
+                        →
+                      </span>
+                    </span>
                   </div>
                 </Link>
               </FadeInChild>
             );
           })}
         </FadeInStagger>
+
+        <ul className="mt-10 grid gap-x-10 md:grid-cols-2 border-t border-ink">
+          {alsoLinks.map((l) => (
+            <li key={l.href} className="border-b border-line">
+              <Link
+                href={l.href}
+                className="group grid grid-cols-[1fr_auto] items-center gap-4 py-5 min-h-[44px] hover:bg-canvas/70 active:bg-line/40 -mx-3 px-3 rounded-md transition-colors duration-fast"
+              >
+                <span>
+                  <span className="block font-semibold text-ink">{l.title}</span>
+                  <span className="block text-caption text-ink-soft mt-1">{l.description}</span>
+                </span>
+                <span aria-hidden="true" className="text-brand-700 transition-transform duration-fast ease-out group-hover:translate-x-1">
+                  →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
