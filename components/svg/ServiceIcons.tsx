@@ -8,15 +8,15 @@ export function ERPIcon({ className = "", size = 56 }: { className?: string; siz
       className={className}
     >
       {/* Microsoft logo mark */}
-      <rect x="8" y="8" width="9" height="9" rx="1" fill="#F25022" />
-      <rect x="19" y="8" width="9" height="9" rx="1" fill="#7FBA00" />
-      <rect x="8" y="19" width="9" height="9" rx="1" fill="#00A4EF" />
-      <rect x="19" y="19" width="9" height="9" rx="1" fill="#FFB900" />
+      <rect x="8" y="8" width="9" height="9" rx="1" fill="var(--c-copper-500)" />
+      <rect x="19" y="8" width="9" height="9" rx="1" fill="var(--c-brand-400)" />
+      <rect x="8" y="19" width="9" height="9" rx="1" fill="var(--c-brand-600)" />
+      <rect x="19" y="19" width="9" height="9" rx="1" fill="var(--c-mark)" />
       {/* Chart lines suggesting ERP analytics */}
-      <path d="M34 40 L38 34 L42 37 L46 28 L50 30" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      <line x1="34" y1="44" x2="50" y2="44" stroke="#d2d2d7" strokeWidth="1" />
-      <rect x="8" y="35" width="20" height="3" rx="1.5" fill="#2563eb" opacity="0.2" />
-      <rect x="8" y="42" width="14" height="3" rx="1.5" fill="#2563eb" opacity="0.12" />
+      <path d="M34 40 L38 34 L42 37 L46 28 L50 30" stroke="var(--c-brand-500)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <line x1="34" y1="44" x2="50" y2="44" stroke="var(--c-line-strong)" strokeWidth="1" />
+      <rect x="8" y="35" width="20" height="3" rx="1.5" fill="var(--c-brand-500)" opacity="0.2" />
+      <rect x="8" y="42" width="14" height="3" rx="1.5" fill="var(--c-brand-500)" opacity="0.12" />
     </svg>
   );
 }
@@ -31,14 +31,14 @@ export function CRMIcon({ className = "", size = 56 }: { className?: string; siz
       {/* SF cloud shape scaled */}
       <path
         d="M17 12c1.2-1.3 3-2.1 4.9-2.1 2.5 0 4.5 1.3 5.7 3.2 1-.5 2.2-.7 3.4-.7 4.4 0 6.4 3.5 6.4 6.7 0 3.8-3.1 6.7-6.8 6.7-.6 0-1-.1-1.5-.2-1.1 1.7-3 2.9-5.2 2.9-1 0-2-.3-2.8-.7-1.1 1.5-2.9 2.6-5 2.6-2.3 0-4.2-1.2-5.3-3-.5.1-1 .1-1.5.1-3.7 0-6.3-3-6.3-6.8 0-2.8 1.7-5.1 4.1-6.1-.2-.7-.3-1.4-.3-2.2C7 9.8 8.8 8 11.1 8c1.4 0 2.6.7 3.3 1.8.9-.8 2.1-1.2 3.3-1.2z"
-        fill="#00A1E0"
+        fill="var(--c-copper-500)"
       />
       {/* Pipeline bars */}
-      <rect x="8" y="36" width="40" height="3" rx="1.5" fill="#00A1E0" opacity="0.3" />
-      <rect x="8" y="42" width="30" height="3" rx="1.5" fill="#00A1E0" opacity="0.2" />
-      <rect x="8" y="48" width="18" height="3" rx="1.5" fill="#00A1E0" opacity="0.15" />
+      <rect x="8" y="36" width="40" height="3" rx="1.5" fill="var(--c-copper-500)" opacity="0.3" />
+      <rect x="8" y="42" width="30" height="3" rx="1.5" fill="var(--c-copper-500)" opacity="0.2" />
+      <rect x="8" y="48" width="18" height="3" rx="1.5" fill="var(--c-copper-500)" opacity="0.15" />
       {/* Conversion arrow */}
-      <path d="M42 42 L48 45 L42 48" stroke="#00A1E0" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d="M42 42 L48 45 L42 48" stroke="var(--c-copper-500)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
     </svg>
   );
 }
@@ -52,23 +52,23 @@ export function CodeIcon({ className = "", size = 56 }: { className?: string; si
     >
       <defs>
         <linearGradient id="code-g2" x1="0" y1="0" x2="56" y2="56">
-          <stop offset="0%" stopColor="#2563eb" />
-          <stop offset="100%" stopColor="#14b8a6" />
+          <stop offset="0%" stopColor="var(--c-brand-500)" />
+          <stop offset="100%" stopColor="var(--c-brand-300)" />
         </linearGradient>
       </defs>
       {/* Editor window frame */}
-      <rect x="4" y="6" width="48" height="38" rx="6" stroke="#d2d2d7" strokeWidth="1.5" fill="none" />
+      <rect x="4" y="6" width="48" height="38" rx="6" stroke="var(--c-line-strong)" strokeWidth="1.5" fill="none" />
       {/* Traffic lights */}
-      <circle cx="13" cy="14" r="2" fill="#FF5F57" />
-      <circle cx="20" cy="14" r="2" fill="#FEBC2E" />
-      <circle cx="27" cy="14" r="2" fill="#28C840" />
+      <circle cx="13" cy="14" r="2" fill="var(--c-line-strong)" />
+      <circle cx="20" cy="14" r="2" fill="var(--c-line-strong)" />
+      <circle cx="27" cy="14" r="2" fill="var(--c-line-strong)" />
       {/* Code lines */}
-      <rect x="12" y="22" width="20" height="2" rx="1" fill="#2563eb" opacity="0.5" />
-      <rect x="16" y="28" width="24" height="2" rx="1" fill="#14b8a6" opacity="0.4" />
-      <rect x="16" y="34" width="16" height="2" rx="1" fill="#2563eb" opacity="0.3" />
+      <rect x="12" y="22" width="20" height="2" rx="1" fill="var(--c-brand-500)" opacity="0.5" />
+      <rect x="16" y="28" width="24" height="2" rx="1" fill="var(--c-brand-300)" opacity="0.4" />
+      <rect x="16" y="34" width="16" height="2" rx="1" fill="var(--c-brand-500)" opacity="0.3" />
       {/* Terminal output */}
-      <rect x="8" y="48" width="12" height="2" rx="1" fill="#14b8a6" opacity="0.5" />
-      <path d="M6 48 L10 50 L6 52" stroke="#14b8a6" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <rect x="8" y="48" width="12" height="2" rx="1" fill="var(--c-brand-300)" opacity="0.5" />
+      <path d="M6 48 L10 50 L6 52" stroke="var(--c-brand-300)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
     </svg>
   );
 }
@@ -82,23 +82,23 @@ export function IntegrationIcon({ className = "", size = 56 }: { className?: str
     >
       <defs>
         <linearGradient id="int-g2" x1="0" y1="0" x2="56" y2="56">
-          <stop offset="0%" stopColor="#2563eb" />
-          <stop offset="100%" stopColor="#14b8a6" />
+          <stop offset="0%" stopColor="var(--c-brand-500)" />
+          <stop offset="100%" stopColor="var(--c-brand-300)" />
         </linearGradient>
       </defs>
       {/* Center hub */}
       <circle cx="28" cy="28" r="8" fill="url(#int-g2)" />
       <circle cx="28" cy="28" r="4" fill="white" />
       {/* Outer nodes */}
-      <circle cx="10" cy="12" r="5" fill="#2563eb" opacity="0.8" />
-      <circle cx="46" cy="12" r="5" fill="#00A4EF" opacity="0.8" />
-      <circle cx="10" cy="46" r="5" fill="#14b8a6" opacity="0.8" />
-      <circle cx="46" cy="46" r="5" fill="#00A1E0" opacity="0.8" />
+      <circle cx="10" cy="12" r="5" fill="var(--c-brand-500)" opacity="0.8" />
+      <circle cx="46" cy="12" r="5" fill="var(--c-brand-600)" opacity="0.8" />
+      <circle cx="10" cy="46" r="5" fill="var(--c-brand-300)" opacity="0.8" />
+      <circle cx="46" cy="46" r="5" fill="var(--c-copper-500)" opacity="0.8" />
       {/* Connection lines */}
-      <line x1="15" y1="16" x2="22" y2="23" stroke="#2563eb" strokeWidth="1.5" opacity="0.4" />
-      <line x1="41" y1="16" x2="34" y2="23" stroke="#00A4EF" strokeWidth="1.5" opacity="0.4" />
-      <line x1="15" y1="42" x2="22" y2="33" stroke="#14b8a6" strokeWidth="1.5" opacity="0.4" />
-      <line x1="41" y1="42" x2="34" y2="33" stroke="#00A1E0" strokeWidth="1.5" opacity="0.4" />
+      <line x1="15" y1="16" x2="22" y2="23" stroke="var(--c-brand-500)" strokeWidth="1.5" opacity="0.4" />
+      <line x1="41" y1="16" x2="34" y2="23" stroke="var(--c-brand-600)" strokeWidth="1.5" opacity="0.4" />
+      <line x1="15" y1="42" x2="22" y2="33" stroke="var(--c-brand-300)" strokeWidth="1.5" opacity="0.4" />
+      <line x1="41" y1="42" x2="34" y2="33" stroke="var(--c-copper-500)" strokeWidth="1.5" opacity="0.4" />
     </svg>
   );
 }
@@ -112,8 +112,8 @@ export function SupportIcon({ className = "", size = 56 }: { className?: string;
     >
       <defs>
         <linearGradient id="sup-g2" x1="0" y1="0" x2="56" y2="56">
-          <stop offset="0%" stopColor="#2563eb" />
-          <stop offset="100%" stopColor="#14b8a6" />
+          <stop offset="0%" stopColor="var(--c-brand-500)" />
+          <stop offset="100%" stopColor="var(--c-brand-300)" />
         </linearGradient>
       </defs>
       {/* Shield shape */}
@@ -128,7 +128,7 @@ export function SupportIcon({ className = "", size = 56 }: { className?: string;
       {/* Check inside shield */}
       <path
         d="M20 28 L26 34 L38 22"
-        stroke="#2563eb" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none"
+        stroke="var(--c-brand-500)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none"
       />
     </svg>
   );

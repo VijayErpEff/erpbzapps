@@ -18,15 +18,15 @@ export default function HeroGraphic({ className = "" }: { className?: string }) 
         initial={{ opacity: 0, y: 40, rotate: -3 }}
         animate={{ opacity: 1, y: 0, rotate: -3 }}
         transition={{ duration: 0.9, delay: 0.6, ease: EASING_ARRAY }}
-        className="absolute top-[8%] right-[2%] w-[65%] animate-float-slow"
+        className="absolute top-[8%] right-[2%] w-[65%]"
       >
-        <div className="bg-white rounded-2xl shadow-elevated p-5 border border-black/[0.04]">
+        <div className="bg-white rounded-2xl shadow-sheet p-5 border border-black/[0.04]">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-brand-500" />
-              <span className="text-[0.625rem] font-semibold text-apple-black">Revenue Analytics</span>
+              <span className="text-[0.625rem] font-semibold text-ink">Revenue Analytics</span>
             </div>
-            <span className="text-[0.5625rem] text-apple-gray">Q1 2026</span>
+            <span className="text-[0.5625rem] text-muted">Q1 2026</span>
           </div>
           {/* Static bar chart */}
           <div className="flex items-end gap-[6px] h-[72px] mb-3">
@@ -35,19 +35,19 @@ export default function HeroGraphic({ className = "" }: { className?: string }) 
                 key={i}
                 style={{ height: `${h}%` }}
                 className={`flex-1 rounded-sm ${
-                  i >= 9 ? "bg-gradient-to-t from-brand-500 to-teal-400" : "bg-brand-100"
+                  i >= 9 ? "bg-gradient-to-t from-brand-500 to-brand-400" : "bg-brand-100"
                 }`}
               />
             ))}
           </div>
           <div className="flex gap-4">
             <div>
-              <p className="text-[0.5rem] text-apple-gray uppercase tracking-wider">Revenue</p>
-              <p className="text-[0.75rem] font-bold text-apple-black">$1.24M</p>
+              <p className="text-[0.5rem] text-muted uppercase tracking-wider">Revenue</p>
+              <p className="text-[0.75rem] font-bold text-ink">$1.24M</p>
             </div>
             <div>
-              <p className="text-[0.5rem] text-apple-gray uppercase tracking-wider">Growth</p>
-              <p className="text-[0.75rem] font-bold text-teal-500">+23.4%</p>
+              <p className="text-[0.5rem] text-muted uppercase tracking-wider">Growth</p>
+              <p className="text-[0.75rem] font-bold text-brand-500">+23.4%</p>
             </div>
           </div>
         </div>
@@ -58,32 +58,32 @@ export default function HeroGraphic({ className = "" }: { className?: string }) 
         initial={{ opacity: 0, y: 40, rotate: 2 }}
         animate={{ opacity: 1, y: 0, rotate: 2 }}
         transition={{ duration: 0.9, delay: 0.3, ease: EASING_ARRAY }}
-        className="absolute top-[32%] left-[0%] w-[62%] z-10 animate-float"
+        className="absolute top-[32%] left-[0%] w-[62%] z-10"
       >
-        <div className="bg-white rounded-2xl shadow-elevated p-5 border border-black/[0.04]">
+        <div className="bg-white rounded-2xl shadow-sheet p-5 border border-black/[0.04]">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <svg width="14" height="10" viewBox="0 0 50 32" fill="none">
-                <path d="M20.8 5.3c1.8-1.9 4.3-3 7-3 3.5 0 6.5 1.8 8.2 4.6 1.5-.7 3.1-1 4.8-1 6.3 0 9.2 5.1 9.2 9.7 0 5.4-4.4 9.7-9.8 9.7-.8 0-1.5-.1-2.2-.3-1.5 2.5-4.3 4.2-7.5 4.2-1.5 0-2.9-.4-4.1-1-1.6 2.2-4.2 3.7-7.1 3.7-3.3 0-6.1-1.8-7.6-4.4-.7.1-1.4.2-2.1.2C4.3 27.7 0 23.3 0 17.9c0-4 2.4-7.4 5.9-8.9-.3-1-.5-2.1-.5-3.2C5.4 2.6 8 0 11.2 0c2 0 3.8 1 4.8 2.6 1.3-1.1 3-1.7 4.8-1.7z" fill="#00A1E0" />
+                <path d="M20.8 5.3c1.8-1.9 4.3-3 7-3 3.5 0 6.5 1.8 8.2 4.6 1.5-.7 3.1-1 4.8-1 6.3 0 9.2 5.1 9.2 9.7 0 5.4-4.4 9.7-9.8 9.7-.8 0-1.5-.1-2.2-.3-1.5 2.5-4.3 4.2-7.5 4.2-1.5 0-2.9-.4-4.1-1-1.6 2.2-4.2 3.7-7.1 3.7-3.3 0-6.1-1.8-7.6-4.4-.7.1-1.4.2-2.1.2C4.3 27.7 0 23.3 0 17.9c0-4 2.4-7.4 5.9-8.9-.3-1-.5-2.1-.5-3.2C5.4 2.6 8 0 11.2 0c2 0 3.8 1 4.8 2.6 1.3-1.1 3-1.7 4.8-1.7z" fill="var(--c-copper-500)" />
               </svg>
-              <span className="text-[0.625rem] font-semibold text-apple-black">Sales Pipeline</span>
+              <span className="text-[0.625rem] font-semibold text-ink">Sales Pipeline</span>
             </div>
-            <span className="text-[0.5625rem] font-semibold text-teal-500">$842K</span>
+            <span className="text-[0.5625rem] font-semibold text-brand-500">$842K</span>
           </div>
           {/* Static pipeline stages */}
           <div className="space-y-2">
             {[
-              { stage: "Qualification", value: "$320K", width: "100%", color: "bg-sf-blue/20" },
-              { stage: "Proposal", value: "$248K", width: "77%", color: "bg-sf-blue/35" },
-              { stage: "Negotiation", value: "$180K", width: "56%", color: "bg-sf-blue/55" },
-              { stage: "Closed Won", value: "$94K", width: "29%", color: "bg-sf-blue" },
+              { stage: "Qualification", value: "$320K", width: "100%", color: "bg-copper-500/20" },
+              { stage: "Proposal", value: "$248K", width: "77%", color: "bg-copper-500/35" },
+              { stage: "Negotiation", value: "$180K", width: "56%", color: "bg-copper-500/55" },
+              { stage: "Closed Won", value: "$94K", width: "29%", color: "bg-copper-500" },
             ].map((s) => (
               <div key={s.stage}>
                 <div className="flex justify-between text-[0.5rem] mb-0.5">
-                  <span className="text-apple-gray-dark">{s.stage}</span>
-                  <span className="font-semibold text-apple-black">{s.value}</span>
+                  <span className="text-ink-soft">{s.stage}</span>
+                  <span className="font-semibold text-ink">{s.value}</span>
                 </div>
-                <div className="h-2 bg-apple-gray-light rounded-full overflow-hidden">
+                <div className="h-2 bg-wash rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full ${s.color}`}
                     style={{ width: s.width }}
@@ -100,22 +100,22 @@ export default function HeroGraphic({ className = "" }: { className?: string }) 
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.1, ease: EASING_ARRAY }}
-        className="absolute bottom-[6%] right-[5%] w-[58%] z-20 animate-float-delayed"
+        className="absolute bottom-[6%] right-[5%] w-[58%] z-20"
       >
-        <div className="bg-white rounded-2xl shadow-elevated p-5 border border-black/[0.04]">
+        <div className="bg-white rounded-2xl shadow-sheet p-5 border border-black/[0.04]">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <svg width="12" height="12" viewBox="0 0 20 20">
-                <rect x="0" y="0" width="9.3" height="9.3" fill="#F25022" />
-                <rect x="10.7" y="0" width="9.3" height="9.3" fill="#7FBA00" />
-                <rect x="0" y="10.7" width="9.3" height="9.3" fill="#00A4EF" />
-                <rect x="10.7" y="10.7" width="9.3" height="9.3" fill="#FFB900" />
+                <rect x="0" y="0" width="9.3" height="9.3" fill="var(--c-copper-500)" />
+                <rect x="10.7" y="0" width="9.3" height="9.3" fill="var(--c-brand-400)" />
+                <rect x="0" y="10.7" width="9.3" height="9.3" fill="var(--c-brand-600)" />
+                <rect x="10.7" y="10.7" width="9.3" height="9.3" fill="var(--c-mark)" />
               </svg>
-              <span className="text-[0.625rem] font-semibold text-apple-black">Business Central</span>
+              <span className="text-[0.625rem] font-semibold text-ink">Business Central</span>
             </div>
             <div className="flex items-center gap-1">
-              <div className="w-1.5 h-1.5 rounded-full bg-teal-500" />
-              <span className="text-[0.5rem] text-teal-500 font-medium">Live</span>
+              <div className="w-1.5 h-1.5 rounded-full bg-brand-500" />
+              <span className="text-[0.5rem] text-brand-500 font-medium">Live</span>
             </div>
           </div>
           {/* Static financial metrics */}
@@ -126,12 +126,12 @@ export default function HeroGraphic({ className = "" }: { className?: string }) 
               { label: "Cash Flow", value: "$428K", trend: "+18%" },
               { label: "Open Orders", value: "47", trend: "+5" },
             ].map((metric) => (
-              <div key={metric.label} className="bg-apple-gray-light rounded-lg p-2">
-                <p className="text-[0.4375rem] text-apple-gray truncate">{metric.label}</p>
+              <div key={metric.label} className="bg-wash rounded-lg p-2">
+                <p className="text-[0.4375rem] text-muted truncate">{metric.label}</p>
                 <div className="flex items-baseline gap-1 mt-0.5">
-                  <span className="text-[0.6875rem] font-bold text-apple-black">{metric.value}</span>
+                  <span className="text-[0.6875rem] font-bold text-ink">{metric.value}</span>
                   <span className={`text-[0.4375rem] font-semibold ${
-                    metric.trend.startsWith("+") ? "text-teal-500" : "text-orange-500"
+                    metric.trend.startsWith("+") ? "text-brand-500" : "text-orange-500"
                   }`}>
                     {metric.trend}
                   </span>
@@ -141,7 +141,7 @@ export default function HeroGraphic({ className = "" }: { className?: string }) 
           </div>
           {/* Sparkline — the ONE animated detail */}
           <div className="flex items-center gap-2">
-            <span className="text-[0.5rem] text-apple-gray">30d trend</span>
+            <span className="text-[0.5rem] text-muted">30d trend</span>
             <svg width="80" height="20" viewBox="0 0 80 20" className="flex-1">
               <motion.path
                 d="M0 15 Q10 12 15 10 T30 8 T45 12 T55 6 T70 9 T80 4"
@@ -155,8 +155,8 @@ export default function HeroGraphic({ className = "" }: { className?: string }) 
               />
               <defs>
                 <linearGradient id="spark-grad" x1="0" y1="0" x2="80" y2="0">
-                  <stop offset="0%" stopColor="#2563eb" />
-                  <stop offset="100%" stopColor="#14b8a6" />
+                  <stop offset="0%" stopColor="var(--c-brand-500)" />
+                  <stop offset="100%" stopColor="var(--c-brand-300)" />
                 </linearGradient>
               </defs>
             </svg>
@@ -184,8 +184,8 @@ export default function HeroGraphic({ className = "" }: { className?: string }) 
         />
         <defs>
           <linearGradient id="conn-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#2563eb" />
-            <stop offset="100%" stopColor="#14b8a6" />
+            <stop offset="0%" stopColor="var(--c-brand-500)" />
+            <stop offset="100%" stopColor="var(--c-brand-300)" />
           </linearGradient>
         </defs>
       </svg>

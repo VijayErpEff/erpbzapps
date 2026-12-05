@@ -29,8 +29,8 @@ const industries = [
     description:
       "Track projects, time, billing, and client relationships in one system. Automate invoicing and resource allocation.",
     icon: ProfServicesIcon,
-    accent: "from-teal-500 to-teal-600",
-    accentBg: "bg-teal-500",
+    accent: "from-brand-500 to-brand-600",
+    accentBg: "bg-brand-500",
   },
   {
     title: "Retail & E-Commerce",
@@ -39,7 +39,7 @@ const industries = [
     description:
       "Unify your online and in-store operations. Real-time inventory, multi-channel sales, and integrated financials.",
     icon: RetailIcon,
-    accent: "from-brand-500 to-teal-500",
+    accent: "from-brand-500 to-brand-500",
     accentBg: "bg-brand-500",
   },
   {
@@ -49,8 +49,8 @@ const industries = [
     description:
       "Streamline purchasing, pricing, and customer management. Optimize your supply chain from vendor to customer.",
     icon: WholesaleIcon,
-    accent: "from-teal-500 to-brand-500",
-    accentBg: "bg-teal-500",
+    accent: "from-brand-500 to-brand-500",
+    accentBg: "bg-brand-500",
   },
   {
     title: "Healthcare & Life Sciences",
@@ -69,8 +69,8 @@ const industries = [
     description:
       "Donor management, grant tracking, and fund accounting — with Salesforce and Business Central tailored for your mission.",
     icon: NonprofitIcon,
-    accent: "from-teal-400 to-teal-600",
-    accentBg: "bg-teal-500",
+    accent: "from-brand-400 to-brand-600",
+    accentBg: "bg-brand-500",
   },
 ];
 
@@ -79,21 +79,20 @@ export default function IndustriesContent() {
     <>
       {/* Hero */}
       <section className="relative pt-6 pb-12 md:pt-8 md:pb-16 overflow-hidden">
-        <div className="absolute inset-0 mesh-gradient" />
-        <div className="container-apple relative z-10">
+        <div className="container-main relative z-10">
           <p
             className="text-brand-500 text-caption font-semibold tracking-wide uppercase mb-4"
           >
             Industries
           </p>
           <h1
-            className="text-display text-apple-black max-w-3xl"
+            className="text-display text-ink max-w-3xl"
           >
             Solutions for the industries that{" "}
-            <span className="text-gradient">drive growth.</span>
+            <span className="text-brand-600">drive growth.</span>
           </h1>
           <p
-            className="text-body-lg text-apple-gray mt-4 max-w-xl"
+            className="text-body-lg text-muted mt-4 max-w-xl"
           >
             We understand the unique challenges of your industry and build
             solutions that address them head-on.
@@ -103,7 +102,7 @@ export default function IndustriesContent() {
 
       {/* Industries grid — Kivyo-inspired cards */}
       <section className="pb-section pt-4">
-        <div className="container-apple">
+        <div className="container-main">
           <FadeInStagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
             {industries.map((industry, index) => {
               const Icon = industry.icon;
@@ -114,11 +113,11 @@ export default function IndustriesContent() {
                   className="group card-hover cursor-default"
                 >
                   {/* Illustration area */}
-                  <div className="card-shimmer relative h-[180px] bg-gradient-to-br from-slate-50 via-white to-slate-100 overflow-hidden">
+                  <div className=" relative h-[180px] bg-gradient-to-br from-slate-50 via-white to-slate-100 overflow-hidden">
                     {/* Accent gradient overlay */}
                     <div className={`absolute inset-0 bg-gradient-to-br ${industry.accent} opacity-[0.08]`} />
                     {/* Dot pattern for texture */}
-                    <div className="absolute inset-0 dot-pattern opacity-40" />
+                    <div className="absolute inset-0 opacity-40" />
                     <Icon className="relative z-10" />
                   </div>
 
@@ -127,18 +126,18 @@ export default function IndustriesContent() {
                     {/* Metric badge — Kivyo-inspired */}
                     <div className="flex items-center gap-2 mb-3">
                       <div className={`w-1.5 h-1.5 rounded-full ${industry.accentBg}`} />
-                      <span className="text-[0.6875rem] font-semibold text-apple-gray-dark tracking-tight">
+                      <span className="text-[0.6875rem] font-semibold text-ink-soft tracking-tight">
                         {industry.metric}
                       </span>
-                      <span className="text-[0.625rem] text-apple-gray">
+                      <span className="text-[0.625rem] text-muted">
                         {industry.metricLabel}
                       </span>
                     </div>
 
-                    <h3 className="text-[1.0625rem] font-semibold text-apple-black leading-snug mb-2 group-hover:text-brand-500 transition-colors duration-300">
+                    <h3 className="text-[1.0625rem] font-semibold text-ink leading-snug mb-2 group-hover:text-brand-500 transition-colors duration-300">
                       {industry.title}
                     </h3>
-                    <p className="text-[0.8125rem] text-apple-gray leading-relaxed">
+                    <p className="text-[0.8125rem] text-muted leading-relaxed">
                       {industry.description}
                     </p>
                   </div>

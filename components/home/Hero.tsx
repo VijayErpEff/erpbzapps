@@ -11,7 +11,6 @@ export default function Hero() {
   return (
     <section className="relative overflow-hidden pt-24 md:pt-32">
       {/* Background */}
-      <div className="absolute inset-0 mesh-gradient" />
 
       <div className="container-wide relative z-10 pb-12 md:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-6 items-center">
@@ -24,14 +23,14 @@ export default function Hero() {
             </p>
 
             <h1
-              className="text-display-xl text-apple-black mb-5"
+              className="text-display-xl text-ink mb-5"
             >
               Streamline your business.{" "}
-              <span className="text-gradient">Scale with confidence.</span>
+              <span className="text-brand-600">Scale with confidence.</span>
             </h1>
 
             <p
-              className="text-body-lg text-apple-gray leading-relaxed mb-8"
+              className="text-body-lg text-muted leading-relaxed mb-8"
             >
               ERP Biz Apps helps small and mid-size businesses transform
               operations with Microsoft Business Central, Salesforce, and
@@ -52,7 +51,7 @@ export default function Hero() {
 
             {/* Trust — Official partner badges */}
             <div
-              className="mt-10 pt-6 border-t border-apple-gray-mid/20"
+              className="mt-10 pt-6 border-t border-line/20"
             >
               <div className="flex flex-wrap items-center gap-6">
                 <PartnerBadge type="microsoft" label="Microsoft Partner" />

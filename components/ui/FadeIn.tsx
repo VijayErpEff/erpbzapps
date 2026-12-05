@@ -9,64 +9,61 @@ import {
   type CSSProperties,
   type ElementType,
 } from "react";
-import { EASING, DURATION_DEFAULT, TRANSLATE_Y, STAGGER_INTERVAL } from "@/lib/animation";
+import { STAGGER_INTERVAL, TRANSLATE_Y } from "@/lib/animation";
+
+/**
+ * Scroll reveals. Server HTML is fully visible; the hidden start state only
+ * applies under `html.js` (set by an inline script in app/layout.tsx), so
+ * crawlers, no-JS visitors, print, and background tabs never get blank sections.
+ */
+function useInView<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.05, rootMargin: "0px 0px -8% 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return { ref, inView };
+}
 
 type FadeInProps = {
   children: ReactNode;
   delay?: number;
+  /** kept for call-site compatibility; duration is a design token now */
   duration?: number;
   y?: number;
   className?: string;
   as?: ElementType;
 };
 
-export default function FadeIn({
-  children,
-  delay = 0,
-  duration = DURATION_DEFAULT,
-  y = TRANSLATE_Y,
-  className = "",
-  as = "div",
-}: FadeInProps) {
-  const ref = useRef<HTMLElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.05 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const style: CSSProperties = isVisible
-    ? {
-        opacity: 1,
-        transform: "translateY(0) scale(1)",
-        filter: "blur(0)",
-        transition: [
-          `opacity ${duration}s ${EASING} ${delay}s`,
-          `transform ${duration + 0.1}s ${EASING} ${delay}s`,
-          `filter ${duration}s ${EASING} ${delay}s`,
-        ].join(", "),
-      }
-    : {
-        opacity: 0,
-        transform: `translateY(${y}px) scale(0.97)`,
-        filter: "blur(3px)",
-      };
-
-  return createElement(as, { ref, style, className }, children);
+export default function FadeIn({ children, delay = 0, y = TRANSLATE_Y, className = "", as = "div" }: FadeInProps) {
+  const { ref, inView } = useInView<HTMLElement>();
+  return createElement(
+    as,
+    {
+      ref,
+      className: `${className} ${inView ? "reveal-visible" : "reveal-hidden"}`,
+      style: { "--reveal-y": `${y}px`, "--reveal-delay": `${delay}s` } as CSSProperties,
+    },
+    children
+  );
 }
 
 export function FadeInStagger({
@@ -80,32 +77,12 @@ export function FadeInStagger({
   className?: string;
   as?: ElementType;
 }) {
-  const ref = useRef<HTMLElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.05 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
+  const { ref, inView } = useInView<HTMLElement>();
   return createElement(
     as,
     {
       ref,
-      className: `${className} ${isVisible ? "stagger-visible" : "stagger-hidden"}`,
+      className: `${className} ${inView ? "stagger-visible" : "stagger-hidden"}`,
       style: { "--stagger-delay": `${staggerDelay}s` } as CSSProperties,
     },
     children
@@ -126,10 +103,7 @@ export function FadeInChild({
   return (
     <div
       className={`fade-in-child ${className}`}
-      style={{
-        "--child-y": `${y}px`,
-        "--child-index": index,
-      } as CSSProperties}
+      style={{ "--child-y": `${y}px`, "--child-index": index } as CSSProperties}
     >
       {children}
     </div>

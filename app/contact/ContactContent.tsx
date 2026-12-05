@@ -57,19 +57,18 @@ export default function ContactContent() {
     <>
       {/* Hero */}
       <section className="relative pt-6 pb-10 md:pt-8 md:pb-14 overflow-hidden">
-        <div className="absolute inset-0 mesh-gradient" />
-        <div className="container-apple relative z-10">
+        <div className="container-main relative z-10">
           <p
             className="text-brand-500 text-caption font-semibold tracking-wide uppercase mb-4"
           >Contact</p>
           <h1
-            className="text-display text-apple-black max-w-2xl"
+            className="text-display text-ink max-w-2xl"
           >
             Let&apos;s build something{" "}
-            <span className="text-gradient">great together.</span>
+            <span className="text-brand-600">great together.</span>
           </h1>
           <p
-            className="text-body-lg text-apple-gray mt-4 max-w-xl"
+            className="text-body-lg text-muted mt-4 max-w-xl"
           >
             Whether you&apos;re exploring ERP options, need help with Salesforce,
             or have a custom project in mind — we&apos;d love to hear from you.
@@ -79,7 +78,7 @@ export default function ContactContent() {
 
       {/* Form + Info */}
       <section className="pb-section pt-4">
-        <div className="container-apple">
+        <div className="container-main">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-6">
             {/* Form */}
             <FadeIn className="lg:col-span-3">
@@ -89,8 +88,8 @@ export default function ContactContent() {
             {/* Contact Info */}
             <FadeIn delay={0.15} className="lg:col-span-2 space-y-4">
               {/* Contact details card */}
-              <div className="rounded-[22px] bg-white border border-black/[0.04] shadow-card p-6">
-                <h3 className="text-[1.0625rem] font-semibold text-apple-black mb-5">
+              <div className="rounded-lg bg-white border border-black/[0.04] shadow-card p-6">
+                <h3 className="text-[1.0625rem] font-semibold text-ink mb-5">
                   Get in touch.
                 </h3>
                 <div className="space-y-5">
@@ -102,10 +101,10 @@ export default function ContactContent() {
                           <Icon />
                         </div>
                         <div>
-                          <p className="text-[0.6875rem] font-semibold text-apple-gray-dark tracking-tight uppercase">
+                          <p className="text-[0.6875rem] font-semibold text-ink-soft tracking-tight uppercase">
                             {item.label}
                           </p>
-                          <p className="text-[0.8125rem] text-apple-black font-medium mt-0.5">
+                          <p className="text-[0.8125rem] text-ink font-medium mt-0.5">
                             {item.value}
                           </p>
                         </div>
@@ -116,14 +115,12 @@ export default function ContactContent() {
               </div>
 
               {/* Free consultation card */}
-              <div className="rounded-[22px] bg-apple-black p-6 relative overflow-hidden">
+              <div className="rounded-lg bg-ink p-6 relative overflow-hidden">
                 {/* Glow */}
-                <div className="absolute top-0 right-0 w-[200px] h-[150px] bg-brand-500/10 rounded-full blur-[60px]" />
-                <div className="absolute bottom-0 left-0 w-[150px] h-[150px] bg-teal-500/10 rounded-full blur-[60px]" />
 
                 <div className="relative z-10">
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="w-1.5 h-1.5 rounded-full bg-teal-400" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-brand-400" />
                     <span className="text-[0.6875rem] font-semibold text-white/50 tracking-tight">
                       Free Offer
                     </span>
@@ -131,7 +128,7 @@ export default function ContactContent() {
                   <h4 className="text-[1.0625rem] font-semibold text-white mb-2">
                     Free Consultation
                   </h4>
-                  <p className="text-[0.8125rem] text-apple-gray leading-relaxed">
+                  <p className="text-[0.8125rem] text-muted leading-relaxed">
                     Not sure where to start? Schedule a free 30-minute consultation
                     and we&apos;ll help you map out the best path forward for your
                     business.
@@ -141,9 +138,9 @@ export default function ContactContent() {
                   <div className="mt-4 flex items-center gap-3">
                     <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
                       <circle cx="20" cy="20" r="18" stroke="url(#consult-gr)" strokeWidth="1.5" fill="none" opacity="0.2" />
-                      <path d="M14 20 L18 24 L26 16" stroke="#14b8a6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M14 20 L18 24 L26 16" stroke="var(--c-brand-300)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       <defs>
-                        <linearGradient id="consult-gr" x1="2" y1="2" x2="38" y2="38"><stop offset="0%" stopColor="#2563eb" /><stop offset="100%" stopColor="#14b8a6" /></linearGradient>
+                        <linearGradient id="consult-gr" x1="2" y1="2" x2="38" y2="38"><stop offset="0%" stopColor="var(--c-brand-500)" /><stop offset="100%" stopColor="var(--c-brand-300)" /></linearGradient>
                       </defs>
                     </svg>
                     <div>

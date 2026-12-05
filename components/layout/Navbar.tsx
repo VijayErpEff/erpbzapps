@@ -1,57 +1,147 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
 import Logo from "@/components/svg/Logo";
 import { NAV_LINKS } from "@/lib/constants";
 import Button from "@/components/ui/Button";
 
-export default function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
-  const dropdownRef = useRef<HTMLDivElement>(null);
-  const mobileNavRef = useRef<HTMLDivElement>(null);
+type NavItem = (typeof NAV_LINKS)[number];
+
+function isActive(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="none"
+      aria-hidden="true"
+      className={`transition-transform duration-fast ease-out ${open ? "rotate-180" : ""}`}
+    >
+      <path d="M3 4.5 6 7.5l3-3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** Desktop dropdown: link to the section page plus a disclosure button for its children. */
+function DesktopDropdown({ item, pathname }: { item: Extract<NavItem, { children: unknown }>; pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const panelId = `nav-${item.label.toLowerCase()}`;
+
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const active = isActive(pathname, item.href);
+
+  return (
+    <div
+      ref={wrapRef}
+      className="relative flex items-center"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
+      }}
+    >
+      <Link
+        href={item.href}
+        aria-current={pathname === item.href ? "page" : undefined}
+        className={`pl-3 pr-1 min-h-[44px] inline-flex items-center text-caption font-medium transition-colors duration-fast ${
+          active ? "text-brand-700" : "text-ink-soft hover:text-ink"
+        }`}
+      >
+        {item.label}
+      </Link>
+      <button
+        type="button"
+        className="min-h-[44px] min-w-[28px] inline-flex items-center justify-center text-muted hover:text-ink rounded-sm"
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-label={`${item.label} pages`}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <Chevron open={open} />
+      </button>
+
+      <div
+        id={panelId}
+        className={`absolute top-full left-0 pt-2 z-dropdown transition-[opacity,transform,visibility] duration-fast ease-out ${
+          open ? "opacity-100 translate-y-0 visible" : "opacity-0 -translate-y-1 invisible"
+        }`}
+      >
+        <ul className="w-72 bg-surface border border-line rounded-lg shadow-elevated p-1.5">
+          {item.children.map((child) => {
+            const current = pathname === child.href;
+            return (
+              <li key={child.href}>
+                <Link
+                  href={child.href}
+                  aria-current={current ? "page" : undefined}
+                  className={`flex items-center justify-between px-3 min-h-[44px] text-caption rounded-md transition-colors duration-fast ${
+                    current ? "bg-brand-50 text-brand-800 font-semibold" : "text-ink-soft hover:bg-wash hover:text-ink active:bg-line/60"
+                  }`}
+                >
+                  {child.label}
+                  {current && <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+export default function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const mobileNavRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setMobileOpen(false);
-    setServicesOpen(false);
-  }, [pathname]);
+  useEffect(() => setMobileOpen(false), [pathname]);
 
-  // Close mobile menu on Escape
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (servicesOpen) setServicesOpen(false);
-        if (mobileOpen) setMobileOpen(false);
-      }
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [mobileOpen, servicesOpen]);
-
-  // Trap focus inside mobile menu when open
+  // Mobile panel: Escape closes and returns focus, Tab stays inside, body doesn't scroll behind.
   useEffect(() => {
     if (!mobileOpen) return;
     const nav = mobileNavRef.current;
-    if (!nav) return;
+    const focusable = nav?.querySelectorAll<HTMLElement>("a, button");
+    const first = focusable?.[0];
+    const last = focusable?.[focusable.length - 1];
+    first?.focus();
 
-    const focusable = nav.querySelectorAll<HTMLElement>(
-      'a, button, [tabindex]:not([tabindex="-1"])'
-    );
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-
-    const trap = (e: KeyboardEvent) => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        toggleRef.current?.focus();
+      }
       if (e.key !== "Tab") return;
       if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
@@ -61,121 +151,44 @@ export default function Navbar() {
         first?.focus();
       }
     };
-
-    document.addEventListener("keydown", trap);
-    first?.focus();
-    return () => document.removeEventListener("keydown", trap);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
   }, [mobileOpen]);
-
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [mobileOpen]);
-
-  const handleDropdownKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        setServicesOpen((prev) => !prev);
-      }
-      if (e.key === "ArrowDown" && !servicesOpen) {
-        e.preventDefault();
-        setServicesOpen(true);
-      }
-      if (e.key === "Escape" && servicesOpen) {
-        e.preventDefault();
-        setServicesOpen(false);
-      }
-    },
-    [servicesOpen]
-  );
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
-        scrolled
-          ? "glass border-b border-apple-gray-mid/20 shadow-sm"
-          : "bg-transparent"
-      }`}
       role="banner"
+      className={`fixed inset-x-0 top-0 z-nav transition-[background-color,border-color] duration-base ease-out border-b ${
+        scrolled || mobileOpen ? "bg-canvas border-line" : "bg-canvas/0 border-transparent"
+      }`}
     >
-      <nav
-        className="container-wide flex items-center justify-between h-14 md:h-16"
-        aria-label="Main navigation"
-      >
-        {/* Brand */}
-        <Link href="/" className="flex items-center gap-2.5 group" aria-label="ERP Biz Apps — Home">
-          <Logo size={32} />
-          <span className="font-semibold text-[0.9375rem] text-apple-black tracking-tight">
+      <nav className="container-wide flex items-center justify-between h-16" aria-label="Main">
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 min-h-[44px] -ml-1 pl-1 pr-2 rounded-md"
+          aria-label="ERP Biz Apps, home"
+        >
+          <Logo size={30} />
+          <span className="font-display font-extrabold text-[1.0625rem] tracking-[-0.01em] text-ink">
             ERP Biz Apps
           </span>
         </Link>
 
-        {/* Desktop Nav */}
-        <div className="hidden lg:flex items-center gap-0.5" role="menubar">
+        <div className="hidden lg:flex items-center gap-1">
           {NAV_LINKS.map((link) =>
-            "children" in link && link.children ? (
-              <div
-                key={link.label}
-                ref={dropdownRef}
-                className="relative flex items-center"
-                onMouseEnter={() => setServicesOpen(true)}
-                onMouseLeave={() => setServicesOpen(false)}
-              >
-                <Link
-                  href={link.href}
-                  className={`px-4 py-2 text-xs font-medium tracking-wide transition-colors duration-100 rounded-full ${
-                    pathname.startsWith(link.href)
-                      ? "text-brand-500"
-                      : "text-apple-gray-dark hover:text-apple-black active:text-brand-500"
-                  }`}
-                  role="menuitem"
-                  aria-haspopup="true"
-                  aria-expanded={servicesOpen}
-                  onKeyDown={handleDropdownKeyDown}
-                >
-                  {link.label}
-                </Link>
-
-                <AnimatePresence>
-                  {servicesOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 8 }}
-                      transition={{ duration: 0.2, ease: "easeOut" }}
-                      className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-72 glass rounded-2xl shadow-lg border border-apple-gray-mid/20 py-3 px-2"
-                      role="menu"
-                      aria-label="Services submenu"
-                    >
-                      {link.children.map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          role="menuitem"
-                          className={`block px-4 py-2.5 text-[0.8125rem] rounded-xl transition-colors duration-100 ${
-                            pathname === child.href
-                              ? "text-brand-500 bg-brand-50"
-                              : "text-apple-gray-dark hover:text-apple-black hover:bg-apple-gray-light active:text-brand-500"
-                          }`}
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+            "children" in link ? (
+              <DesktopDropdown key={link.label} item={link} pathname={pathname} />
             ) : (
               <Link
                 key={link.label}
                 href={link.href}
-                role="menuitem"
-                className={`px-4 py-2 text-xs font-medium tracking-wide transition-colors duration-100 rounded-full ${
-                  pathname === link.href
-                    ? "text-brand-500"
-                    : "text-apple-gray-dark hover:text-apple-black active:text-brand-500"
+                aria-current={pathname === link.href ? "page" : undefined}
+                className={`px-3 min-h-[44px] inline-flex items-center text-caption font-medium transition-colors duration-fast ${
+                  isActive(pathname, link.href) ? "text-brand-700" : "text-ink-soft hover:text-ink"
                 }`}
               >
                 {link.label}
@@ -184,102 +197,88 @@ export default function Navbar() {
           )}
         </div>
 
-        {/* Desktop CTA */}
         <div className="hidden lg:block">
           <Button href="/contact" size="sm">
-            Get Started
+            Talk to us
           </Button>
         </div>
 
-        {/* Mobile toggle */}
         <button
-          className="lg:hidden p-2 text-apple-black"
-          onClick={() => setMobileOpen(!mobileOpen)}
+          ref={toggleRef}
+          type="button"
+          className="lg:hidden min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center text-ink rounded-md hover:bg-wash active:bg-line/60"
+          onClick={() => setMobileOpen((v) => !v)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
         >
-          <div className="w-5 h-5 flex flex-col justify-center gap-1.5 relative">
+          <span className="relative block w-5 h-3" aria-hidden="true">
             <span
-              className={`block h-[1.5px] bg-current rounded-full transition-all duration-300 ${
-                mobileOpen ? "rotate-45 translate-y-[3.5px]" : ""
+              className={`absolute left-0 right-0 h-[2px] bg-current transition-transform duration-base ease-out ${
+                mobileOpen ? "top-[5px] rotate-45" : "top-0"
               }`}
             />
             <span
-              className={`block h-[1.5px] bg-current rounded-full transition-all duration-300 ${
-                mobileOpen ? "-rotate-45 -translate-y-[3px]" : ""
+              className={`absolute left-0 right-0 h-[2px] bg-current transition-transform duration-base ease-out ${
+                mobileOpen ? "top-[5px] -rotate-45" : "top-[10px]"
               }`}
             />
-          </div>
+          </span>
         </button>
       </nav>
 
-      {/* Mobile Nav */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            {/* Backdrop — click to close */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="fixed inset-0 top-14 bg-black/20 backdrop-blur-sm lg:hidden z-40"
-              onClick={() => setMobileOpen(false)}
-              aria-hidden="true"
-            />
-            <motion.div
-              id="mobile-nav"
-              ref={mobileNavRef}
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3, ease: [0.21, 0.45, 0.27, 0.9] }}
-              className="lg:hidden glass border-t border-apple-gray-mid/20 overflow-hidden relative z-50"
-              role="menu"
-              aria-label="Mobile navigation"
-            >
-              <div className="container-apple py-6 flex flex-col gap-1">
-                {NAV_LINKS.map((link) => (
-                  <div key={link.label}>
-                    <Link
-                      href={link.href}
-                      role="menuitem"
-                      className={`block px-4 py-3 text-sm font-medium rounded-xl transition-colors duration-100 ${
-                        pathname === link.href
-                          ? "text-brand-500 bg-brand-50"
-                          : "text-apple-black hover:bg-apple-gray-light active:text-brand-500"
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                    {"children" in link &&
-                      link.children?.map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          role="menuitem"
-                          className={`block pl-10 pr-4 py-2.5 text-[0.8125rem] rounded-xl transition-colors duration-100 ${
-                            pathname === child.href
-                              ? "text-brand-500"
-                              : "text-apple-gray hover:text-apple-black active:text-brand-500"
-                          }`}
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
-                  </div>
-                ))}
-                <div className="pt-4 px-4">
-                  <Button href="/contact" size="md" className="w-full">
-                    Get Started
-                  </Button>
-                </div>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+      {/* Mobile panel */}
+      <div
+        className={`lg:hidden fixed inset-0 top-16 z-overlay bg-ink/25 transition-opacity duration-base ${
+          mobileOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+        }`}
+        onClick={() => setMobileOpen(false)}
+        aria-hidden="true"
+      />
+      <div
+        id="mobile-nav"
+        ref={mobileNavRef}
+        hidden={!mobileOpen}
+        className="lg:hidden absolute inset-x-0 top-16 z-nav bg-canvas border-b border-line max-h-[calc(100dvh-4rem)] overflow-y-auto"
+      >
+        <ul className="container-main py-4">
+          {NAV_LINKS.map((link) => (
+            <li key={link.label} className="border-b border-line last:border-0 py-1">
+              <Link
+                href={link.href}
+                aria-current={pathname === link.href ? "page" : undefined}
+                className={`flex items-center min-h-[48px] text-body-lg font-semibold ${
+                  isActive(pathname, link.href) ? "text-brand-700" : "text-ink"
+                }`}
+              >
+                {link.label}
+              </Link>
+              {"children" in link && (
+                <ul className="pb-2 pl-4 border-l border-line ml-1">
+                  {link.children.map((child) => (
+                    <li key={child.href}>
+                      <Link
+                        href={child.href}
+                        aria-current={pathname === child.href ? "page" : undefined}
+                        className={`flex items-center min-h-[44px] text-body ${
+                          pathname === child.href ? "text-brand-700 font-semibold" : "text-ink-soft active:text-ink"
+                        }`}
+                      >
+                        {child.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+          <li className="pt-5 pb-2">
+            <Button href="/contact" size="md" className="w-full">
+              Talk to us
+            </Button>
+          </li>
+        </ul>
+      </div>
     </header>
   );
 }

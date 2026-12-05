@@ -10,14 +10,14 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <section className="pt-32 pb-20">
-      <div className="container-apple max-w-3xl">
+      <div className="container-main max-w-3xl">
         <p className="text-brand-500 text-caption font-semibold tracking-wide uppercase mb-4">
           Legal
         </p>
-        <h1 className="text-display-sm text-apple-black mb-4">
+        <h1 className="text-display-sm text-ink mb-4">
           Privacy Policy
         </h1>
-        <p className="text-body text-apple-gray mb-12">
+        <p className="text-body text-muted mb-12">
           Last updated: March 13, 2026
         </p>
 
@@ -147,8 +147,8 @@ function Section({
 }) {
   return (
     <div>
-      <h2 className="text-title text-apple-black mb-4">{title}</h2>
-      <div className="text-body text-apple-gray leading-relaxed space-y-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-2 [&_li]:text-apple-gray">
+      <h2 className="text-title text-ink mb-4">{title}</h2>
+      <div className="text-body text-muted leading-relaxed space-y-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-2 [&_li]:text-muted">
         {children}
       </div>
     </div>

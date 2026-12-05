@@ -1,32 +1,53 @@
 export const SITE_NAME = "ERP Biz Apps";
 export const SITE_LEGAL_NAME = "ERP Business Apps, LLC";
-export const SITE_TAGLINE = "Smart ERP & CRM Solutions for Growing Businesses";
+export const SITE_TAGLINE = "Business Central and Salesforce, set up by people who know the ledger.";
 export const SITE_DESCRIPTION =
-  "ERP Biz Apps helps small and mid-size businesses transform operations with Microsoft Business Central, Salesforce, and custom-built applications.";
+  "ERP Biz Apps implements Microsoft Dynamics 365 Business Central and Salesforce for small and mid-size companies, and builds Business Central apps for prepayments and Salesforce sync.";
 
 export const CONTACT_EMAIL = "info@erpbizapps.com";
-export const CONTACT_PHONE = "(555) 123-4567";
-export const CONTACT_LOCATION = "Dunedin, FL | Serving clients nationwide";
+export const CONTACT_PHONE = "(571) 439-6243";
+export const CONTACT_PHONE_E164 = "+15714396243";
+export const SUPPORT_EMAIL = "support@erpbizapps.com";
+export const PRIVACY_EMAIL = "privacy@erpbizapps.com";
+export const CONTACT_LOCATION = "Dunedin, Florida. Working with clients across the US and Canada.";
 export const CONTACT_ADDRESS = "1497 Main Street #315, Dunedin, FL 34698";
-export const BUSINESS_HOURS = "Monday – Friday, 9:00 AM – 6:00 PM EST";
+export const BUSINESS_HOURS = "Monday to Friday, 9:00 AM to 6:00 PM Eastern";
+
+export const PRODUCTS = [
+  {
+    slug: "prepayments",
+    name: "ERP Prepayments",
+    href: "/products/prepayments",
+    helpHref: "/help/prepayments",
+    brief: "Customer and vendor prepayments in Business Central, from invoice to final application.",
+  },
+  {
+    slug: "salesforce-integration",
+    name: "Salesforce Integration",
+    href: "/products/salesforce-integration",
+    helpHref: "/help/salesforce-integration",
+    brief: "Two-way sync between Business Central and Salesforce: records, documents and files.",
+  },
+] as const;
+
+export const SERVICE_LINKS = [
+  { label: "Business Central", href: "/services/business-central" },
+  { label: "Salesforce", href: "/services/salesforce" },
+  { label: "Custom development", href: "/services/custom-development" },
+  { label: "Integration", href: "/services/integration" },
+  { label: "Support & managed services", href: "/services/support" },
+] as const;
 
 export const NAV_LINKS = [
-  { label: "About", href: "/about" },
+  { label: "Services", href: "/services", children: SERVICE_LINKS },
   {
-    label: "Services",
-    href: "/services",
-    children: [
-      { label: "Business Central", href: "/services/business-central" },
-      { label: "Salesforce Solutions", href: "/services/salesforce" },
-      { label: "Custom Development", href: "/services/custom-development" },
-      { label: "Integration Services", href: "/services/integration" },
-      { label: "Support & Managed Services", href: "/services/support" },
-    ],
+    label: "Products",
+    href: "/products",
+    children: PRODUCTS.map((p) => ({ label: p.name, href: p.href })),
   },
   { label: "Industries", href: "/industries" },
-  { label: "Why Choose Us", href: "/why-choose-us" },
+  { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
 ] as const;
 
 export const SERVICE_INTERESTS = [
@@ -35,5 +56,7 @@ export const SERVICE_INTERESTS = [
   "Custom Application Development",
   "Integration Services",
   "Support & Managed Services",
+  "ERP Prepayments app",
+  "Salesforce Integration app",
   "Not sure — need guidance",
 ] as const;

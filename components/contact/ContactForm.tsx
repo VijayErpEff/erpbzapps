@@ -60,24 +60,24 @@ export default function ContactForm() {
   };
 
   const inputClass =
-    "w-full px-0 py-3.5 bg-transparent border-0 border-b border-apple-gray-mid/50 text-apple-black text-[0.9375rem] placeholder:text-apple-gray/50 focus:outline-none focus:border-brand-500 transition-colors duration-300";
+    "w-full px-0 py-3.5 bg-transparent border-0 border-b border-line/50 text-ink text-[0.9375rem] placeholder:text-muted/50 focus:outline-none focus:border-brand-500 transition-colors duration-300";
 
   if (submitted) {
     return (
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="card-apple p-12 md:p-16 text-center"
+        className="card-surface p-12 md:p-16 text-center"
         role="status"
         aria-live="polite"
       >
-        <div className="w-16 h-16 rounded-full bg-teal-500/10 flex items-center justify-center mx-auto mb-6">
+        <div className="w-16 h-16 rounded-full bg-brand-500/10 flex items-center justify-center mx-auto mb-6">
           <svg
             width="32"
             height="32"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#14b8a6"
+            stroke="var(--c-brand-300)"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -86,8 +86,8 @@ export default function ContactForm() {
             <path d="M20 6L9 17l-5-5" />
           </svg>
         </div>
-        <h3 className="text-headline text-apple-black mb-3">Thank you.</h3>
-        <p className="text-body text-apple-gray">
+        <h3 className="text-headline text-ink mb-3">Thank you.</h3>
+        <p className="text-body text-muted">
           We&apos;ve received your message and will get back to you within one
           business day.
         </p>
@@ -98,7 +98,7 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="card-apple p-8 md:p-12"
+      className="card-surface p-8 md:p-12"
       noValidate
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2">
@@ -106,7 +106,7 @@ export default function ContactForm() {
         <div className="py-2">
           <label
             htmlFor="name"
-            className="text-xs font-medium text-apple-gray tracking-wide uppercase"
+            className="text-xs font-medium text-muted tracking-wide uppercase"
           >
             Name <span className="text-red-500" aria-hidden="true">*</span>
           </label>
@@ -132,7 +132,7 @@ export default function ContactForm() {
         <div className="py-2">
           <label
             htmlFor="email"
-            className="text-xs font-medium text-apple-gray tracking-wide uppercase"
+            className="text-xs font-medium text-muted tracking-wide uppercase"
           >
             Email <span className="text-red-500" aria-hidden="true">*</span>
           </label>
@@ -164,9 +164,9 @@ export default function ContactForm() {
         <div className="py-2">
           <label
             htmlFor="phone"
-            className="text-xs font-medium text-apple-gray tracking-wide uppercase"
+            className="text-xs font-medium text-muted tracking-wide uppercase"
           >
-            Phone <span className="text-apple-gray/40">(optional)</span>
+            Phone <span className="text-muted/40">(optional)</span>
           </label>
           <input
             id="phone"
@@ -182,7 +182,7 @@ export default function ContactForm() {
         <div className="py-2">
           <label
             htmlFor="company"
-            className="text-xs font-medium text-apple-gray tracking-wide uppercase"
+            className="text-xs font-medium text-muted tracking-wide uppercase"
           >
             Company
           </label>
@@ -213,7 +213,7 @@ export default function ContactForm() {
       <div className="py-2 mt-2">
         <label
           htmlFor="service"
-          className="text-xs font-medium text-apple-gray tracking-wide uppercase"
+          className="text-xs font-medium text-muted tracking-wide uppercase"
         >
           Service Interest
         </label>
@@ -235,7 +235,7 @@ export default function ContactForm() {
       <div className="py-2 mt-2">
         <label
           htmlFor="message"
-          className="text-xs font-medium text-apple-gray tracking-wide uppercase"
+          className="text-xs font-medium text-muted tracking-wide uppercase"
         >
           Message <span className="text-red-500" aria-hidden="true">*</span>
         </label>

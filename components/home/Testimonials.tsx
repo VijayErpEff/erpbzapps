@@ -20,7 +20,7 @@ const testimonials = [
     name: "David L.",
     title: "VP of Sales",
     company: "Apex Professional Services",
-    accent: "bg-teal-500",
+    accent: "bg-brand-500",
     serviceHref: "/services/salesforce",
     serviceLinkText: "View Salesforce Services →",
   },
@@ -38,17 +38,17 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section className="py-section bg-apple-gray-light/40">
-      <div className="container-apple">
+    <section className="py-section bg-wash/40">
+      <div className="container-main">
         <FadeIn className="mb-10">
           <p className="text-brand-500 text-caption font-semibold tracking-wide uppercase mb-3">
             Trusted by Growing Businesses
           </p>
-          <h2 className="text-display-sm text-apple-black max-w-2xl">
+          <h2 className="text-display-sm text-ink max-w-2xl">
             What our clients{" "}
-            <span className="text-gradient">say.</span>
+            <span className="text-brand-600">say.</span>
           </h2>
-          <p className="text-body-lg text-apple-gray mt-3 max-w-xl">
+          <p className="text-body-lg text-muted mt-3 max-w-xl">
             Real results from real businesses that trusted us to transform their
             operations.
           </p>
@@ -65,16 +65,16 @@ export default function Testimonials() {
               <div className={`w-8 h-1 rounded-full ${testimonial.accent} opacity-40 mb-5`} />
 
               {/* Quote */}
-              <p className="text-body text-apple-gray italic leading-relaxed flex-1">
+              <p className="text-body text-muted italic leading-relaxed flex-1">
                 &ldquo;{testimonial.quote}&rdquo;
               </p>
 
               {/* Attribution */}
               <div className="mt-6 pt-5 border-t border-black/[0.04]">
-                <p className="font-semibold text-apple-black text-[0.875rem]">
+                <p className="font-semibold text-ink text-[0.875rem]">
                   {testimonial.name}
                 </p>
-                <p className="text-apple-gray text-[0.8125rem]">
+                <p className="text-muted text-[0.8125rem]">
                   {testimonial.title}, {testimonial.company}
                 </p>
                 <Link href={testimonial.serviceHref} className="text-brand-500 text-[0.75rem] hover:text-brand-600 transition-colors mt-2 inline-block">
