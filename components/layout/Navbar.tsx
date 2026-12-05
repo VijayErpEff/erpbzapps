@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Logo from "@/components/svg/Logo";
-import { NAV_LINKS } from "@/lib/constants";
+import { CTA_LABEL, NAV_LINKS } from "@/lib/constants";
 import Button from "@/components/ui/Button";
 
 type NavItem = (typeof NAV_LINKS)[number];
@@ -201,7 +201,7 @@ export default function Navbar() {
 
         <div className="hidden lg:block">
           <Button href="/contact" size="sm">
-            Talk to us
+            {CTA_LABEL}
           </Button>
         </div>
 
@@ -276,7 +276,7 @@ export default function Navbar() {
           ))}
           <li className="pt-5 pb-2">
             <Button href="/contact" size="md" className="w-full">
-              Talk to us
+              {CTA_LABEL}
             </Button>
           </li>
         </ul>

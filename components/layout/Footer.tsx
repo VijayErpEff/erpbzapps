@@ -26,8 +26,6 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "Industries", href: "/industries" },
-      { label: "How we work", href: "/why-choose-us" },
-      { label: "Blog", href: "/blog" },
       { label: "Contact", href: "/contact" },
     ],
   },
@@ -37,6 +35,7 @@ const legal = [
   { label: "Privacy", href: "/privacy-policy" },
   { label: "Terms of service", href: "/terms-of-service" },
   { label: "App license (EULA)", href: "/eula" },
+  { label: "Photo credits", href: "/credits" },
 ];
 
 const linkCls =

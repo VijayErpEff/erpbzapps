@@ -23,7 +23,7 @@ const BASE_URL = "https://erpbizapps.com";
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "ERP Biz Apps: Business Central, Salesforce and AI consulting",
+    default: "ERP Biz Apps: Business Central and Salesforce consultants",
     template: "%s | ERP Biz Apps",
   },
   description: SITE_DESCRIPTION,
@@ -44,13 +44,13 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: BASE_URL,
     siteName: "ERP Biz Apps",
-    title: "ERP Biz Apps: Business Central, Salesforce and AI consulting",
+    title: "ERP Biz Apps: Business Central and Salesforce consultants",
     description: SITE_DESCRIPTION,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ERP Biz Apps: Business Central, Salesforce and AI consulting" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ERP Biz Apps: Business Central and Salesforce consultants" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ERP Biz Apps: Business Central, Salesforce and AI consulting",
+    title: "ERP Biz Apps: Business Central and Salesforce consultants",
     description: SITE_DESCRIPTION,
     images: ["/opengraph-image"],
   },

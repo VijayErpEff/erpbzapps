@@ -97,7 +97,7 @@ export default function PrepaymentsProductPage() {
           <div className="lg:col-span-5 lg:pt-6">
             <p className="text-caption font-semibold text-brand-700">Business Central app · AR and AP</p>
             <h1 className="mt-3 text-display-xl text-ink">
-              Deposits that <span className="mark mark-animate">post themselves</span> off the final invoice.
+              ERP Prepayments for Business Central
             </h1>
             <p className="mt-6 text-body-lg text-ink-soft max-w-[46ch]">
               ERP Prepayments handles customer and vendor prepayments in Business Central from the deposit invoice to the

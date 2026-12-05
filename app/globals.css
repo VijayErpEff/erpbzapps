@@ -80,7 +80,7 @@
   --dur-slow: 400ms;
 
   /* Display face is widened via the Archivo wdth axis */
-  --display-wdth: 112;
+  --display-wdth: 104;
 }
 
 @layer base {
@@ -96,12 +96,20 @@
     text-rendering: optimizeLegibility;
   }
 
+  /* Only page titles use the wide display face. Section headings are set in the
+     text face, semibold, so a page has one loud line and the rest reads like a document. */
   h1,
-  h2,
-  h3,
   .font-display {
     font-family: var(--font-display), var(--font-text), Arial, sans-serif;
     font-variation-settings: "wdth" var(--display-wdth);
+    text-wrap: balance;
+  }
+
+  h2,
+  h3 {
+    font-family: var(--font-text), Arial, sans-serif;
+    font-weight: 650;
+    letter-spacing: -0.012em;
     text-wrap: balance;
   }
 

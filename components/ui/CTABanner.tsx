@@ -1,41 +1,26 @@
 import Button from "./Button";
-import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_E164 } from "@/lib/constants";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_E164, CTA_LABEL } from "@/lib/constants";
 
 type CTABannerProps = {
   title: string;
   subtitle?: string;
-  buttonText: string;
-  buttonHref: string;
+  buttonText?: string;
+  buttonHref?: string;
 };
 
-/**
- * Closing call to action. Solid ledger green, 7/5 split: the ask on the left,
- * the direct lines (email, phone) on the right for people who'd rather not fill a form.
- */
-export default function CTABanner({ title, subtitle, buttonText, buttonHref }: CTABannerProps) {
+/** Closing band: the one dark section on a page. The ask on the left, direct lines on the right. */
+export default function CTABanner({ title, subtitle, buttonText = CTA_LABEL, buttonHref = "/contact" }: CTABannerProps) {
   return (
-    <section className="relative bg-brand-800 text-canvas overflow-hidden" aria-labelledby="cta-title">
-      {/* Ruled-paper texture, faint */}
-      <div
-        className="absolute inset-0 opacity-[0.05] pointer-events-none"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--c-canvas) 31px, var(--c-canvas) 32px)",
-        }}
-        aria-hidden="true"
-      />
+    <section className="relative bg-brand-800 text-canvas" aria-labelledby="cta-title">
       <div className="container-wide relative py-section grid gap-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
-          <h2 id="cta-title" className="text-display text-canvas max-w-[18ch]">
+          <h2 id="cta-title" className="text-display-sm text-canvas max-w-[22ch]">
             {title}
           </h2>
           {subtitle && <p className="text-body-lg text-brand-200 mt-5 max-w-[48ch]">{subtitle}</p>}
           <div className="mt-9">
             <Button href={buttonHref} variant="mark" size="lg">
               {buttonText}
-              <span aria-hidden="true" className="transition-transform duration-fast ease-out group-hover/btn:translate-x-0.5">
-                →
-              </span>
             </Button>
           </div>
         </div>

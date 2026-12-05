@@ -11,7 +11,7 @@ import {
 
 const nextSteps = [
   { title: "We reply", body: "Within one business day, from a person, usually with a couple of questions." },
-  { title: "A 30-minute call", body: "With the people who would do the work. No charge, no slide deck." },
+  { title: "A 30-minute call", body: "With the people who would do the work. There's no charge for it." },
   { title: "A written scope", body: "If it's a fit: phases, dates and a fixed price per phase, before anything starts." },
 ];
 
@@ -24,10 +24,10 @@ export default function ContactContent() {
       <section className="pt-8 pb-section-sm">
         <div className="container-wide">
           <h1 className="text-display text-ink max-w-[16ch]">
-            Tell us what&apos;s <span className="mark">not working</span>.
+            Contact us
           </h1>
           <p className="text-body-lg text-muted mt-5 max-w-[58ch]">
-            A slow month-end, a CRM nobody trusts, two systems that disagree. A few sentences is plenty to start.
+            Tell us which systems you use and what you&apos;d like to change. A few sentences is enough to start.
           </p>
         </div>
       </section>

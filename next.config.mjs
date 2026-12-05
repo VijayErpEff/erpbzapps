@@ -43,6 +43,10 @@ const nextConfig = {
       { source: "/support", destination: "/help", permanent: true },
       { source: "/products/erp-prepayments", destination: "/products/prepayments", permanent: true },
       { source: "/manifest.json", destination: "/manifest.webmanifest", permanent: true },
+      { source: "/why-choose-us", destination: "/about", permanent: true },
+      { source: "/blog", destination: "/", permanent: true },
+      { source: "/blog/:slug*", destination: "/", permanent: true },
+      { source: "/feed.xml", destination: "/", permanent: true },
     ];
   },
 };

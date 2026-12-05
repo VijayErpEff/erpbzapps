@@ -105,7 +105,7 @@ export default function SalesforceProductPage() {
           <div className="lg:col-span-5 lg:pt-6">
             <p className="text-caption font-semibold text-brand-700">Business Central app · Salesforce sync</p>
             <h1 className="mt-3 text-display-xl text-ink">
-              Two systems, <span className="mark mark-animate">one set of facts</span>.
+              Salesforce Integration for Business Central
             </h1>
             <p className="mt-6 text-body-lg text-ink-soft max-w-[46ch]">
               Salesforce Integration syncs Business Central and Salesforce in both directions: records, documents with
@@ -198,6 +198,7 @@ export default function SalesforceProductPage() {
             rows={[
               { label: "Business Central", value: "Online (SaaS), version 27 or later" },
               { label: "Localizations", value: "United States and Canada" },
+              { label: "Salesforce edition", value: "Enterprise, Unlimited or Performance. Professional Edition needs Salesforce's Web Services API add-on first." },
               { label: "Salesforce", value: "An External Client App with OAuth 2.0 (Client Credentials for unattended sync)" },
               { label: "Volume", value: "Bulk API 2.0 for initial loads; batched requests for day-to-day sync" },
               { label: "Permissions", value: "Admin and user permission sets in Business Central" },

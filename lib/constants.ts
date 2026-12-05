@@ -1,8 +1,8 @@
 export const SITE_NAME = "ERP Biz Apps";
 export const SITE_LEGAL_NAME = "ERP Business Apps, LLC";
-export const SITE_TAGLINE = "Business Central and Salesforce consulting, and the AI now built into both.";
+export const SITE_TAGLINE = "Business Central and Salesforce consulting from Dunedin, Florida.";
 export const SITE_DESCRIPTION =
-  "ERP Biz Apps is a consulting team for Microsoft Dynamics 365 Business Central and Salesforce. We implement and fix both, connect them, and put their AI to work: Copilot and agents in Business Central, Agentforce in Salesforce, and custom agents on your own data.";
+  "ERP Biz Apps implements and supports Microsoft Dynamics 365 Business Central and Salesforce for distributors, manufacturers and food companies, connects the two, and builds Business Central apps.";
 
 export const CONTACT_EMAIL = "info@erpbizapps.com";
 export const CONTACT_PHONE = "(571) 439-6243";
@@ -11,6 +11,9 @@ export const SUPPORT_EMAIL = "support@erpbizapps.com";
 export const PRIVACY_EMAIL = "privacy@erpbizapps.com";
 export const CONTACT_LOCATION = "Dunedin, Florida. Working with clients across the US and Canada.";
 export const CONTACT_ADDRESS = "1497 Main Street #315, Dunedin, FL 34698";
+/* One call to action, used everywhere. */
+export const CTA_LABEL = "Book a 30-minute call";
+
 export const BUSINESS_HOURS = "Monday to Friday, 9:00 AM to 6:00 PM Eastern";
 
 export const PRODUCTS = [
@@ -33,10 +36,10 @@ export const PRODUCTS = [
 export const SERVICE_LINKS = [
   { label: "Business Central", href: "/services/business-central" },
   { label: "Salesforce", href: "/services/salesforce" },
-  { label: "AI and agents", href: "/services/ai" },
+  { label: "Copilot and agents", href: "/services/ai" },
   { label: "Custom development", href: "/services/custom-development" },
   { label: "Integration", href: "/services/integration" },
-  { label: "Support & managed services", href: "/services/support" },
+  { label: "Support", href: "/services/support" },
 ] as const;
 
 export const NAV_LINKS = [
@@ -48,17 +51,16 @@ export const NAV_LINKS = [
   },
   { label: "Industries", href: "/industries" },
   { label: "About", href: "/about" },
-  { label: "Blog", href: "/blog" },
 ] as const;
 
 export const SERVICE_INTERESTS = [
-  "Microsoft Dynamics 365 Business Central",
-  "Salesforce Solutions",
-  "AI: Copilot, agents and Agentforce",
-  "Custom Application Development",
-  "Integration Services",
-  "Support & Managed Services",
+  "Business Central: new implementation",
+  "Business Central: moving from GP, NAV or QuickBooks",
+  "Business Central: fixing or extending what we have",
+  "Salesforce, or connecting it to Business Central",
+  "Copilot, agents or Agentforce",
+  "Support after go-live",
   "ERP Prepayments app",
   "Salesforce Integration app",
-  "Not sure — need guidance",
+  "Not sure yet",
 ] as const;

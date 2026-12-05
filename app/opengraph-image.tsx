@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { stackLogoDataUri } from "@/lib/stack-logo";
 
-export const alt = "ERP Biz Apps: Business Central, Salesforce and the AI inside them.";
+export const alt = "ERP Biz Apps: Business Central and Salesforce consultants.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -37,11 +37,10 @@ export default function Image() {
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2, maxWidth: 920, display: "flex", flexWrap: "wrap" }}>
-            <span>Business Central, Salesforce,&nbsp;</span>
-            <span style={{ background: C.mark, color: C.bg, padding: "0 10px" }}>and the AI inside them.</span>
+            <span>Business Central and Salesforce consultants</span>
           </div>
           <div style={{ fontSize: 28, color: C.sub, marginTop: 28 }}>
-            Consulting, implementation and AI agents · erpbizapps.com
+            Implementation, migration and support · Dunedin, Florida · erpbizapps.com
           </div>
         </div>
       </div>
