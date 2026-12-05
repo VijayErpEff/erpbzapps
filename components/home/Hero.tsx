@@ -110,14 +110,54 @@ function EngagementSheet() {
   );
 }
 
+/* Gentle wavy rules behind the hero. Each line is a long, low wave (amplitude
+   a few px) with its own phase; colours cycle through the palette at low strength. */
+const WAVE_COLORS = [
+  "var(--c-brand-300)",
+  "var(--c-line-strong)",
+  "var(--c-copper-400)",
+  "var(--c-brand-200)",
+  "var(--c-mark)",
+  "var(--c-line-strong)",
+];
+
+function wavePath(y: number, phase: number, amp: number) {
+  const len = 240; // wavelength in viewBox units
+  let d = `M${-len + phase} ${y} Q${-len * 0.75 + phase} ${y - amp} ${-len / 2 + phase} ${y}`;
+  for (let x = -len / 2 + phase; x < 1600; x += len / 2) d += ` T${x + len / 2} ${y}`;
+  return d;
+}
+
+function HeroWaves() {
+  const lines = Array.from({ length: 16 }, (_, i) => i);
+  return (
+    <svg
+      className="absolute left-0 top-16 h-[520px] w-full min-w-[1200px] pointer-events-none [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_45%,transparent)]"
+      viewBox="0 0 1440 520"
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {lines.map((i) => (
+        <path
+          key={i}
+          d={wavePath(16 + i * 32, (i * 37) % 240, 3 + (i % 3))}
+          stroke={WAVE_COLORS[i % WAVE_COLORS.length]}
+          strokeOpacity={i % WAVE_COLORS.length === 4 ? 0.85 : 0.42}
+          strokeWidth="1"
+          vectorEffect="non-scaling-stroke"
+        />
+      ))}
+    </svg>
+  );
+}
+
 export default function Hero() {
   return (
     <section className="relative pt-28 md:pt-36 overflow-x-clip">
-      {/* Ruled ledger paper fading out behind the copy */}
-      <div
-        className="absolute inset-x-0 top-16 h-[520px] ruled pointer-events-none [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_45%,transparent)]"
-        aria-hidden="true"
-      />
+      {/* Ledger lines, loosened into slow waves and tinted from the palette; fade out behind the copy */}
+      <HeroWaves />
 
       <div className="container-wide relative grid gap-14 lg:grid-cols-12 lg:gap-10 items-start">
         <div className="lg:col-span-7 lg:pt-6">
