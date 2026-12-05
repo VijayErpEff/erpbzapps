@@ -3,11 +3,15 @@
 register: brand
 
 ## What this is
-Marketing site for **ERP Business Apps, LLC** (Dunedin, FL). Two lines of business:
+Marketing site for **ERP Business Apps, LLC** (Dunedin, FL). **Consulting is the main
+focus**; the apps are secondary and must not lead the homepage.
 
-1. **Services**: implementation, customization, integration and support for
-   Microsoft Dynamics 365 Business Central and Salesforce, for small and mid-size companies.
-2. **Products**: Business Central extensions being published to Microsoft AppSource
+1. **Consulting (lead)**: implementation, customization, integration and support for
+   Microsoft Dynamics 365 Business Central and Salesforce, for small and mid-size companies,
+   **plus deep expertise in current AI**: Copilot and agents in Business Central (Sales Order
+   Agent, Payables Agent, custom agents), Agentforce and Prompt Builder in Salesforce.
+   Stance: one process at a time, a person approves agent output, least-access permissions.
+2. **Products (secondary)**: Business Central extensions being published to Microsoft AppSource
    (US and Canada):
    - **ERP Prepayments**: AR + AP prepayment management (prepayment invoices, partial
      application across invoices, unpaid holds, multi-currency, audit trail).

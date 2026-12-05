@@ -1,117 +1,111 @@
 import type { CSSProperties } from "react";
 import Button from "@/components/ui/Button";
-import { MicrosoftLogo, SalesforceLogo } from "@/components/svg/PartnerLogos";
 
-type Entry = {
-  ref: string;
-  bc: string;
-  sf: string;
-  status: "posted" | "held";
-  note?: string;
-};
+type Area = "BC" | "SF" | "AI";
+type Entry = { area: Area; work: string; status: "done" | "pilot" };
 
-/* Example data only: what a morning sync run between the two systems looks like. */
+/* Example data only: one week of a consulting engagement that spans both systems and their AI. */
 const entries: Entry[] = [
-  { ref: "C00050", bc: "Customer · Coastal Supply", sf: "Account updated", status: "posted" },
-  { ref: "SO-1043", bc: "Sales order · 6 lines", sf: "Opportunity won → order", status: "posted" },
-  { ref: "1928-S", bc: "Item · unit price", sf: "Product price updated", status: "posted" },
-  { ref: "CT-0071", bc: "Contact · phone", sf: "Both sides changed", status: "held", note: "Kept for review" },
+  { area: "BC", work: "Posting groups rebuilt for the second entity", status: "done" },
+  { area: "SF", work: "Opportunity stages agreed with the sales team", status: "done" },
+  { area: "AI", work: "Sales Order Agent drafting quotes from the orders inbox", status: "pilot" },
+  { area: "AI", work: "Agentforce answering order status from Business Central data", status: "pilot" },
 ];
 
-function LedgerSheet() {
+const areaStyle: Record<Area, string> = {
+  BC: "bg-brand-100 text-brand-800",
+  SF: "bg-copper-100 text-copper-600",
+  AI: "bg-ink text-canvas",
+};
+
+const checks = ["Agent permissions limited to its role", "A person approves every order it drafts", "Switch-off plan written down"];
+
+function EngagementSheet() {
   return (
     <figure aria-labelledby="hero-sheet-caption">
       <div className="relative">
-      {/* The sheet underneath, slightly askew, like a stack of posted runs */}
-      <div
-        className="hidden md:block absolute inset-0 translate-x-3 translate-y-3 rotate-[1.6deg] rounded-lg bg-brand-100 border border-brand-200"
-        aria-hidden="true"
-      />
-      <div className="relative bg-surface border border-line rounded-lg shadow-sheet overflow-hidden">
-        <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-line">
-          <div className="flex items-center gap-2">
-            <MicrosoftLogo size={22} />
-            <span className="text-muted text-caption" aria-hidden="true">
-              ⇄
-            </span>
-            <SalesforceLogo size={22} />
+        {/* The previous week's sheet underneath, slightly askew */}
+        <div
+          className="hidden md:block absolute inset-0 translate-x-3 translate-y-3 rotate-[1.6deg] rounded-lg bg-brand-100 border border-brand-200"
+          aria-hidden="true"
+        />
+        <div className="relative bg-surface border border-line rounded-lg shadow-sheet overflow-hidden">
+          <div className="flex items-baseline justify-between gap-4 px-5 py-4 border-b border-line">
+            <p className="text-caption font-semibold text-ink">Engagement sheet</p>
+            <p className="text-micro text-muted tabular">Week 6 of 10</p>
           </div>
-          <p className="text-micro text-muted tabular">Sync run 0412 · 07:30</p>
-        </div>
 
-        <table className="w-full text-caption">
-          <caption id="hero-sheet-caption" className="sr-only">
-            Example sync run between Business Central and Salesforce: three records posted, one held for review,
-            and a prepayment invoice applied to a sales order.
-          </caption>
-          <thead>
-            <tr className="text-left text-micro text-muted">
-              <th scope="col" className="font-medium pl-4 sm:pl-5 pr-3 py-2 w-[22%]">
-                Ref
-              </th>
-              <th scope="col" className="font-medium py-2">
-                Business Central
-              </th>
-              <th scope="col" className="font-medium py-2 hidden sm:table-cell">
-                Salesforce
-              </th>
-              <th scope="col" className="font-medium pr-5 py-2 text-right">
-                Status
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {entries.map((e, i) => (
-              <tr
-                key={e.ref}
-                className={`post-in border-t border-line ${e.status === "held" ? "bg-copper-100/60" : ""}`}
-                style={{ "--i": i } as CSSProperties}
-              >
-                <td className="pl-4 sm:pl-5 pr-3 py-3 font-semibold text-ink tabular whitespace-nowrap">{e.ref}</td>
-                <td className="py-3 text-ink-soft pr-3">{e.bc}</td>
-                <td className="py-3 text-ink-soft pr-3 hidden sm:table-cell">{e.sf}</td>
-                <td className="pr-5 py-3 text-right whitespace-nowrap">
-                  {e.status === "posted" ? (
-                    <span className="inline-flex items-center gap-1.5 text-success font-semibold">
-                      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                        <path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                      Posted
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 text-copper-600 font-semibold" title={e.note}>
-                      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                        <path d="M6 2v5M6 9.4v.1" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                      </svg>
-                      Held
-                    </span>
-                  )}
-                </td>
+          <table className="w-full text-caption">
+            <caption id="hero-sheet-caption" className="sr-only">
+              Example week of a consulting engagement: Business Central and Salesforce work done, two AI agents in
+              pilot, and the go-live checks for those agents.
+            </caption>
+            <thead>
+              <tr className="text-left text-micro text-muted">
+                <th scope="col" className="font-medium pl-4 sm:pl-5 pr-3 py-2 w-[3.5rem]">
+                  Area
+                </th>
+                <th scope="col" className="font-medium py-2 pr-3">
+                  Work
+                </th>
+                <th scope="col" className="font-medium pr-5 py-2 text-right">
+                  Status
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {entries.map((e, i) => (
+                <tr key={e.work} className="post-in border-t border-line" style={{ "--i": i } as CSSProperties}>
+                  <td className="pl-4 sm:pl-5 pr-3 py-3 align-top">
+                    <span className={`inline-block rounded-sm px-1.5 py-0.5 text-micro font-semibold tabular ${areaStyle[e.area]}`}>
+                      {e.area}
+                    </span>
+                  </td>
+                  <td className="py-3 pr-3 text-ink-soft">{e.work}</td>
+                  <td className="pr-5 py-3 text-right whitespace-nowrap align-top">
+                    {e.status === "done" ? (
+                      <span className="inline-flex items-center gap-1.5 text-success font-semibold">
+                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                          <path d="M2.5 6.2 5 8.5l4.5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        Done
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 text-copper-600 font-semibold">
+                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                          <circle cx="6" cy="6" r="3.6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                          <path d="M6 2.4a3.6 3.6 0 0 1 0 7.2z" fill="currentColor" />
+                        </svg>
+                        In pilot
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
 
-        {/* A prepayment, applied, with the balance double-ruled the way a ledger closes */}
-        <div className="post-in border-t-2 border-ink px-5 pt-4 pb-5 bg-wash/60" style={{ "--i": 4 } as CSSProperties}>
-          <div className="flex items-baseline justify-between gap-4 text-caption">
-            <span className="text-ink-soft">
-              <span className="font-semibold text-ink tabular">PPI-2211</span> · prepayment, 30% of SO-1043
-            </span>
-            <span className="tabular text-ink">4,200.00</span>
-          </div>
-          <div className="flex items-baseline justify-between gap-4 text-caption mt-1.5">
-            <span className="text-ink-soft">Applied to first partial invoice</span>
-            <span className="tabular text-ink">−1,400.00</span>
-          </div>
-          <div className="flex items-baseline justify-between gap-4 mt-3">
-            <span className="text-caption font-semibold text-ink">Prepayment remaining</span>
-            <span className="tabular font-display font-extrabold text-title text-ink double-rule pb-0.5">2,800.00</span>
+          {/* Go-live checks for the agents, closed off with the ledger's double rule */}
+          <div className="post-in border-t-2 border-ink px-5 pt-4 pb-5 bg-wash/60" style={{ "--i": 4 } as CSSProperties}>
+            <p className="text-micro font-semibold text-muted">Before the agents go live</p>
+            <ul className="mt-2 space-y-1.5 text-caption">
+              {checks.map((c) => (
+                <li key={c} className="flex items-baseline gap-2 text-ink-soft">
+                  <span className="text-success" aria-hidden="true">
+                    ✓
+                  </span>
+                  {c}
+                </li>
+              ))}
+            </ul>
+            <div className="flex items-baseline justify-between gap-4 mt-3">
+              <span className="text-caption font-semibold text-ink">Ready for go-live</span>
+              <span className="tabular font-display font-extrabold text-title text-ink double-rule pb-0.5">3 / 3</span>
+            </div>
           </div>
         </div>
       </div>
-      </div>
-      <figcaption className="mt-6 text-micro text-muted">Example data. Your records, your field names.</figcaption>
+      <figcaption className="mt-6 text-micro text-muted">Example engagement. Your systems, your priorities.</figcaption>
     </figure>
   );
 }
@@ -127,32 +121,33 @@ export default function Hero() {
 
       <div className="container-wide relative grid gap-14 lg:grid-cols-12 lg:gap-10 items-start">
         <div className="lg:col-span-7 lg:pt-6">
-          <h1 className="text-display-xl text-ink max-w-[14ch]">
-            Business Central and Salesforce, <span className="mark mark-animate">in balance.</span>
+          <h1 className="text-display-xl text-ink max-w-[15ch]">
+            Business Central, Salesforce, and <span className="mark mark-animate">the AI inside them.</span>
           </h1>
 
           <p className="text-body-lg text-ink-soft mt-7 max-w-[54ch]">
-            We implement Microsoft Dynamics 365 Business Central and Salesforce for small and mid-size companies,
-            connect the two so orders, customers and invoices agree, and build the Business Central apps the standard
-            product leaves out.
+            We&apos;re consultants for small and mid-size companies running Microsoft Dynamics 365 Business Central
+            and Salesforce. We set both up properly, fix the ones that drifted, and put their AI to work on real
+            processes: Copilot and agents in Business Central, Agentforce in Salesforce, and custom agents built on
+            your own data.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Button href="/contact" size="lg">
               Book a working session
             </Button>
-            <Button href="/products" variant="ghost">
-              See our two apps
+            <Button href="/services" variant="ghost">
+              What we do
             </Button>
           </div>
 
           <dl className="mt-14 max-w-xl border-t border-ink text-caption">
             {[
-              ["Implement", "Business Central and Salesforce, set up around how you invoice and ship"],
-              ["Connect", "Two-way sync of records, documents with lines, and files"],
-              ["Extend", "Prepayments, custom AL extensions, reporting"],
+              ["Business Central", "Implementations, rescues, upgrades and month-end reporting"],
+              ["Salesforce", "Sales and Service Cloud set up around how your team sells"],
+              ["AI and agents", "Copilot, Business Central agents, Agentforce and custom agents, with people in the loop"],
             ].map(([term, desc]) => (
-              <div key={term} className="grid grid-cols-[7.5rem_1fr] gap-4 py-3 border-b border-line">
+              <div key={term} className="grid grid-cols-[8.5rem_1fr] gap-4 py-3 border-b border-line">
                 <dt className="font-semibold text-ink">{term}</dt>
                 <dd className="text-ink-soft">{desc}</dd>
               </div>
@@ -162,7 +157,7 @@ export default function Hero() {
 
         {/* The sheet leans out past the grid on large screens */}
         <div className="lg:col-span-5 lg:mr-[-4vw] xl:mr-[-6vw] relative z-10">
-          <LedgerSheet />
+          <EngagementSheet />
         </div>
       </div>
     </section>

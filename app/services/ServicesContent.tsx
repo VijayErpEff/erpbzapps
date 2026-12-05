@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { MicrosoftLogo, SalesforceLogo } from "@/components/svg/PartnerLogos";
+import AgentIllustration from "@/components/svg/AgentIllustration";
 import CTABanner from "@/components/ui/CTABanner";
 import { FadeInStagger, FadeInChild } from "@/components/ui/FadeIn";
 
@@ -243,11 +244,11 @@ export default function ServicesContent() {
       <section className="pt-8 pb-section-sm">
         <div className="container-wide">
           <h1 className="text-display text-ink max-w-[18ch]">
-            Two platforms, one team that knows both.
+            Two platforms, the AI inside them, one team.
           </h1>
           <p className="text-body-lg text-muted mt-5 max-w-[58ch]">
-            Most of our work is Business Central and Salesforce: setting them up, connecting them, and keeping them
-            running. Every phase is scoped and priced before it starts.
+            Most of our work is Business Central and Salesforce: setting them up, connecting them, keeping them
+            running, and putting their AI agents to work. Every phase is scoped and priced before it starts.
           </p>
         </div>
       </section>
@@ -283,6 +284,29 @@ export default function ServicesContent() {
             );
           })}
         </FadeInStagger>
+
+        {/* AI across both platforms: one wide card under the pair */}
+        <div className="container-wide mt-5">
+          <Link href="/services/ai" className="card-hover group grid lg:grid-cols-12">
+            <div className="lg:col-span-5 h-[200px] lg:h-auto bg-wash border-b lg:border-b-0 lg:border-r border-line" aria-hidden="true">
+              <AgentIllustration />
+            </div>
+            <div className="lg:col-span-7 p-6 md:p-10 flex flex-col">
+              <p className="text-caption text-muted">Copilot, Business Central agents, Agentforce</p>
+              <h2 className="text-display-sm text-ink mt-4 group-hover:text-brand-700 transition-colors duration-fast">
+                AI and agents
+              </h2>
+              <p className="text-body text-muted mt-3 max-w-[58ch]">
+                Agents that draft orders from email, prepare vendor invoices and answer reps from your own records,
+                set up with tight permissions and a person approving the output until it has proved itself.
+              </p>
+              <span className="mt-auto pt-6 text-body font-semibold text-brand-700 inline-flex items-center gap-1.5">
+                AI services
+                <span aria-hidden="true" className="transition-transform duration-fast ease-out group-hover:translate-x-1">→</span>
+              </span>
+            </div>
+          </Link>
+        </div>
       </section>
 
       {/* Supporting services: ruled rows */}

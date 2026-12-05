@@ -307,7 +307,7 @@ const steps = [
     title: "Discover",
     duration: "Ends with a written scope and quote",
     description:
-      "We sit with the people who invoice, ship and sell, and map how money and orders actually move today. You get a written scope with fixed phases before anything is configured.",
+      "We sit with the people who invoice, ship and sell, and map how money and orders actually move today, including which steps are worth handing to an AI agent. You get a written scope with fixed phases before anything is configured.",
     visual: DiscoverVisual,
   },
   {
@@ -323,7 +323,7 @@ const steps = [
     title: "Run",
     duration: "Ongoing, with the same team",
     description:
-      "Training for each role, a first month-end close together, then support from the same people who built it, including testing Microsoft's twice-yearly updates.",
+      "Training for each role, a first month-end close together, then support from the same people who built it, including testing Microsoft's twice-yearly updates and the AI features that arrive with them.",
     visual: SupportVisual,
   },
 ];

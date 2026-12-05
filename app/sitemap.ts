@@ -8,6 +8,7 @@ const routes: { path: string; lastModified: string; changeFrequency: "weekly" | 
   { path: "/services", lastModified: "2026-03-01", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services/business-central", lastModified: "2026-03-01", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services/salesforce", lastModified: "2026-03-01", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/services/ai", lastModified: "2026-12-05", changeFrequency: "monthly", priority: 0.9 },
   { path: "/services/custom-development", lastModified: "2026-03-01", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services/integration", lastModified: "2026-03-01", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services/support", lastModified: "2026-03-01", changeFrequency: "monthly", priority: 0.8 },

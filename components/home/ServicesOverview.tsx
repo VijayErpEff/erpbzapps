@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MicrosoftLogo, SalesforceLogo } from "@/components/svg/PartnerLogos";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { FadeInStagger, FadeInChild } from "@/components/ui/FadeIn";
+import AgentIllustration from "@/components/svg/AgentIllustration";
 
 /** Business Central — dashboard with financial charts, ledger grid, Microsoft logo */
 function BCIllustration() {
@@ -134,97 +135,6 @@ function SFIllustration() {
 }
 
 /** Custom Development — IDE with real code structure and terminal */
-function DevIllustration() {
-  return (
-    <svg viewBox="0 0 320 160" fill="none" className="w-full h-full">
-      {/* Editor window */}
-      <g>
-        <rect x="20" y="14" width="200" height="132" rx="8" fill="var(--c-surface)" />
-        <rect x="20" y="14" width="200" height="132" rx="8" stroke="var(--c-line)" strokeWidth="0.5" />
-        {/* Title bar */}
-        <rect x="20" y="14" width="200" height="20" rx="8" fill="var(--c-canvas)" />
-        <rect x="20" y="28" width="200" height="6" fill="var(--c-canvas)" />
-        {/* Traffic lights */}
-        <circle cx="33" cy="24" r="3" fill="var(--c-line-strong)" />
-        <circle cx="43" cy="24" r="3" fill="var(--c-line-strong)" />
-        <circle cx="53" cy="24" r="3" fill="var(--c-line-strong)" />
-        {/* Tab */}
-        <rect x="68" y="18" width="50" height="14" rx="3" fill="var(--c-surface)" />
-        <text x="77" y="28" fontSize="4.5" fill="var(--c-ink)" fontFamily="monospace" opacity="0.6">app.tsx</text>
-        <rect x="120" y="18" width="46" height="14" rx="3" fill="transparent" />
-        <text x="128" y="28" fontSize="4.5" fill="var(--c-muted)" fontFamily="monospace" opacity="0.4">utils.ts</text>
-
-        {/* Line numbers */}
-        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => (
-          <text key={i} x="30" y={47 + i * 11} fontSize="4" fill="var(--c-line-strong)" fontFamily="monospace" textAnchor="end">
-            {i + 1}
-          </text>
-        ))}
-
-        {/* Code lines with syntax coloring */}
-        <g>
-          {/* import statement */}
-          <text x="38" y="47" fontSize="4.5" fontFamily="monospace" fill="var(--c-copper-400)" opacity="0.7">import</text>
-          <text x="60" y="47" fontSize="4.5" fontFamily="monospace" fill="var(--c-ink)" opacity="0.6">{"{ Dashboard }"}</text>
-          <text x="110" y="47" fontSize="4.5" fontFamily="monospace" fill="var(--c-copper-400)" opacity="0.7">from</text>
-          <text x="125" y="47" fontSize="4.5" fontFamily="monospace" fill="var(--c-brand-300)">{`'@/components'`}</text>
-
-          <text x="38" y="58" fontSize="4.5" fontFamily="monospace" fill="var(--c-copper-400)" opacity="0.7">import</text>
-          <text x="60" y="58" fontSize="4.5" fontFamily="monospace" fill="var(--c-ink)" opacity="0.6">{"{ useERP }"}</text>
-          <text x="103" y="58" fontSize="4.5" fontFamily="monospace" fill="var(--c-copper-400)" opacity="0.7">from</text>
-          <text x="118" y="58" fontSize="4.5" fontFamily="monospace" fill="var(--c-brand-300)">{`'@/hooks'`}</text>
-        </g>
-
-        <g>
-          {/* Empty line 3 */}
-          {/* Function */}
-          <text x="38" y="80" fontSize="4.5" fontFamily="monospace" fill="var(--c-brand-500)" opacity="0.7">export default</text>
-          <text x="92" y="80" fontSize="4.5" fontFamily="monospace" fill="var(--c-danger)" opacity="0.6">function</text>
-          <text x="122" y="80" fontSize="4.5" fontFamily="monospace" fill="var(--c-ink)" opacity="0.7">App() {"{"}</text>
-
-          <text x="44" y="91" fontSize="4.5" fontFamily="monospace" fill="var(--c-brand-500)" opacity="0.6">const</text>
-          <text x="64" y="91" fontSize="4.5" fontFamily="monospace" fill="var(--c-ink)" opacity="0.6">data = </text>
-          <text x="90" y="91" fontSize="4.5" fontFamily="monospace" fill="var(--c-danger)" opacity="0.5">useERP</text>
-          <text x="112" y="91" fontSize="4.5" fontFamily="monospace" fill="var(--c-ink)" opacity="0.5">(config)</text>
-
-          <text x="44" y="102" fontSize="4.5" fontFamily="monospace" fill="var(--c-copper-400)" opacity="0.6">return</text>
-          <text x="67" y="102" fontSize="4.5" fontFamily="monospace" fill="var(--c-ink)" opacity="0.5">{"<Dashboard"}</text>
-          <text x="107" y="102" fontSize="4.5" fontFamily="monospace" fill="var(--c-brand-300)" opacity="0.5">data=</text>
-          <text x="122" y="102" fontSize="4.5" fontFamily="monospace" fill="var(--c-ink)" opacity="0.5">{"{data} />"}</text>
-
-          <text x="38" y="113" fontSize="4.5" fontFamily="monospace" fill="var(--c-ink)" opacity="0.5">{"}"}</text>
-        </g>
-
-        {/* Cursor blink — DELETED (infinite loop) */}
-      </g>
-
-      {/* Terminal panel */}
-      <g>
-        <rect x="232" y="14" width="68" height="132" rx="8" fill="var(--c-ink)" />
-        {/* Terminal header */}
-        <text x="242" y="30" fontSize="4.5" fontWeight="600" fill="var(--c-surface)" fontFamily="monospace" opacity="0.4">Terminal</text>
-        {/* Terminal output */}
-        <text x="240" y="48" fontSize="4" fill="var(--c-brand-300)" fontFamily="monospace" opacity="0.6">$</text>
-        <text x="248" y="48" fontSize="4" fill="var(--c-surface)" fontFamily="monospace" opacity="0.4">npm run dev</text>
-        <text x="240" y="60" fontSize="3.5" fill="var(--c-brand-300)" fontFamily="monospace" opacity="0.5">
-          ✓ Ready in 1.2s
-        </text>
-        <text x="240" y="72" fontSize="3.5" fill="var(--c-muted)" fontFamily="monospace" opacity="0.3">
-          localhost:3000
-        </text>
-
-        {/* Build output lines */}
-        {[0, 1, 2, 3].map(i => (
-          <rect key={i} x="240" y={84 + i * 10} width={40 - i * 6} height="3" rx="1.5"
-            fill="var(--c-brand-300)" opacity={0.15 - i * 0.03} />
-        ))}
-
-        {/* Blinking cursor — DELETED (infinite loop) */}
-      </g>
-    </svg>
-  );
-}
-
 const services = [
   {
     title: "Business Central",
@@ -247,18 +157,23 @@ const services = [
     wide: false,
   },
   {
-    title: "Custom development",
+    title: "AI and agents",
     mark: null,
     description:
-      "AL extensions for Business Central and Apex for Salesforce when configuration runs out. Written to pass AppSource rules, even for private apps.",
-    illustration: DevIllustration,
-    href: "/services/custom-development",
+      "Copilot and the Sales Order and Payables agents in Business Central, Agentforce in Salesforce, and custom agents when the built-in ones don't fit. We start with one process, keep a person approving the output, and widen it once the numbers hold up.",
+    illustration: AgentIllustration,
+    href: "/services/ai",
     span: "lg:col-span-12",
     wide: true,
   },
 ];
 
 const alsoLinks = [
+  {
+    title: "Custom development",
+    description: "AL extensions and Apex when configuration runs out, written to AppSource rules even for private apps.",
+    href: "/services/custom-development",
+  },
   {
     title: "Integration",
     description: "Business Central to Salesforce, e-commerce, payroll, or the system nobody else will touch.",
@@ -276,8 +191,8 @@ export default function ServicesOverview() {
     <section className="mt-section py-section bg-wash border-y border-line" aria-labelledby="services-title">
       <div className="container-wide">
         <SectionHeading
-          title={<span id="services-title">Most of our work is one of three things.</span>}
-          subtitle="Getting Business Central right, making Salesforce useful to the people selling, and writing the code that fills the gaps between them."
+          title={<span id="services-title">Three practices, one team.</span>}
+          subtitle="Business Central, Salesforce, and the AI now built into both, handled by the same people so nothing falls between them."
         />
 
         <FadeInStagger className="grid gap-5 lg:grid-cols-12">
@@ -319,7 +234,7 @@ export default function ServicesOverview() {
           })}
         </FadeInStagger>
 
-        <ul className="mt-10 grid gap-x-10 md:grid-cols-2 border-t border-ink">
+        <ul className="mt-10 grid gap-x-10 md:grid-cols-3 border-t border-ink">
           {alsoLinks.map((l) => (
             <li key={l.href} className="border-b border-line">
               <Link

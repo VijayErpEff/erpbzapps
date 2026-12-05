@@ -13,7 +13,7 @@ const commitments = [
   },
   {
     title: "Your data stays yours",
-    body: "Your Business Central and Salesforce tenants, your records, your configuration. We document what we set up so your team understands it.",
+    body: "Your Business Central and Salesforce tenants, your records, your configuration. AI features run inside those tenants, with permissions you approve. We document what we set up so your team understands it.",
   },
 ];
 

@@ -1,8 +1,8 @@
 export const SITE_NAME = "ERP Biz Apps";
 export const SITE_LEGAL_NAME = "ERP Business Apps, LLC";
-export const SITE_TAGLINE = "Business Central and Salesforce, set up by people who know the ledger.";
+export const SITE_TAGLINE = "Business Central and Salesforce consulting, and the AI now built into both.";
 export const SITE_DESCRIPTION =
-  "ERP Biz Apps implements Microsoft Dynamics 365 Business Central and Salesforce for small and mid-size companies, and builds Business Central apps for prepayments and Salesforce sync.";
+  "ERP Biz Apps is a consulting team for Microsoft Dynamics 365 Business Central and Salesforce. We implement and fix both, connect them, and put their AI to work: Copilot and agents in Business Central, Agentforce in Salesforce, and custom agents on your own data.";
 
 export const CONTACT_EMAIL = "info@erpbizapps.com";
 export const CONTACT_PHONE = "(571) 439-6243";
@@ -33,6 +33,7 @@ export const PRODUCTS = [
 export const SERVICE_LINKS = [
   { label: "Business Central", href: "/services/business-central" },
   { label: "Salesforce", href: "/services/salesforce" },
+  { label: "AI and agents", href: "/services/ai" },
   { label: "Custom development", href: "/services/custom-development" },
   { label: "Integration", href: "/services/integration" },
   { label: "Support & managed services", href: "/services/support" },
@@ -53,6 +54,7 @@ export const NAV_LINKS = [
 export const SERVICE_INTERESTS = [
   "Microsoft Dynamics 365 Business Central",
   "Salesforce Solutions",
+  "AI: Copilot, agents and Agentforce",
   "Custom Application Development",
   "Integration Services",
   "Support & Managed Services",
