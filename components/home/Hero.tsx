@@ -102,9 +102,9 @@ export default function Hero() {
       <div className="container-wide grid gap-y-8 pt-9 pb-12 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-0 lg:pt-20 lg:pb-24">
         <h1
           id="hero-title"
-          className="text-headline sm:text-display lg:text-display-xl lg:col-span-5 lg:row-start-1 lg:self-end max-w-[16ch] lg:max-w-[13ch]"
+          className="text-headline sm:text-display lg:text-display-xl lg:col-span-5 lg:row-start-1 lg:self-end max-w-[18ch] lg:max-w-[14ch]"
         >
-          Business Central and Salesforce consultants
+          Business Central and Salesforce, working as one system
         </h1>
 
         <div className="rounded-md border border-brand-700 bg-brand-900/40 p-4 sm:p-8 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center lg:-mr-[3vw]">
@@ -113,8 +113,9 @@ export default function Hero() {
 
         <div className="lg:col-span-5 lg:row-start-2 lg:pt-6">
           <p className="text-body-lg text-brand-200 max-w-[46ch]">
-            We move companies onto Business Central, connect it to Salesforce, and set up the Copilot and agent
-            features that are ready for real work.
+            We&apos;re a Florida consulting team that also writes the code. We move companies off GP, NAV and
+            QuickBooks, connect Business Central to Salesforce so sales and finance see the same customer, and put
+            Copilot to work where it holds up.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Button href="/contact" variant="mark" size="lg">
