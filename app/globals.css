@@ -387,3 +387,51 @@
     display: none !important;
   }
 }
+
+/* Hero work map: connector lines with a marker travelling along them. */
+.flow-line {
+  position: relative;
+  display: inline-block;
+  width: 3.25rem;
+  height: 0.75rem;
+  flex: none;
+}
+.flow-line::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  border-top: 1px dashed oklch(var(--brand-400));
+}
+.flow-head {
+  position: absolute;
+  top: 50%;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-top: 1.5px solid oklch(var(--brand-300));
+  border-right: 1.5px solid oklch(var(--brand-300));
+}
+.flow-head[data-on="false"] { display: none; }
+.flow-head--right { right: 0; transform: translateY(-50%) rotate(45deg); }
+.flow-head--left { left: 0; transform: translateY(-50%) rotate(-135deg); }
+.flow-dot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-top: -0.1875rem;
+  border-radius: 999px;
+  background: oklch(var(--mark));
+  opacity: 0;
+  animation: flow-run 3.2s cubic-bezier(0.65, 0, 0.35, 1) var(--flow-delay, 0ms) infinite;
+}
+.flow-dot--left { animation-direction: reverse; animation-delay: calc(var(--flow-delay, 0ms) + 1.6s); }
+@keyframes flow-run {
+  0% { transform: translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  40% { transform: translateX(2.875rem); opacity: 1; }
+  50%, 100% { transform: translateX(2.875rem); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-dot { animation: none; opacity: 0; }
+}
