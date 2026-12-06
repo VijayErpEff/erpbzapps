@@ -1,135 +1,111 @@
 import Button from "@/components/ui/Button";
+import MediaStage from "@/components/ui/MediaStage";
+import { SyncScene } from "@/components/home/Scenes";
 import { CONTACT_PHONE, CONTACT_PHONE_E164, CTA_LABEL } from "@/lib/constants";
+import { VIDEOS } from "@/lib/videos";
 
-/*
- * The hero draws the work itself: data moving into Business Central, records syncing
- * with Salesforce, and an agent drafting a document for review. Every label is a real
- * object or feature (record pairs come from our Salesforce Integration app). No figures.
- */
+/** Curved clip shapes in objectBoundingBox units, so they scale with any frame. */
+export function ShapeDefs() {
+  return (
+    <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="clip-wave-left" clipPathUnits="objectBoundingBox">
+          <path d="M0.14,0 H1 V1 H0.05 C0.15,0.82 0.01,0.66 0.08,0.48 C0.15,0.3 0.03,0.16 0.14,0 Z" />
+        </clipPath>
+        <clipPath id="clip-wave-bottom" clipPathUnits="objectBoundingBox">
+          <path d="M0,0 H1 V0.9 C0.82,1 0.66,0.84 0.48,0.92 C0.3,1 0.14,0.88 0,0.95 Z" />
+        </clipPath>
+      </defs>
+    </svg>
+  );
+}
 
-type Dir = "both" | "right" | "left";
-const pairs: { bc: string; sf: string; dir: Dir }[] = [
-  { bc: "Customer", sf: "Account", dir: "both" },
-  { bc: "Contact", sf: "Contact", dir: "both" },
-  { bc: "Item", sf: "Product", dir: "right" },
-  { bc: "Credit limit and balance", sf: "Account fields", dir: "right" },
-  { bc: "Posted invoice", sf: "Invoice and payment status", dir: "right" },
-  { bc: "Sales order", sf: "Won opportunity", dir: "left" },
+/** Soft wavy lines behind the hero text. Static, low contrast. */
+function HeroLines() {
+  return (
+    <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" strokeWidth="1.5">
+        <path d="M-40 560 C 200 470, 360 640, 620 540 S 1060 420, 1480 520" className="stroke-brand-600" opacity="0.55" />
+        <path d="M-40 620 C 240 540, 420 700, 680 600 S 1100 500, 1480 590" className="stroke-brand-700" opacity="0.8" />
+        <path d="M-40 500 C 180 420, 380 560, 600 470 S 1020 360, 1480 450" className="stroke-mark" opacity="0.18" />
+        <path d="M-40 140 C 220 60, 420 200, 640 110 S 1080 20, 1480 100" className="stroke-brand-700" opacity="0.7" />
+      </g>
+    </svg>
+  );
+}
+
+const platforms = [
+  "Dynamics 365 Business Central",
+  "Copilot and agents",
+  "Salesforce Sales Cloud",
+  "Service Cloud",
+  "Agentforce",
+  "Shopify Connector",
+  "EDI",
 ];
-
-const dirLabel: Record<Dir, string> = {
-  both: "syncs both ways with",
-  right: "sends to",
-  left: "is created from",
-};
-
-function Connector({ dir, delay }: { dir: Dir; delay: number }) {
-  return (
-    <span className="flow-line" aria-hidden="true" style={{ ["--flow-delay" as string]: `${delay}ms` }}>
-      {dir !== "left" && <span className="flow-dot flow-dot--right" />}
-      {dir !== "right" && <span className="flow-dot flow-dot--left" />}
-      <span className="flow-head flow-head--right" data-on={dir !== "left"} />
-      <span className="flow-head flow-head--left" data-on={dir !== "right"} />
-    </span>
-  );
-}
-
-function Band({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="grid gap-2 py-4 sm:py-5 border-t border-brand-700 first:border-t-0 first:pt-0 sm:grid-cols-[5.5rem_1fr] sm:gap-5">
-      <p className="text-caption font-semibold text-mark">{label}</p>
-      <div>{children}</div>
-    </div>
-  );
-}
-
-function WorkMap() {
-  return (
-    <figure className="text-canvas">
-
-      <Band label="Move in">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-body">
-          <span className="text-brand-200">Dynamics GP</span>
-          <span className="text-brand-400" aria-hidden="true">·</span>
-          <span className="text-brand-200">NAV</span>
-          <span className="text-brand-400" aria-hidden="true">·</span>
-          <span className="text-brand-200">QuickBooks</span>
-          <Connector dir="right" delay={0} />
-          <span className="font-semibold">Business Central</span>
-        </p>
-      </Band>
-
-      <Band label="Connect">
-        <div className="grid grid-cols-[1fr_auto_1fr] gap-x-3 text-caption sm:text-body">
-          <p className="pb-2 font-semibold">Business Central</p>
-          <span />
-          <p className="pb-2 font-semibold text-right">Salesforce</p>
-          {pairs.map((p, i) => (
-            <div key={p.bc} className="contents">
-              <span className="py-1.5 border-t border-brand-700 text-brand-100">{p.bc}</span>
-              <span className="flex items-center border-t border-brand-700">
-                <Connector dir={p.dir} delay={300 + i * 260} />
-                <span className="sr-only">{dirLabel[p.dir]}</span>
-              </span>
-              <span className="py-1.5 border-t border-brand-700 text-brand-100 text-right">{p.sf}</span>
-            </div>
-          ))}
-        </div>
-      </Band>
-
-      <Band label="Automate">
-        <p className="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-body">
-          <span className="text-brand-200">Order email</span>
-          <Connector dir="right" delay={1900} />
-          <span className="font-semibold">Sales Order Agent</span>
-          <span className="inline-flex items-center gap-3 whitespace-nowrap">
-            <Connector dir="right" delay={2200} />
-            <span className="text-brand-200">Draft order for review</span>
-          </span>
-        </p>
-      </Band>
-      <figcaption className="sr-only">
-        What we do: move companies from Dynamics GP, NAV or QuickBooks into Business Central, sync Business Central
-        with Salesforce, and set up agents that draft documents for people to review.
-      </figcaption>
-    </figure>
-  );
-}
 
 export default function Hero() {
   return (
-    <section className="mt-16 bg-brand-800 text-canvas overflow-x-clip" aria-labelledby="hero-title">
-      <div className="container-wide grid gap-y-8 pt-9 pb-12 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-0 lg:pt-20 lg:pb-24">
-        <h1
-          id="hero-title"
-          className="text-headline sm:text-display lg:text-display-xl lg:col-span-5 lg:row-start-1 lg:self-end max-w-[18ch] lg:max-w-[14ch]"
-        >
-          Business Central and Salesforce, working as one system
-        </h1>
+    <>
+      <section className="relative mt-16 lg:mt-36 lg:px-6" aria-labelledby="hero-title">
+        <ShapeDefs />
+        {/* The panel: full-bleed on phones, an inset rounded block on desktop that the clip breaks out of */}
+        <div className="relative bg-brand-800 text-canvas lg:rounded-[2.5rem]">
+          <div className="absolute inset-0 overflow-hidden lg:rounded-[2.5rem]" aria-hidden="true">
+            <HeroLines />
+          </div>
 
-        <div className="rounded-md border border-brand-700 bg-brand-900/40 p-4 sm:p-8 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center lg:-mr-[3vw]">
-          <WorkMap />
-        </div>
+          <MediaStage
+            video={VIDEOS.conveyor}
+            priority
+            label="Illustration with sample data: an opportunity is marked Closed Won in Salesforce, the Sales Order Agent drafts the order in Business Central, it is released and invoiced, and the invoice status appears back in Salesforce."
+            controlClassName="bottom-14 left-3 lg:bottom-4 lg:left-4"
+            className="h-[420px] sm:h-[520px] lg:absolute lg:-top-12 lg:bottom-10 lg:right-10 lg:h-auto lg:w-[52%]"
+            videoClassName="clip-wave-bottom lg:[clip-path:none] lg:rounded-[2rem] lg:shadow-elevated"
+          >
+            <SyncScene />
+          </MediaStage>
 
-        <div className="lg:col-span-5 lg:row-start-2 lg:pt-6">
-          <p className="text-body-lg text-brand-200 max-w-[46ch]">
-            We&apos;re a Florida consulting team that also writes the code. We move companies off GP, NAV and
-            QuickBooks, connect Business Central to Salesforce so sales and finance see the same customer, and put
-            Copilot to work where it holds up.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <Button href="/contact" variant="mark" size="lg">
-              {CTA_LABEL}
-            </Button>
-            <a
-              href={`tel:${CONTACT_PHONE_E164}`}
-              className="inline-flex min-h-[44px] items-center text-body font-semibold tabular underline decoration-brand-400 underline-offset-4 hover:decoration-canvas focus-visible:outline-mark"
-            >
-              or call {CONTACT_PHONE}
-            </a>
+          <div className="container-wide relative pb-14 pt-6 lg:flex lg:min-h-[640px] lg:items-center lg:py-20">
+            <div className="lg:w-[40%]">
+              <h1 id="hero-title" className="text-display lg:text-display-xl max-w-[16ch]">
+                Business Central and Salesforce, working as one system
+              </h1>
+              <p className="mt-5 max-w-[46ch] text-body-lg text-brand-200">
+                We&apos;re a Florida consulting team that also writes the code. We move companies off GP, NAV and
+                QuickBooks, connect Business Central to Salesforce so sales and finance see the same customer, and put
+                Copilot to work where it holds up.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <Button href="/contact" variant="mark" size="lg">
+                  {CTA_LABEL}
+                </Button>
+                <a
+                  href={`tel:${CONTACT_PHONE_E164}`}
+                  className="inline-flex min-h-[44px] items-center text-body font-semibold tabular underline decoration-brand-400 underline-offset-4 hover:decoration-canvas focus-visible:outline-mark"
+                >
+                  or call {CONTACT_PHONE}
+                </a>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* What we work in: plain names, no logos (no partnership is implied) */}
+      <section className="container-wide py-10 lg:py-12" aria-labelledby="platforms-title">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-10">
+          <h2 id="platforms-title" className="flex-none text-title text-ink">Platforms we work in</h2>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-body text-ink-soft">
+            {platforms.map((p, i) => (
+              <li key={p} className="flex items-center gap-6">
+                {i > 0 && <span className="h-1 w-1 rounded-full bg-brand-400" aria-hidden="true" />}
+                <span className={i === 0 ? "font-semibold text-ink" : ""}>{p}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
   );
 }

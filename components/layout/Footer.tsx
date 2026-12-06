@@ -35,7 +35,7 @@ const legal = [
   { label: "Privacy", href: "/privacy-policy" },
   { label: "Terms of service", href: "/terms-of-service" },
   { label: "App license (EULA)", href: "/eula" },
-  { label: "Photo credits", href: "/credits" },
+  { label: "Photo and video credits", href: "/credits" },
 ];
 
 const linkCls =
