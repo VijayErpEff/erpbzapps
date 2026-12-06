@@ -437,12 +437,10 @@
 }
 
 /* ---------- Homepage media: curved frames and animated overlays ---------- */
-.clip-wave-bottom { clip-path: url(#clip-wave-bottom); }
 .clip-arch { border-radius: 999px 999px 1.25rem 1.25rem; }
 .clip-leaf { border-radius: 7rem 1.25rem 7rem 1.25rem; }
 .clip-leaf-r { border-radius: 1.25rem 7rem 1.25rem 7rem; }
 @media (min-width: 1024px) {
-  .lg-clip-wave-left { clip-path: url(#clip-wave-left); }
   .clip-arch { border-radius: 999px 999px 1.5rem 1.5rem; }
   .clip-leaf { border-radius: 10rem 1.5rem 10rem 1.5rem; }
   .clip-leaf-r { border-radius: 1.5rem 10rem 1.5rem 10rem; }
@@ -456,43 +454,14 @@
 .flow-line--light .flow-head { border-color: oklch(var(--brand-600)); }
 .flow-line--light .flow-dot { background: oklch(var(--brand-600)); }
 
-/* Hero sync scene: one 12s loop. Base styles are the end state (used when motion is off). */
-.scene { --sc: 12s; }
-.sc-track { fill: none; stroke: oklch(var(--mark)); stroke-width: 1.5; stroke-dasharray: 4 5; vector-effect: non-scaling-stroke; opacity: 0.9; }
-.sc-dot { fill: none; stroke: oklch(var(--mark)); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 0.01 200; vector-effect: non-scaling-stroke; opacity: 0; }
-.sc-stage-a, .sc-st1, .sc-st2, .sc-inv-a { opacity: 0; }
-
-.scene .sc-dot1 { animation: sc-dot1 var(--sc) linear infinite; }
-.scene .sc-dot2 { animation: sc-dot2 var(--sc) linear infinite; }
-.scene .sc-stage-a { animation: sc-out15 var(--sc) infinite; }
-.scene .sc-stage-b { animation: sc-in15 var(--sc) infinite; }
-.scene .sc-st1 { animation: sc-st1 var(--sc) infinite; }
-.scene .sc-st2 { animation: sc-st2 var(--sc) infinite; }
-.scene .sc-st3 { animation: sc-st3 var(--sc) infinite; }
-.scene .sc-line1 { animation: sc-line1 var(--sc) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) infinite; }
-.scene .sc-line2 { animation: sc-line2 var(--sc) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) infinite; }
-.scene .sc-line3 { animation: sc-line3 var(--sc) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) infinite; }
-.scene .sc-inv-a { animation: sc-out86 var(--sc) infinite; }
-.scene .sc-inv-b { animation: sc-in86 var(--sc) infinite; }
-
-@keyframes sc-dot1 { 0%, 18% { stroke-dashoffset: 0; opacity: 0; } 19%, 31% { opacity: 1; } 32% { stroke-dashoffset: -100; opacity: 0; } 100% { stroke-dashoffset: -100; opacity: 0; } }
-@keyframes sc-dot2 { 0%, 70% { stroke-dashoffset: -100; opacity: 0; } 71%, 83% { opacity: 1; } 84% { stroke-dashoffset: 0; opacity: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes sc-out15 { 0%, 14% { opacity: 1; } 17%, 97% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes sc-in15 { 0%, 14% { opacity: 0; } 17%, 97% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes sc-st1 { 0%, 32% { opacity: 0; } 35%, 53% { opacity: 1; } 56%, 100% { opacity: 0; } }
-@keyframes sc-st2 { 0%, 53% { opacity: 0; } 56%, 66% { opacity: 1; } 69%, 100% { opacity: 0; } }
-@keyframes sc-st3 { 0%, 66% { opacity: 0; } 69%, 96% { opacity: 1; } 99%, 100% { opacity: 0; } }
-@keyframes sc-line1 { 0%, 33% { opacity: 0; transform: translateY(6px); } 36%, 96% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
-@keyframes sc-line2 { 0%, 37% { opacity: 0; transform: translateY(6px); } 40%, 96% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
-@keyframes sc-line3 { 0%, 41% { opacity: 0; transform: translateY(6px); } 44%, 96% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
-@keyframes sc-out86 { 0%, 85% { opacity: 1; } 88%, 97% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes sc-in86 { 0%, 85% { opacity: 0; } 88%, 97% { opacity: 1; } 100% { opacity: 0; } }
-
 /* Row overlays: items fade up in a rolling stagger (delay set inline). */
 .tick { animation: tick 7.2s cubic-bezier(0.22, 1, 0.36, 1) infinite backwards; }
 @keyframes tick { 0% { opacity: 0.2; transform: translateY(4px); } 6%, 80% { opacity: 1; transform: none; } 92%, 100% { opacity: 0.2; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .scene *, .tick { animation: none !important; }
-  .sc-stage-a, .sc-st1, .sc-st2, .sc-inv-a, .sc-dot { opacity: 0 !important; }
+  .tick, .reel-bar { animation: none !important; }
 }
+
+/* Hero reel progress bar */
+.reel-bar { animation: reel-bar linear forwards; transform: scaleX(0); }
+@keyframes reel-bar { to { transform: scaleX(1); } }

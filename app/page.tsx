@@ -232,7 +232,7 @@ export default function Home() {
           <div className="max-w-[60ch] space-y-5 text-body-lg text-ink-soft lg:col-span-7">
             <p>
               There&apos;s no hand-off between the consultant who learns how your business runs and the developer who
-              builds the extension. It&apos;s the same small team, so the details you explain once don&apos;t get lost
+              builds the extension. It&apos;s the same team, so the details you explain once don&apos;t get lost
               on the way to the code.
             </p>
             <p>

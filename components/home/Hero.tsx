@@ -1,38 +1,22 @@
-import Button from "@/components/ui/Button";
-import MediaStage from "@/components/ui/MediaStage";
-import { SyncScene } from "@/components/home/Scenes";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { CONTACT_PHONE, CONTACT_PHONE_E164, CTA_LABEL } from "@/lib/constants";
 import { VIDEOS } from "@/lib/videos";
 
-/** Curved clip shapes in objectBoundingBox units, so they scale with any frame. */
-export function ShapeDefs() {
-  return (
-    <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
-      <defs>
-        <clipPath id="clip-wave-left" clipPathUnits="objectBoundingBox">
-          <path d="M0.14,0 H1 V1 H0.05 C0.15,0.82 0.01,0.66 0.08,0.48 C0.15,0.3 0.03,0.16 0.14,0 Z" />
-        </clipPath>
-        <clipPath id="clip-wave-bottom" clipPathUnits="objectBoundingBox">
-          <path d="M0,0 H1 V0.9 C0.82,1 0.66,0.84 0.48,0.92 C0.3,1 0.14,0.88 0,0.95 Z" />
-        </clipPath>
-      </defs>
-    </svg>
-  );
-}
-
-/** Soft wavy lines behind the hero text. Static, low contrast. */
-function HeroLines() {
-  return (
-    <svg className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g fill="none" strokeWidth="1.5">
-        <path d="M-40 560 C 200 470, 360 640, 620 540 S 1060 420, 1480 520" className="stroke-brand-600" opacity="0.55" />
-        <path d="M-40 620 C 240 540, 420 700, 680 600 S 1100 500, 1480 590" className="stroke-brand-700" opacity="0.8" />
-        <path d="M-40 500 C 180 420, 380 560, 600 470 S 1020 360, 1480 450" className="stroke-mark" opacity="0.18" />
-        <path d="M-40 140 C 220 60, 420 200, 640 110 S 1080 20, 1480 100" className="stroke-brand-700" opacity="0.7" />
-      </g>
-    </svg>
-  );
-}
+/*
+ * Full-bleed hero: four stock clips crossfading behind the headline, one per part of the
+ * work (orders, finance, production, sales). Only the visible clip plays. A pause control
+ * covers WCAG 2.2.2; under prefers-reduced-motion the first poster frame stays still.
+ */
+const reel = [
+  { video: VIDEOS.conveyor, label: "Orders" },
+  { video: VIDEOS.financeDesk, label: "Finance" },
+  { video: VIDEOS.bottling, label: "Production" },
+  { video: VIDEOS.laptops, label: "Sales" },
+];
+const SLIDE_MS = 6500;
 
 const platforms = [
   "Dynamics 365 Business Central",
@@ -45,51 +29,135 @@ const platforms = [
 ];
 
 export default function Hero() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const vids = useRef<(HTMLVideoElement | null)[]>([]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduced(mq.matches);
+    const onChange = () => setReduced(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  const running = !paused && !reduced;
+
+  useEffect(() => {
+    if (!running) return;
+    const t = window.setTimeout(() => setActive((a) => (a + 1) % reel.length), SLIDE_MS);
+    return () => window.clearTimeout(t);
+  }, [active, running]);
+
+  useEffect(() => {
+    vids.current.forEach((v, i) => {
+      if (!v) return;
+      v.muted = true;
+      if (i === active && running) {
+        v.play().catch(() => {});
+      } else {
+        v.pause();
+        if (i !== active) v.currentTime = 0;
+      }
+    });
+  }, [active, running]);
+
   return (
     <>
-      <section className="relative mt-16 lg:mt-36 lg:px-6" aria-labelledby="hero-title">
-        <ShapeDefs />
-        {/* The panel: full-bleed on phones, an inset rounded block on desktop that the clip breaks out of */}
-        <div className="relative bg-brand-800 text-canvas lg:rounded-[2.5rem]">
-          <div className="absolute inset-0 overflow-hidden lg:rounded-[2.5rem]" aria-hidden="true">
-            <HeroLines />
-          </div>
+      <section
+        className="relative mt-16 flex min-h-[calc(100svh-4rem)] flex-col justify-end overflow-hidden bg-brand-950 pt-24 text-canvas sm:pt-40 lg:h-[calc(100svh-4rem)] lg:min-h-[640px] lg:max-h-[920px] lg:pt-0"
+        aria-labelledby="hero-title"
+      >
+        {/* The reel */}
+        <div className="absolute inset-0" aria-hidden="true">
+          {reel.map((r, i) => (
+            <video
+              key={r.video.src}
+              ref={(el) => {
+                vids.current[i] = el;
+              }}
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[900ms] ease-out ${i === active ? "opacity-100" : "opacity-0"}`}
+              src={r.video.src}
+              poster={r.video.poster}
+              muted
+              loop
+              playsInline
+              preload={i === 0 ? "auto" : "metadata"}
+              tabIndex={-1}
+            />
+          ))}
+          {/* Scrim: heavy where the text sits, open where the footage is */}
+          <div className="absolute inset-0 bg-[linear-gradient(to_top,oklch(var(--brand-950)/0.96)_0%,oklch(var(--brand-950)/0.88)_55%,oklch(var(--brand-950)/0.45)_80%,oklch(var(--brand-950)/0.3)_100%)] lg:bg-[linear-gradient(to_right,oklch(var(--brand-950)/0.92)_0%,oklch(var(--brand-950)/0.7)_38%,oklch(var(--brand-950)/0.1)_70%)]" />
+        </div>
 
-          <MediaStage
-            video={VIDEOS.conveyor}
-            priority
-            label="Illustration with sample data: an opportunity is marked Closed Won in Salesforce, the Sales Order Agent drafts the order in Business Central, it is released and invoiced, and the invoice status appears back in Salesforce."
-            controlClassName="bottom-14 left-3 lg:bottom-4 lg:left-4"
-            className="h-[420px] sm:h-[520px] lg:absolute lg:-top-12 lg:bottom-10 lg:right-10 lg:h-auto lg:w-[52%]"
-            videoClassName="clip-wave-bottom lg:[clip-path:none] lg:rounded-[2rem] lg:shadow-elevated"
+        <div className="container-wide relative w-full pb-32 lg:pb-40">
+          <p className="flex items-center gap-3 text-caption font-medium text-brand-200">
+            <span className="h-px w-8 bg-mark" aria-hidden="true" />
+            <span><span className="hidden sm:inline">Microsoft Dynamics 365 </span>Business Central · Salesforce</span>
+          </p>
+          <h1
+            id="hero-title"
+            className="mt-5 max-w-[14ch] text-[clamp(2.5rem,6vw+0.75rem,5.5rem)] font-semibold leading-[1.02] tracking-[-0.03em]"
           >
-            <SyncScene />
-          </MediaStage>
-
-          <div className="container-wide relative pb-14 pt-6 lg:flex lg:min-h-[640px] lg:items-center lg:py-20">
-            <div className="lg:w-[40%]">
-              <h1 id="hero-title" className="text-display lg:text-display-xl max-w-[16ch]">
-                Business Central and Salesforce, working as one system
-              </h1>
-              <p className="mt-5 max-w-[46ch] text-body-lg text-brand-200">
-                We&apos;re a Florida consulting team that also writes the code. We move companies off GP, NAV and
-                QuickBooks, connect Business Central to Salesforce so sales and finance see the same customer, and put
-                Copilot to work where it holds up.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <Button href="/contact" variant="mark" size="lg">
-                  {CTA_LABEL}
-                </Button>
-                <a
-                  href={`tel:${CONTACT_PHONE_E164}`}
-                  className="inline-flex min-h-[44px] items-center text-body font-semibold tabular underline decoration-brand-400 underline-offset-4 hover:decoration-canvas focus-visible:outline-mark"
-                >
-                  or call {CONTACT_PHONE}
-                </a>
-              </div>
-            </div>
+            One system for finance, operations and sales
+          </h1>
+          <p className="mt-6 max-w-[48ch] text-body text-brand-100 sm:text-body-lg">
+            Business Central and Salesforce implementation, integration and AI for growing companies across the United
+            States, delivered start to finish by one team.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <Link
+              href="/contact"
+              className="inline-flex min-h-[52px] items-center rounded-md bg-canvas px-7 text-body font-semibold text-ink transition-colors duration-fast hover:bg-brand-100 active:bg-brand-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-mark"
+            >
+              {CTA_LABEL}
+            </Link>
+            <a
+              href={`tel:${CONTACT_PHONE_E164}`}
+              className="inline-flex min-h-[44px] items-center text-body font-medium tabular text-brand-100 underline decoration-brand-400 underline-offset-4 hover:text-canvas hover:decoration-canvas focus-visible:outline-mark"
+            >
+              or call {CONTACT_PHONE}
+            </a>
           </div>
         </div>
+
+        {/* Reel progress and pause, above the wave */}
+        {!reduced && (
+          <div className="container-wide absolute inset-x-0 bottom-14 w-full z-10 flex items-center justify-end gap-3 sm:bottom-20">
+            <ol className="flex gap-1.5" aria-label="Video clips">
+              {reel.map((r, i) => (
+                <li key={r.label} className="h-1 w-8 overflow-hidden rounded-full bg-canvas/25 sm:w-12">
+                  <span className="sr-only">{r.label}{i === active ? " (playing)" : ""}</span>
+                  <span
+                    key={i === active ? `on-${active}` : `off-${i}`}
+                    className={`block h-full origin-left bg-mark ${i < active ? "scale-x-100" : i === active ? "reel-bar" : "scale-x-0"}`}
+                    style={i === active ? { animationDuration: `${SLIDE_MS}ms`, animationPlayState: running ? "running" : "paused" } : undefined}
+                    aria-hidden="true"
+                  />
+                </li>
+              ))}
+            </ol>
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-canvas/30 text-canvas transition-colors duration-fast hover:bg-canvas/15 active:bg-canvas/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mark"
+              aria-label={paused ? "Play background video" : "Pause background video"}
+              aria-pressed={paused}
+            >
+              {paused ? (
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor" /></svg>
+              ) : (
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z" fill="currentColor" /></svg>
+              )}
+            </button>
+          </div>
+        )}
+
+        {/* Curved bottom edge */}
+        <svg className="absolute inset-x-0 bottom-0 h-12 w-full sm:h-20" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 52 C 240 8, 420 78, 720 44 C 1020 10, 1220 70, 1440 30 V80 H0 Z" className="fill-canvas" />
+        </svg>
       </section>
 
       {/* What we work in: plain names, no logos (no partnership is implied) */}
