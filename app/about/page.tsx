@@ -8,7 +8,7 @@ import { CONTACT_ADDRESS } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "ERP Business Apps, LLC is a Dunedin, Florida company that implements and supports Business Central and Salesforce, and publishes Business Central apps.",
+    "ERP Business Apps, LLC is a Middletown, Delaware company that implements and supports Business Central and Salesforce, and publishes Business Central apps.",
   alternates: { canonical: "https://erpbizapps.com/about" },
 };
 
@@ -32,7 +32,7 @@ export default function AboutPage() {
           <h1 className="lg:col-span-5 text-display-sm md:text-display text-ink max-w-[16ch]">About ERP Biz Apps</h1>
           <div className="lg:col-span-7 space-y-5 text-body-lg text-ink-soft max-w-[62ch]">
             <p>
-              ERP Business Apps, LLC is a small consulting and software company in Dunedin, Florida. We implement and
+              ERP Business Apps, LLC is a small consulting and software company in Middletown, Delaware. We implement and
               support Microsoft Dynamics 365 Business Central and Salesforce for companies in the US and Canada, most
               of them in distribution, manufacturing and food.
             </p>

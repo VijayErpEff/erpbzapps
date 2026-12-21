@@ -1,6 +1,6 @@
 export const SITE_NAME = "ERP Biz Apps";
 export const SITE_LEGAL_NAME = "ERP Business Apps, LLC";
-export const SITE_TAGLINE = "Business Central and Salesforce consulting from Dunedin, Florida.";
+export const SITE_TAGLINE = "Business Central and Salesforce consulting from Middletown, Delaware.";
 export const SITE_DESCRIPTION =
   "ERP Biz Apps implements and supports Microsoft Dynamics 365 Business Central and Salesforce for distributors, manufacturers and food companies, connects the two, and builds Business Central apps.";
 
@@ -9,8 +9,8 @@ export const CONTACT_PHONE = "(571) 439-6243";
 export const CONTACT_PHONE_E164 = "+15714396243";
 export const SUPPORT_EMAIL = "support@erpbizapps.com";
 export const PRIVACY_EMAIL = "privacy@erpbizapps.com";
-export const CONTACT_LOCATION = "Dunedin, Florida. Working with clients across the US and Canada.";
-export const CONTACT_ADDRESS = "1497 Main Street #315, Dunedin, FL 34698";
+export const CONTACT_LOCATION = "Middletown, Delaware. Working with clients across the US and Canada.";
+export const CONTACT_ADDRESS = "352 Dillon Cir, Middletown, DE 19709";
 /* One call to action, used everywhere. */
 export const CTA_LABEL = "Book a 30-minute call";
 

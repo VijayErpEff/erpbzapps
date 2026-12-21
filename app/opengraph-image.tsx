@@ -40,7 +40,7 @@ export default function Image() {
             <span>Business Central and Salesforce consultants</span>
           </div>
           <div style={{ fontSize: 28, color: C.sub, marginTop: 28 }}>
-            Implementation, migration and support · Dunedin, Florida · erpbizapps.com
+            Implementation, migration and support · Middletown, Delaware · erpbizapps.com
           </div>
         </div>
       </div>

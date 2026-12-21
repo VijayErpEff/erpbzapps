@@ -3,7 +3,7 @@
 register: brand
 
 ## What this is
-Marketing site for **ERP Business Apps, LLC** (Dunedin, FL). **Consulting is the main
+Marketing site for **ERP Business Apps, LLC** (Middletown, DE). **Consulting is the main
 focus**; the apps are secondary and must not lead the homepage.
 
 1. **Consulting (lead)**: implementation, customization, integration and support for
