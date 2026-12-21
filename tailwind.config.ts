@@ -1,5 +1,14 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * Every color resolves to a CSS variable defined in app/globals.css.
+ * Variables hold raw OKLCH channels ("L C H") so Tailwind's /<alpha> modifiers work.
+ */
+const tone = (name: string) => `oklch(var(--${name}) / <alpha-value>)`;
+
+const ramp = (prefix: string, steps: number[]) =>
+  Object.fromEntries(steps.map((s) => [s, tone(`${prefix}-${s}`)]));
+
 const config: Config = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,111 +18,79 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        apple: {
-          blue: "#0071e3",
-          "blue-hover": "#0077ED",
-          "blue-dark": "#2997ff",
-          black: "#1d1d1f",
-          gray: {
-            DEFAULT: "#86868b",
-            light: "#f5f5f7",
-            mid: "#d2d2d7",
-            dark: "#424245",
-          },
-          white: "#fbfbfd",
-        },
-        brand: {
-          50: "#eef4ff",
-          100: "#d9e5ff",
-          200: "#bbd2ff",
-          300: "#8db5ff",
-          400: "#588bff",
-          500: "#2563eb",
-          600: "#1a4fd4",
-          700: "#143fad",
-          800: "#16358d",
-          900: "#0f2557",
-          950: "#0a1a3d",
-        },
-        teal: {
-          400: "#2dd4bf",
-          500: "#14b8a6",
-          600: "#0d9488",
-        },
-        // Official partner colors
-        ms: {
-          red: "#F25022",
-          green: "#7FBA00",
-          blue: "#00A4EF",
-          yellow: "#FFB900",
-        },
-        sf: {
-          blue: "#00A1E0",
-          dark: "#032D60",
-          cloud: "#1798C1",
-        },
+        brand: ramp("brand", [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]),
+        copper: ramp("copper", [100, 400, 500, 600]),
+        mark: { DEFAULT: tone("mark"), strong: tone("mark-strong") },
+        canvas: tone("canvas"),
+        surface: tone("surface"),
+        wash: tone("wash"),
+        line: { DEFAULT: tone("line"), strong: tone("line-strong") },
+        muted: tone("muted"),
+        "ink-soft": tone("ink-soft"),
+        ink: tone("ink"),
+        success: tone("success"),
+        warning: tone("warning"),
+        danger: tone("danger"),
       },
       fontFamily: {
-        sans: [
-          "Inter",
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "Segoe UI",
-          "Roboto",
-          "sans-serif",
-        ],
+        sans: ["var(--font-text)", "ui-sans-serif", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-text)", "Arial", "sans-serif"],
       },
+      /* Modular scale, ~1.25 between text steps, wider jumps for display. */
       fontSize: {
-        "display-xl": ["clamp(2.75rem, 5.5vw, 4.5rem)", { lineHeight: "1.05", letterSpacing: "-0.03em", fontWeight: "700" }],
-        "display": ["clamp(2.25rem, 4vw, 3.5rem)", { lineHeight: "1.08", letterSpacing: "-0.025em", fontWeight: "700" }],
-        "display-sm": ["clamp(1.75rem, 3vw, 2.5rem)", { lineHeight: "1.12", letterSpacing: "-0.02em", fontWeight: "600" }],
-        "headline": ["clamp(1.25rem, 2vw, 1.5rem)", { lineHeight: "1.25", letterSpacing: "-0.015em", fontWeight: "600" }],
-        "title": ["1.125rem", { lineHeight: "1.35", letterSpacing: "-0.01em", fontWeight: "600" }],
-        "body-lg": ["1.125rem", { lineHeight: "1.6", fontWeight: "400" }],
-        "body": ["0.9375rem", { lineHeight: "1.6", fontWeight: "400" }],
-        "caption": ["0.8125rem", { lineHeight: "1.5", fontWeight: "400" }],
+        "display-xl": ["clamp(2.5rem, 3.4vw + 1.25rem, 4.75rem)", { lineHeight: "1.02", letterSpacing: "-0.03em", fontWeight: "800" }],
+        display: ["clamp(2.125rem, 2.4vw + 1.1rem, 3.5rem)", { lineHeight: "1.05", letterSpacing: "-0.025em", fontWeight: "800" }],
+        "display-sm": ["clamp(1.75rem, 1.5vw + 1.1rem, 2.5rem)", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "750" }],
+        headline: ["clamp(1.3125rem, 0.6vw + 1.1rem, 1.625rem)", { lineHeight: "1.2", letterSpacing: "-0.012em", fontWeight: "700" }],
+        title: ["1.25rem", { lineHeight: "1.3", letterSpacing: "-0.008em", fontWeight: "650" }],
+        "body-lg": ["1.1875rem", { lineHeight: "1.6", fontWeight: "400" }],
+        body: ["1rem", { lineHeight: "1.62", fontWeight: "400" }],
+        caption: ["0.875rem", { lineHeight: "1.5", fontWeight: "400" }],
+        micro: ["0.75rem", { lineHeight: "1.4", fontWeight: "500" }],
       },
       spacing: {
-        "section": "clamp(4rem, 8vw, 6.5rem)",
-        "section-sm": "clamp(2.5rem, 5vw, 4rem)",
+        section: "clamp(4.5rem, 9vw, 8rem)",
+        "section-sm": "clamp(3rem, 6vw, 4.5rem)",
       },
       maxWidth: {
-        "container": "1080px",
-        "narrow": "640px",
-        "wide": "1280px",
+        container: "1120px",
+        narrow: "680px",
+        wide: "1280px",
+        prose: "68ch",
       },
+      /* Forms, not pills: small radii throughout. */
       borderRadius: {
-        "2xl": "1rem",
-        "3xl": "1.25rem",
-        "4xl": "1.5rem",
+        sm: "3px",
+        DEFAULT: "4px",
+        md: "6px",
+        lg: "8px",
+        xl: "10px",
+        "2xl": "12px",
+        "3xl": "14px",
+        "4xl": "16px",
       },
       boxShadow: {
-        "card": "0 1px 3px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.03)",
-        "card-hover": "0 8px 25px rgba(0,0,0,0.07), 0 0 0 1px rgba(0,0,0,0.03)",
-        "elevated": "0 20px 60px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.04)",
-        "glow": "0 0 60px rgba(37,99,235,0.15)",
+        card: "0 1px 0 oklch(var(--ink) / 0.04)",
+        "card-hover": "0 10px 24px -12px oklch(var(--ink) / 0.22)",
+        elevated: "0 24px 48px -24px oklch(var(--ink) / 0.35), 0 0 0 1px oklch(var(--line))",
+        sheet: "0 1px 0 oklch(var(--line)), 0 30px 60px -30px oklch(var(--brand-900) / 0.35)",
       },
-      animation: {
-        "float": "float 6s ease-in-out infinite",
-        "float-delayed": "float 6s ease-in-out 2s infinite",
-        "float-slow": "float 8s ease-in-out infinite",
-        "pulse-slow": "pulse 4s ease-in-out infinite",
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.22, 1, 0.36, 1)",
+        in: "cubic-bezier(0.55, 0, 1, 0.45)",
       },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-12px)" },
-        },
-        "loading-bar": {
-          "0%": { transform: "scaleX(0)" },
-          "50%": { transform: "scaleX(0.7)" },
-          "100%": { transform: "scaleX(1)" },
-        },
+      transitionDuration: {
+        fast: "150ms",
+        base: "240ms",
+        slow: "400ms",
       },
-      backgroundImage: {
-        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
-        "gradient-brand": "linear-gradient(135deg, #2563eb, #14b8a6)",
-        "gradient-dark": "linear-gradient(180deg, #0a1a3d 0%, #1d1d1f 100%)",
+      zIndex: {
+        dropdown: "30",
+        sticky: "40",
+        overlay: "45",
+        nav: "50",
+        modal: "60",
+        toast: "70",
       },
     },
   },
