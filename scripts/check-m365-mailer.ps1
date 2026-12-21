@@ -6,7 +6,7 @@ param(
   [string]$Mailbox = "info@erpbizapps.com"
 )
 Import-Module ExchangeOnlineManagement
-Connect-ExchangeOnline -UserPrincipalName $Admin -ShowBanner:$false
+Connect-ExchangeOnline -UserPrincipalName $Admin -ShowBanner:$false -DisableWAM
 
 Write-Host "--- Mailbox" -ForegroundColor Yellow
 Get-Mailbox $Mailbox | Format-List PrimarySmtpAddress,UserPrincipalName,RecipientTypeDetails,ExternalDirectoryObjectId,WhenCreated

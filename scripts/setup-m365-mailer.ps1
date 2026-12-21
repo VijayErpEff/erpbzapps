@@ -17,7 +17,7 @@ if (-not (Get-Module -ListAvailable ExchangeOnlineManagement)) {
   Install-Module ExchangeOnlineManagement -Scope CurrentUser -Force -AllowClobber
 }
 Import-Module ExchangeOnlineManagement
-Connect-ExchangeOnline -UserPrincipalName $Admin
+Connect-ExchangeOnline -UserPrincipalName $Admin -DisableWAM
 
 # 1. Shared mailbox (no licence needed) that the site sends from and enquiries land in
 $existing = Get-Mailbox -Identity $Mailbox -ErrorAction SilentlyContinue
