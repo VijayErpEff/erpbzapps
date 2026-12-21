@@ -28,6 +28,10 @@ Today the tenant has `smanda@` with aliases `support@`, `privacy@`, `security@`;
 5. **Enterprise applications** → open `erpbizapps-website-mailer` → note its **Object ID**
    (the enterprise app's object ID, not the app registration's).
 
+> **Shortcut for steps 1 and 3:** `scripts/setup-m365-mailer.ps1 -AppId <client id>` does both
+> (and moves `info@` off another mailbox if it was an alias there). `scripts/check-m365-mailer.ps1`
+> is a read-only check. Both run in Windows PowerShell.
+
 ## 3. Let it send from info@ only (Exchange Online PowerShell, 5 min)
 
 Uses Exchange [RBAC for Applications](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac).
